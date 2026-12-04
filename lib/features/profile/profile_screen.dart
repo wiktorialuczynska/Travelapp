@@ -1,24 +1,74 @@
 import 'package:flutter/material.dart';
 
+import '../../data/profile_repository.dart';
+import '../../data/traveler_profile.dart';
 import '../../theme/app_tokens.dart';
 
+const travelInterests = ['Jedzenie', 'Widoki', 'Historia', 'Muzea', 'Natura', 'Nocne życie', 'Plaże', 'Sztuka uliczna'];
+const tempoLabels = ['bardzo spokojne', 'spokojne', 'zrównoważone', 'intensywne', 'maraton'];
+
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({super.key});
+  const ProfileScreen({super.key, required this.repository, this.onSignOut});
+
+  final ProfileRepository repository;
+  final Future<void> Function()? onSignOut;
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  static const _interests = ['Jedzenie', 'Widoki', 'Historia', 'Muzea', 'Natura', 'Nocne życie', 'Plaże', 'Sztuka uliczna'];
-  static const _styles = ['Backpacker', 'Komfort', 'Luksus'];
-  final _selected = <String>{'Jedzenie', 'Widoki', 'Historia'};
-  String _style = 'Komfort';
-  double _budget = 250;
+  TravelerProfile? _profile;
+  bool _dirty = false;
+  bool _saving = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final p = await widget.repository.load();
+      if (mounted) setState(() => _profile = p);
+    } catch (_) {
+      if (mounted) setState(() => _error = 'Nie udało się wczytać profilu.');
+    }
+  }
+
+  /// Zmienia aktualny profil (zawsze najnowszą wersję, nawet przy szybkich kliknięciach).
+  void _edit(TravelerProfile Function(TravelerProfile p) change) => setState(() {
+    _profile = change(_profile!);
+    _dirty = true;
+  });
+
+  Future<void> _save() async {
+    setState(() {
+      _saving = true;
+      _error = null;
+    });
+    try {
+      await widget.repository.save(_profile!);
+      if (!mounted) return;
+      setState(() => _dirty = false);
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Zapisano preferencje')));
+    } catch (_) {
+      if (mounted) setState(() => _error = 'Nie udało się zapisać. Spróbuj ponownie.');
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
+    final p = _profile;
+    if (p == null) {
+      return Center(child: _error == null ? const CircularProgressIndicator() : Text(_error!));
+    }
+    final age = p.birthYear == null ? null : DateTime.now().year - p.birthYear!;
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.m),
       children: [
@@ -27,24 +77,61 @@ class _ProfileScreenState extends State<ProfileScreen> {
         const SizedBox(height: AppSpacing.l),
         Text('Zainteresowania', style: t.titleSmall),
         const SizedBox(height: AppSpacing.s),
-        Wrap(spacing: AppSpacing.s, runSpacing: AppSpacing.s, children: [
-          for (final i in _interests)
-            FilterChip(
-              label: Text(i),
-              selected: _selected.contains(i),
-              onSelected: (on) => setState(() => on ? _selected.add(i) : _selected.remove(i)),
-            ),
-        ]),
+        Wrap(
+          spacing: AppSpacing.s,
+          runSpacing: AppSpacing.s,
+          children: [
+            for (final i in travelInterests)
+              FilterChip(
+                label: Text(i),
+                selected: p.interests.contains(i),
+                onSelected: (on) =>
+                    _edit((p) => p.copyWith(interests: on ? {...p.interests, i} : ({...p.interests}..remove(i)))),
+              ),
+          ],
+        ),
         const SizedBox(height: AppSpacing.l),
         Text('Styl', style: t.titleSmall),
         const SizedBox(height: AppSpacing.s),
-        Wrap(spacing: AppSpacing.s, children: [
-          for (final s in _styles)
-            ChoiceChip(label: Text(s), selected: _style == s, onSelected: (_) => setState(() => _style = s)),
-        ]),
+        Wrap(
+          spacing: AppSpacing.s,
+          children: [
+            for (final s in TravelStyle.values)
+              ChoiceChip(
+                label: Text(s.label),
+                selected: p.style == s,
+                onSelected: (_) => _edit((p) => p.copyWith(style: s)),
+              ),
+          ],
+        ),
         const SizedBox(height: AppSpacing.l),
-        Text('Budżet na dzień: ${_budget.round()} zł', style: t.titleSmall),
-        Slider(value: _budget, min: 80, max: 800, divisions: 72, onChanged: (v) => setState(() => _budget = v)),
+        Text('Tempo: ${tempoLabels[p.tempo - 1]}', style: t.titleSmall),
+        Slider(
+          value: p.tempo.toDouble(),
+          min: 1,
+          max: 5,
+          divisions: 4,
+          onChanged: (v) => _edit((p) => p.copyWith(tempo: v.round())),
+        ),
+        Text('Budżet na dzień: ${p.dailyBudget} zł', style: t.titleSmall),
+        Slider(
+          value: p.dailyBudget.toDouble().clamp(80, 800),
+          min: 80,
+          max: 800,
+          divisions: 72,
+          onChanged: (v) => _edit((p) => p.copyWith(dailyBudget: v.round())),
+        ),
+        Text(age == null ? 'Wiek: nie podano' : 'Wiek: $age', style: t.titleSmall),
+        if (_error != null) ...[
+          const SizedBox(height: AppSpacing.s),
+          Text(_error!, style: t.bodySmall?.copyWith(color: AppColors.coral)),
+        ],
+        const SizedBox(height: AppSpacing.m),
+        FilledButton(
+          onPressed: _dirty && !_saving ? _save : null,
+          child: Text(_saving ? 'Zapisuję…' : 'Zapisz preferencje'),
+        ),
+        if (widget.onSignOut != null) TextButton(onPressed: () => widget.onSignOut!(), child: const Text('Wyloguj')),
       ],
     );
   }

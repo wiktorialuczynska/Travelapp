@@ -22,7 +22,9 @@ class WorldMapScreen extends StatelessWidget {
         // Miejsce na interaktywną mapę (etap 2: flutter_map + granice krajów).
         AspectRatio(
           aspectRatio: 2,
-          child: Card(child: Center(child: Icon(Icons.public, size: 64, color: AppColors.primary.withValues(alpha: 0.4)))),
+          child: Card(
+            child: Center(child: Icon(Icons.public, size: 64, color: AppColors.primary.withValues(alpha: 0.4))),
+          ),
         ),
         const SizedBox(height: AppSpacing.m),
         Text('${(share * 100).toStringAsFixed(1).replaceAll('.', ',')}%', style: t.displaySmall),
@@ -30,7 +32,12 @@ class WorldMapScreen extends StatelessWidget {
         const SizedBox(height: AppSpacing.s),
         ClipRRect(
           borderRadius: BorderRadius.circular(AppRadius.chip),
-          child: const LinearProgressIndicator(value: share, minHeight: 8, color: AppColors.primary, backgroundColor: AppColors.line),
+          child: const LinearProgressIndicator(
+            value: share,
+            minHeight: 8,
+            color: AppColors.primary,
+            backgroundColor: AppColors.line,
+          ),
         ),
       ],
     );

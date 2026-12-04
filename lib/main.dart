@@ -1,5 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
+import 'config/env.dart';
 
-void main() => runApp(const PodrozniczyApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  if (Env.hasSupabase) {
+    await Supabase.initialize(url: Env.supabaseUrl, anonKey: Env.supabaseAnonKey);
+  }
+  runApp(const PodrozniczyApp());
+}

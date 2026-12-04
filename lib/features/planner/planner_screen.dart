@@ -47,10 +47,13 @@ class _PlannerScreenState extends State<PlannerScreen> {
         Text('Plan · wersja 1', style: t.bodySmall),
         Text('Lizbona, ${samplePlan.length} dni', style: t.headlineMedium),
         const SizedBox(height: AppSpacing.s),
-        const Wrap(spacing: AppSpacing.s, children: [
-          Tag('2 osoby'),
-          Tag('szac. 1 180 zł / os.', color: AppColors.accent),
-        ]),
+        const Wrap(
+          spacing: AppSpacing.s,
+          children: [
+            Tag('2 osoby'),
+            Tag('szac. 1 180 zł / os.', color: AppColors.accent),
+          ],
+        ),
         const SizedBox(height: AppSpacing.m),
         SegmentedButton<int>(
           segments: [
@@ -69,16 +72,23 @@ class _PlannerScreenState extends State<PlannerScreen> {
               children: [
                 SizedBox(
                   width: 52,
-                  child: Text(s.time, style: t.titleSmall?.copyWith(color: AppColors.primary, fontWeight: FontWeight.w700)),
+                  child: Text(
+                    s.time,
+                    style: t.titleSmall?.copyWith(color: AppColors.primary, fontWeight: FontWeight.w700),
+                  ),
                 ),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Wrap(spacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                        Text(s.name, style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
-                        if (s.hiddenGem) const Tag('hidden gem', color: AppColors.accent),
-                      ]),
+                      Wrap(
+                        spacing: 6,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(s.name, style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
+                          if (s.hiddenGem) const Tag('hidden gem', color: AppColors.accent),
+                        ],
+                      ),
                       const SizedBox(height: 2),
                       Text(s.details, style: t.bodySmall),
                     ],

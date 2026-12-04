@@ -6,8 +6,10 @@ Aplikacja mobilna (iOS i Android) do planowania podróży: planer AI, mapa świa
 
 ```bash
 flutter pub get
-flutter run
+flutter run          # tryb demo, bez logowania
 ```
+
+Z logowaniem i bazą danych: zobacz [docs/SUPABASE.md](docs/SUPABASE.md).
 
 ## Gdzie zmieniać wygląd
 
@@ -21,4 +23,7 @@ Cały wygląd jest w jednym pliku: `lib/theme/app_tokens.dart` (kolory, czcionki
 - `lib/features/map` – mapa świata i % odwiedzonego świata
 - `lib/features/expenses` – rozliczenia
 - `lib/features/profile` – profil podróżnika
+- `lib/features/auth` – logowanie kodem z e-maila
+- `lib/data` – połączenie z bazą (profil, logowanie)
 - `lib/theme` – wygląd
+- `supabase/migrations` – schemat bazy danych (SQL)

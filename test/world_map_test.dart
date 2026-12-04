@@ -35,10 +35,13 @@ void main() {
     late List<Country> countries;
     setUpAll(() => countries = parseCountries(File('assets/geo/countries.json').readAsStringSync()));
 
-    test('ma ponad 200 krajów z polskimi nazwami', () {
+    test('ma ponad 200 krajów, 195 państw z polskimi nazwami', () {
       expect(countries.length, greaterThan(200));
       expect(countries.firstWhere((c) => c.iso == 'PL').name, 'Polska');
       expect(countries.firstWhere((c) => c.iso == 'DE').name, 'Niemcy');
+      expect(countries.map((c) => c.iso).toSet().length, countries.length, reason: 'kody ISO bez powtórzeń');
+      expect(countries.where((c) => c.isUnMember).length, worldCountryCount);
+      expect(countries.firstWhere((c) => c.iso == 'GL').isUnMember, isFalse); // Grenlandia to terytorium Danii
     });
 
     test('rozpoznaje kraj po współrzędnych', () {

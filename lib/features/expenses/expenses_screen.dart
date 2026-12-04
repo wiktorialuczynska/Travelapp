@@ -23,10 +23,13 @@ class ExpensesScreen extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(AppSpacing.m),
           decoration: BoxDecoration(color: AppColors.primary, borderRadius: BorderRadius.circular(AppRadius.card)),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            const Text('Ola jest Ci winna', style: TextStyle(color: Colors.white70)),
-            Text('84,20 zł', style: t.headlineMedium?.copyWith(color: Colors.white)),
-          ]),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text('Ola jest Ci winna', style: TextStyle(color: Colors.white70)),
+              Text('84,20 zł', style: t.headlineMedium?.copyWith(color: Colors.white)),
+            ],
+          ),
         ),
         const SizedBox(height: AppSpacing.s),
         for (final e in _items)
@@ -37,7 +40,11 @@ class ExpensesScreen extends StatelessWidget {
             trailing: Text(e.$3, style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w700)),
           ),
         const SizedBox(height: AppSpacing.m),
-        FilledButton.icon(onPressed: () {}, icon: const Icon(Icons.document_scanner_outlined), label: const Text('Skanuj paragon')),
+        FilledButton.icon(
+          onPressed: () {},
+          icon: const Icon(Icons.document_scanner_outlined),
+          label: const Text('Skanuj paragon'),
+        ),
       ],
     );
   }

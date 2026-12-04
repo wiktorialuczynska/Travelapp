@@ -17,10 +17,7 @@ class AppTheme {
     final surface = isDark ? AppColors.darkSurface : AppColors.surface;
     final ink = isDark ? AppColors.darkInk : AppColors.ink;
 
-    final scheme = ColorScheme.fromSeed(
-      seedColor: AppColors.primary,
-      brightness: b,
-    ).copyWith(
+    final scheme = ColorScheme.fromSeed(seedColor: AppColors.primary, brightness: b).copyWith(
       primary: AppColors.primary,
       onPrimary: Colors.white,
       secondary: AppColors.accent,
@@ -31,19 +28,16 @@ class AppTheme {
       outlineVariant: AppColors.line,
     );
 
-    final base = ThemeData(brightness: b).textTheme.apply(
-      fontFamily: GoogleFonts.getFont(AppFonts.body).fontFamily,
-      bodyColor: ink,
-      displayColor: ink,
-    );
+    final base = ThemeData(brightness: b).textTheme
+        .apply(fontFamily: GoogleFonts.getFont(AppFonts.body).fontFamily, bodyColor: ink, displayColor: ink);
     TextStyle display(double size) => GoogleFonts.getFont(
-          AppFonts.display,
-          fontSize: size,
-          fontWeight: FontWeight.w800,
-          height: 1.1,
-          letterSpacing: -0.4,
-          color: ink,
-        );
+      AppFonts.display,
+      fontSize: size,
+      fontWeight: FontWeight.w800,
+      height: 1.1,
+      letterSpacing: -0.4,
+      color: ink,
+    );
 
     return ThemeData(
       useMaterial3: true,
@@ -79,17 +73,14 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: surface,
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.button),
-          borderSide: BorderSide.none,
-        ),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.button), borderSide: BorderSide.none),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: bg,
         indicatorColor: AppColors.primary.withValues(alpha: 0.12),
-        iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(
-              color: s.contains(WidgetState.selected) ? AppColors.primary : AppColors.muted,
-            )),
+        iconTheme: WidgetStateProperty.resolveWith(
+          (s) => IconThemeData(color: s.contains(WidgetState.selected) ? AppColors.primary : AppColors.muted),
+        ),
       ),
     );
   }

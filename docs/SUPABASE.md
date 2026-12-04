@@ -31,3 +31,18 @@ flutter run \
   --dart-define=SUPABASE_URL=https://TWOJ-PROJEKT.supabase.co \
   --dart-define=SUPABASE_ANON_KEY=TWOJ_KLUCZ_ANON
 ```
+
+## 5. Planer AI (funkcja `plan-trip`)
+
+Plan układa Claude przez funkcję na serwerze `supabase/functions/plan-trip`. Klucz do AI jest tylko w sekretach Supabase, nigdy w aplikacji.
+
+1. Załóż konto na [console.anthropic.com](https://console.anthropic.com), doładuj je (np. 5 USD) i w **Settings → Limits** ustaw miesięczny limit wydatków.
+2. W **API Keys** utwórz klucz.
+3. W Supabase: **Edge Functions → Secrets** dodaj `ANTHROPIC_API_KEY` z tym kluczem. Nie wklejaj go do repozytorium ani do czatu.
+4. Opcjonalnie w tych samych sekretach:
+   - `PLANNER_MODEL`: który model układa plany (domyślnie `claude-haiku-5-5`),
+   - `PLANNER_DAILY_LIMIT`: ile planów i poprawek dziennie może zrobić jedna osoba (domyślnie 20).
+
+Bez klucza aplikacja pokazuje komunikat „Planer AI nie jest jeszcze włączony na serwerze”.
+
+Wdrożenie po zmianach w kodzie funkcji: `supabase functions deploy plan-trip`. Testy funkcji: `deno test` w katalogu funkcji.

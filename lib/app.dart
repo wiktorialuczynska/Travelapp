@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'config/env.dart';
 import 'data/auth_service.dart';
 import 'data/country_visits_repository.dart';
+import 'data/planner_repository.dart';
 import 'data/profile_repository.dart';
 import 'features/auth/login_screen.dart';
 import 'features/expenses/expenses_screen.dart';
@@ -24,7 +25,11 @@ class PodrozniczyApp extends StatelessWidget {
       darkTheme: AppTheme.dark(),
       home: Env.hasSupabase
           ? const AuthGate()
-          : HomeShell(profiles: InMemoryProfileRepository(), visits: InMemoryCountryVisitsRepository.demo()),
+          : HomeShell(
+              profiles: InMemoryProfileRepository(),
+              visits: InMemoryCountryVisitsRepository.demo(),
+              planner: DemoPlannerRepository(),
+            ),
     );
   }
 }
@@ -45,6 +50,7 @@ class AuthGate extends StatelessWidget {
           key: ValueKey(client.auth.currentUser?.id),
           profiles: SupabaseProfileRepository(client),
           visits: SupabaseCountryVisitsRepository(client),
+          planner: SupabasePlannerRepository(client),
           onSignOut: auth.signOut,
         );
       },
@@ -54,10 +60,11 @@ class AuthGate extends StatelessWidget {
 
 /// Główny ekran z dolnym paskiem czterech zakładek.
 class HomeShell extends StatefulWidget {
-  const HomeShell({super.key, required this.profiles, required this.visits, this.onSignOut});
+  const HomeShell({super.key, required this.profiles, required this.visits, required this.planner, this.onSignOut});
 
   final ProfileRepository profiles;
   final CountryVisitsRepository visits;
+  final PlannerRepository planner;
 
   /// Wylogowanie; null w trybie demo.
   final Future<void> Function()? onSignOut;
@@ -75,7 +82,7 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     final screens = [
-      const PlannerScreen(),
+      PlannerScreen(repository: widget.planner),
       WorldMapScreen(repository: widget.visits),
       const ExpensesScreen(),
       ProfileScreen(repository: widget.profiles, onSignOut: widget.onSignOut),

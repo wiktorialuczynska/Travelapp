@@ -1,6 +1,10 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-/// Logowanie jednorazowym kodem z e-maila (bez haseł).
+/// Adres, pod który wraca link logowania z e-maila (zarejestrowany w Android i iOS).
+const loginRedirectUrl = 'pl.podrozniczy://login-callback';
+
+/// Logowanie bez haseł: link z e-maila otwiera aplikację, albo 6-cyfrowy kod,
+/// gdy szablon e-maila go zawiera (wymaga własnego SMTP w Supabase).
 abstract class AuthService {
   Future<void> sendCode(String email);
   Future<void> verifyCode(String email, String code);
@@ -13,7 +17,8 @@ class SupabaseAuthService implements AuthService {
   final SupabaseClient _client;
 
   @override
-  Future<void> sendCode(String email) => _client.auth.signInWithOtp(email: email.trim());
+  Future<void> sendCode(String email) =>
+      _client.auth.signInWithOtp(email: email.trim(), emailRedirectTo: loginRedirectUrl);
 
   @override
   Future<void> verifyCode(String email, String code) =>

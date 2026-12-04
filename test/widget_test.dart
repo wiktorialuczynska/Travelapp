@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:podrozniczy/app.dart';
 import 'package:podrozniczy/data/auth_service.dart';
+import 'package:podrozniczy/data/country_visits_repository.dart';
 import 'package:podrozniczy/data/profile_repository.dart';
 import 'package:podrozniczy/data/traveler_profile.dart';
 import 'package:podrozniczy/features/auth/login_screen.dart';
@@ -26,12 +27,20 @@ void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
   testWidgets('Dolny pasek przełącza cztery zakładki', (tester) async {
-    await tester.pumpWidget(MaterialApp(home: HomeShell(profiles: InMemoryProfileRepository())));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: HomeShell(profiles: InMemoryProfileRepository(), visits: InMemoryCountryVisitsRepository.demo()),
+      ),
+    );
     expect(find.text('Lizbona, 2 dni'), findsOneWidget);
 
     await tester.tap(find.text('Mapa'));
-    await tester.pumpAndSettle();
-    expect(find.text('Byłam w 23 krajach'), findsOneWidget);
+    // Granice krajów wczytują się z pliku: czekamy na prawdziwe I/O.
+    for (var i = 0; i < 50 && find.text('Byłam w 13 krajach').evaluate().isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await tester.pump();
+    }
+    expect(find.text('Byłam w 13 krajach'), findsOneWidget);
 
     await tester.tap(find.text('Wydatki'));
     await tester.pumpAndSettle();
@@ -44,7 +53,11 @@ void main() {
 
   testWidgets('Profil zapisuje zmienione preferencje', (tester) async {
     final repo = InMemoryProfileRepository(const TravelerProfile(interests: {'Jedzenie'}));
-    await tester.pumpWidget(MaterialApp(home: HomeShell(profiles: repo)));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: HomeShell(profiles: repo, visits: InMemoryCountryVisitsRepository()),
+      ),
+    );
     await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();
 

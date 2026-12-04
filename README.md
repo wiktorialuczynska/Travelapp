@@ -27,3 +27,7 @@ Cały wygląd jest w jednym pliku: `lib/theme/app_tokens.dart` (kolory, czcionki
 - `lib/data` – połączenie z bazą (profil, logowanie)
 - `lib/theme` – wygląd
 - `supabase/migrations` – schemat bazy danych (SQL)
+
+## Dane
+
+- Granice krajów: [Natural Earth](https://www.naturalearthdata.com/) 1:50m (domena publiczna), przetworzone do `assets/geo/countries.json` (kod ISO, polska nazwa, obrysy zaokrąglone do 0,01°).

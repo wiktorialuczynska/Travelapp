@@ -9,7 +9,13 @@ flutter pub get
 flutter run          # tryb demo, bez logowania
 ```
 
-Z logowaniem i bazą danych: zobacz [docs/SUPABASE.md](docs/SUPABASE.md).
+Z logowaniem i bazą danych:
+
+```bash
+flutter run --dart-define-from-file=config/dev.json
+```
+
+Szczegóły: [docs/SUPABASE.md](docs/SUPABASE.md).
 
 ## Gdzie zmieniać wygląd
 

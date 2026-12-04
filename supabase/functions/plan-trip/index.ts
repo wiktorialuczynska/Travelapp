@@ -1,27 +1,21 @@
-// Funkcja plan-trip: układa plan podróży przez Claude i zapisuje go jako nową wersję.
+// Funkcja plan-trip: układa plan podróży przez AI i zapisuje go jako nową wersję.
 //
 // POST { destination, days, startDate?, notes? }          → nowy plan (wersja 1)
 // POST { planId, feedback }                                → poprawiony plan (kolejna wersja)
 // Odpowiedź: { planId, version, plan }
 //
-// Klucz ANTHROPIC_API_KEY jest tylko tutaj, w sekretach Supabase, nigdy w aplikacji.
-import Anthropic from "@anthropic-ai/sdk";
-import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
+// Klucze AI są tylko tutaj, w sekretach Supabase, nigdy w aplikacji. Dostawcę wybiera providers.ts.
 import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import {
   feedbackText,
   firstRequestText,
-  type Plan,
-  PlanSchema,
-  SYSTEM_PROMPT,
   type TravelerProfile,
   type TravelRequest,
   TravelRequestSchema,
 } from "./planner.ts";
+import { type ChatMessage, PlannerError, type PlanResult, providerFromEnv } from "./providers.ts";
 
-// Model zmienia się sekretem PLANNER_MODEL, bez wdrażania kodu.
-const MODEL = Deno.env.get("PLANNER_MODEL") ?? "claude-haiku-5-5";
 const DAILY_LIMIT = Number(Deno.env.get("PLANNER_DAILY_LIMIT") ?? "20");
 
 const RefineSchema = z.object({
@@ -30,8 +24,7 @@ const RefineSchema = z.object({
 });
 
 // Bez klucza funkcja odpowiada „not_configured”, zamiast się wywracać.
-const API_KEY = Deno.env.get("ANTHROPIC_API_KEY");
-const anthropic = API_KEY ? new Anthropic({ apiKey: API_KEY }) : null;
+const ai = providerFromEnv((name) => Deno.env.get(name));
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -53,7 +46,7 @@ const admin = createClient(Deno.env.get("SUPABASE_URL")!, adminKey(), { auth: { 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  if (!anthropic) return json({ error: "not_configured" }, 503);
+  if (!ai) return json({ error: "not_configured" }, 503);
 
   // Kto pyta: sprawdzamy token użytkownika.
   const token = req.headers.get("Authorization")?.replace(/^Bearer\s+/i, "");
@@ -87,7 +80,7 @@ Deno.serve(async (req) => {
   let planId: string;
   let version: number;
   let feedback: string | null = null;
-  let messages: Anthropic.MessageParam[];
+  let messages: ChatMessage[];
 
   const refine = RefineSchema.safeParse(body);
   if (refine.success) {
@@ -136,41 +129,32 @@ Deno.serve(async (req) => {
     messages = [{ role: "user", content: firstRequestText(parsed.data, profile) }];
   }
 
-  let plan: Plan | null = null;
-  let usage = { input_tokens: 0, output_tokens: 0 };
+  let result: PlanResult | null = null;
+  let usage = { inputTokens: 0, outputTokens: 0 };
   try {
-    const response = await anthropic.messages.parse({
-      model: MODEL,
-      max_tokens: 16000,
-      system: SYSTEM_PROMPT,
-      messages,
-      output_config: { effort: "medium", format: zodOutputFormat(PlanSchema) },
-    });
-    usage = response.usage;
-    if (response.stop_reason === "refusal") return json({ error: "refused" }, 422);
-    if (!response.parsed_output) return json({ error: "ai_error" }, 502);
-    plan = response.parsed_output;
+    result = await ai.generate(messages);
+    usage = result;
   } catch (e) {
-    if (e instanceof Anthropic.RateLimitError) return json({ error: "busy" }, 503);
-    if (e instanceof Anthropic.APIError) {
-      console.error("Anthropic API", e.status, e.message);
-      return json({ error: "ai_error" }, 502);
-    }
-    throw e;
+    if (!(e instanceof PlannerError)) throw e;
+    if (e.usage) usage = e.usage;
+    const status = { not_configured: 503, busy: 503, refused: 422, ai_error: 502 }[e.code];
+    return json({ error: e.code }, status);
   } finally {
     // Nieudany pierwszy plan nie zostawia pustego wpisu.
-    if (!plan && version === 1) await admin.from("trip_plans").delete().eq("id", planId);
+    if (!result && version === 1) await admin.from("trip_plans").delete().eq("id", planId);
     await admin.from("planner_requests").insert({
       user_id: userId,
-      model: MODEL,
-      input_tokens: usage.input_tokens,
-      output_tokens: usage.output_tokens,
+      model: `${ai.name}/${ai.model}`,
+      input_tokens: usage.inputTokens,
+      output_tokens: usage.outputTokens,
     });
   }
+  const plan = result.plan;
+  const model = `${ai.name}/${ai.model}`;
 
   const { error: saveError } = await admin
     .from("trip_plan_versions")
-    .insert({ plan_id: planId, version, feedback, plan, model: MODEL });
+    .insert({ plan_id: planId, version, feedback, plan, model });
   if (saveError) return json({ error: "db_error" }, 500);
 
   return json({ planId, version, plan });

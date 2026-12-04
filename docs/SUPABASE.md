@@ -34,15 +34,30 @@ flutter run \
 
 ## 5. Planer AI (funkcja `plan-trip`)
 
-Plan układa Claude przez funkcję na serwerze `supabase/functions/plan-trip`. Klucz do AI jest tylko w sekretach Supabase, nigdy w aplikacji.
+Plan układa AI przez funkcję na serwerze `supabase/functions/plan-trip`. Klucze do AI są tylko w sekretach Supabase, nigdy w aplikacji. Na czas testów działa darmowy Google Gemini; przed udostępnieniem aplikacji ludziom przełączamy się na płatny model.
 
-1. Załóż konto na [console.anthropic.com](https://console.anthropic.com), doładuj je (np. 5 USD) i w **Settings → Limits** ustaw miesięczny limit wydatków.
-2. W **API Keys** utwórz klucz.
-3. W Supabase: **Edge Functions → Secrets** dodaj `ANTHROPIC_API_KEY` z tym kluczem. Nie wklejaj go do repozytorium ani do czatu.
-4. Opcjonalnie w tych samych sekretach:
-   - `PLANNER_MODEL`: który model układa plany (domyślnie `claude-haiku-5-5`),
-   - `PLANNER_DAILY_LIMIT`: ile planów i poprawek dziennie może zrobić jedna osoba (domyślnie 20).
+### Teraz: darmowy Gemini (tylko do testów)
+
+1. Wejdź na [aistudio.google.com](https://aistudio.google.com), zaloguj się kontem Google i kliknij **Get API key → Create API key**. Karta nie jest potrzebna.
+2. W Supabase: **Edge Functions → Secrets** dodaj `GEMINI_API_KEY` z tym kluczem. Nie wklejaj go do repozytorium ani do czatu.
+
+Ograniczenia darmowego Gemini:
+- Google może czytać i wykorzystywać zapytania do ulepszania swoich modeli, dlatego nie wpisuj w uwagach do planu danych osobowych.
+- Regulamin Gemini API zabrania udostępniania aplikacji z darmowym limitem użytkownikom w UE. Przed betą trzeba przejść na płatny plan (Gemini albo Claude).
+- Limity dzienne są niskie; po ich przekroczeniu aplikacja pokaże „Planer jest teraz zajęty”.
+
+### Później: Claude (płatny)
+
+1. Załóż konto na [console.anthropic.com](https://console.anthropic.com), doładuj je (np. 5 USD) i ustaw miesięczny limit wydatków.
+2. Utwórz klucz API i dodaj go w sekretach jako `ANTHROPIC_API_KEY`.
+3. Dodaj sekret `PLANNER_PROVIDER` = `anthropic`.
+
+### Pozostałe ustawienia (sekrety, opcjonalnie)
+
+- `PLANNER_PROVIDER`: `gemini` (domyślnie) albo `anthropic`.
+- `PLANNER_MODEL`: konkretny model; domyślnie `gemini-3.8-flash` albo `claude-haiku-5-5`.
+- `PLANNER_DAILY_LIMIT`: ile planów i poprawek dziennie może zrobić jedna osoba (domyślnie 20).
 
 Bez klucza aplikacja pokazuje komunikat „Planer AI nie jest jeszcze włączony na serwerze”.
 
-Wdrożenie po zmianach w kodzie funkcji: `supabase functions deploy plan-trip`. Testy funkcji: `deno test` w katalogu funkcji.
+Wdrożenie po zmianach w kodzie funkcji: `supabase functions deploy plan-trip`. Testy funkcji: `deno test --allow-env` w katalogu funkcji.

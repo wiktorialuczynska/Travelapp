@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../data/auth_service.dart';
 import '../../theme/app_tokens.dart';
 
-/// Logowanie w dwóch krokach: e-mail, potem 6-cyfrowy kod z wiadomości.
+/// Logowanie w dwóch krokach: e-mail, potem link z wiadomości (otwiera aplikację) albo 6-cyfrowy kod.
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key, required this.auth});
 
@@ -51,7 +51,7 @@ class _LoginScreenState extends State<LoginScreen> {
     await _run(() async {
       await widget.auth.sendCode(_email.text);
       if (mounted) setState(() => _codeSent = true);
-    }, 'Nie udało się wysłać kodu. Sprawdź internet i spróbuj ponownie.');
+    }, 'Nie udało się wysłać wiadomości. Sprawdź internet i spróbuj ponownie. Nową można wysłać co minutę.');
   }
 
   Future<void> _verify() async {
@@ -78,8 +78,9 @@ class _LoginScreenState extends State<LoginScreen> {
             const SizedBox(height: AppSpacing.s),
             Text(
               _codeSent
-                  ? 'Wysłaliśmy kod na ${_email.text.trim()}. Wpisz go poniżej.'
-                  : 'Zaloguj się e-mailem. Wyślemy Ci jednorazowy kod, bez hasła.',
+                  ? 'Wysłaliśmy wiadomość na ${_email.text.trim()}. Otwórz ją na tym telefonie i stuknij link, '
+                        'a aplikacja zaloguje Cię sama. Jeśli w wiadomości jest kod, wpisz go poniżej.'
+                  : 'Zaloguj się e-mailem. Wyślemy Ci link do logowania, bez hasła.',
               style: t.bodyMedium,
             ),
             const SizedBox(height: AppSpacing.l),
@@ -99,7 +100,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 keyboardType: TextInputType.number,
                 autofillHints: const [AutofillHints.oneTimeCode],
                 maxLength: 6,
-                decoration: const InputDecoration(labelText: 'Kod z e-maila'),
+                decoration: const InputDecoration(labelText: 'Kod z e-maila (jeśli jest)'),
                 onSubmitted: (_) => _verify(),
               ),
             if (_error != null) ...[
@@ -109,7 +110,7 @@ class _LoginScreenState extends State<LoginScreen> {
             const SizedBox(height: AppSpacing.m),
             FilledButton(
               onPressed: _busy ? null : (_codeSent ? _verify : _sendCode),
-              child: Text(_busy ? 'Chwileczkę…' : (_codeSent ? 'Zaloguj' : 'Wyślij kod')),
+              child: Text(_busy ? 'Chwileczkę…' : (_codeSent ? 'Zaloguj kodem' : 'Wyślij link')),
             ),
             if (_codeSent)
               TextButton(

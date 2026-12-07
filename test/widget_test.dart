@@ -65,22 +65,22 @@ void main() {
     await tester.pumpWidget(MaterialApp(home: LoginScreen(auth: auth)));
 
     await tester.enterText(find.byKey(const Key('login-email')), 'zly-adres');
-    await tester.tap(find.text('Wyślij kod'));
+    await tester.tap(find.text('Wyślij link'));
     await tester.pump();
     expect(find.text('Wpisz poprawny adres e-mail.'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('login-email')), 'ola@example.com');
-    await tester.tap(find.text('Wyślij kod'));
+    await tester.tap(find.text('Wyślij link'));
     await tester.pumpAndSettle();
     expect(auth.sentTo, 'ola@example.com');
 
     await tester.enterText(find.byKey(const Key('login-code')), '000000');
-    await tester.tap(find.text('Zaloguj'));
+    await tester.tap(find.text('Zaloguj kodem'));
     await tester.pumpAndSettle();
     expect(find.textContaining('nieprawidłowy'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('login-code')), '123456');
-    await tester.tap(find.text('Zaloguj'));
+    await tester.tap(find.text('Zaloguj kodem'));
     await tester.pumpAndSettle();
     expect(auth.verified, 'ola@example.com');
   });

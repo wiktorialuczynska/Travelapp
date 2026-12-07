@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:podrozniczy/data/planner_repository.dart';
 import 'package:podrozniczy/app.dart';
 import 'package:podrozniczy/data/auth_service.dart';
 import 'package:podrozniczy/data/country_visits_repository.dart';
@@ -29,9 +30,14 @@ void main() {
   testWidgets('Dolny pasek przełącza cztery zakładki', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
-        home: HomeShell(profiles: InMemoryProfileRepository(), visits: InMemoryCountryVisitsRepository.demo()),
+        home: HomeShell(
+          profiles: InMemoryProfileRepository(),
+          visits: InMemoryCountryVisitsRepository.demo(),
+          planner: DemoPlannerRepository(delay: Duration.zero),
+        ),
       ),
     );
+    await tester.pump();
     expect(find.text('Lizbona, 2 dni'), findsOneWidget);
 
     await tester.tap(find.text('Mapa'));
@@ -55,7 +61,11 @@ void main() {
     final repo = InMemoryProfileRepository(const TravelerProfile(interests: {'Jedzenie'}));
     await tester.pumpWidget(
       MaterialApp(
-        home: HomeShell(profiles: repo, visits: InMemoryCountryVisitsRepository()),
+        home: HomeShell(
+          profiles: repo,
+          visits: InMemoryCountryVisitsRepository(),
+          planner: DemoPlannerRepository(delay: Duration.zero),
+        ),
       ),
     );
     await tester.tap(find.text('Profil'));

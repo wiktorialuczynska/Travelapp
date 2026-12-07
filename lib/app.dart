@@ -3,6 +3,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'config/env.dart';
 import 'data/auth_service.dart';
+import 'data/country_visits_repository.dart';
+import 'data/planner_repository.dart';
 import 'data/profile_repository.dart';
 import 'features/auth/login_screen.dart';
 import 'features/expenses/expenses_screen.dart';
@@ -21,7 +23,13 @@ class PodrozniczyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
-      home: Env.hasSupabase ? const AuthGate() : HomeShell(profiles: InMemoryProfileRepository()),
+      home: Env.hasSupabase
+          ? const AuthGate()
+          : HomeShell(
+              profiles: InMemoryProfileRepository(),
+              visits: InMemoryCountryVisitsRepository.demo(),
+              planner: DemoPlannerRepository(),
+            ),
     );
   }
 }
@@ -41,6 +49,8 @@ class AuthGate extends StatelessWidget {
         return HomeShell(
           key: ValueKey(client.auth.currentUser?.id),
           profiles: SupabaseProfileRepository(client),
+          visits: SupabaseCountryVisitsRepository(client),
+          planner: SupabasePlannerRepository(client),
           onSignOut: auth.signOut,
         );
       },
@@ -50,9 +60,11 @@ class AuthGate extends StatelessWidget {
 
 /// Główny ekran z dolnym paskiem czterech zakładek.
 class HomeShell extends StatefulWidget {
-  const HomeShell({super.key, required this.profiles, this.onSignOut});
+  const HomeShell({super.key, required this.profiles, required this.visits, required this.planner, this.onSignOut});
 
   final ProfileRepository profiles;
+  final CountryVisitsRepository visits;
+  final PlannerRepository planner;
 
   /// Wylogowanie; null w trybie demo.
   final Future<void> Function()? onSignOut;
@@ -64,21 +76,33 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
+  /// Zakładki budujemy dopiero przy pierwszym otwarciu (np. mapa wczytuje granice krajów).
+  final _opened = <int>{0};
+
   @override
   Widget build(BuildContext context) {
     final screens = [
-      const PlannerScreen(),
-      const WorldMapScreen(),
+      PlannerScreen(repository: widget.planner),
+      WorldMapScreen(repository: widget.visits),
       const ExpensesScreen(),
       ProfileScreen(repository: widget.profiles, onSignOut: widget.onSignOut),
     ];
     return Scaffold(
       body: SafeArea(
-        child: IndexedStack(index: _index, children: screens),
+        child: IndexedStack(
+          index: _index,
+          children: [
+            for (var i = 0; i < screens.length; i++)
+              TickerMode(enabled: i == _index, child: _opened.contains(i) ? screens[i] : const SizedBox.shrink()),
+          ],
+        ),
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
+        onDestinationSelected: (i) => setState(() {
+          _index = i;
+          _opened.add(i);
+        }),
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.event_note_outlined),

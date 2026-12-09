@@ -78,7 +78,7 @@ class _LoginScreenState extends State<LoginScreen> {
             const SizedBox(height: AppSpacing.s),
             Text(
               _codeSent
-                  ? 'Wysłaliśmy wiadomość na ${_email.text.trim()}. Otwórz ją na tym telefonie i stuknij link, '
+                  ? 'Wysłaliśmy wiadomość na ${_email.text.trim()}. Otwórz ją na tym urządzeniu i stuknij link, '
                         'a aplikacja zaloguje Cię sama. Jeśli w wiadomości jest kod, wpisz go poniżej.'
                   : 'Zaloguj się e-mailem. Wyślemy Ci link do logowania, bez hasła.',
               style: t.bodyMedium,

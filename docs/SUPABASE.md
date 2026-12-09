@@ -25,13 +25,22 @@ Do zrobienia ręcznie w panelu: szablon e-maila z kodem (krok 3 poniżej).
 W **SQL Editor** uruchom po kolei pliki z `supabase/migrations`.
 Tworzy tabele `profiles`, `traveler_profiles`, `country_visits` z zasadami dostępu: każdy widzi tylko swoje dane.
 
-## 3. Logowanie linkiem z e-maila
+## 3. Logowanie kodem z e-maila
 
-Na darmowej poczcie Supabase nie da się zmieniać szablonów e-maili, więc logujemy się domyślnym e-mailem z linkiem „Sign in”. Link otwiera aplikację (`pl.podrozniczy://login-callback`) i loguje automatycznie.
+Aplikacja wysyła e-mail z kodem, a użytkownik wpisuje go na ekranie logowania. Link z wiadomości działa jako zapas (`pl.podrozniczy://login-callback` w aplikacji, adres strony na webie).
 
-1. **Authentication → URL Configuration → Redirect URLs → Add URL**: `pl.podrozniczy://login-callback`.
-2. Wbudowana poczta Supabase wysyła wiadomości tylko do członków zespołu projektu (Organization → Team) i ma niski limit na godzinę. Do testów wystarczy.
-3. Przed betą: własna domena + darmowy SMTP (np. Resend) w **Authentication → Emails → SMTP Settings**. Wtedy można też dodać do szablonu **Magic Link** kod `{{ .Token }}`; aplikacja już obsługuje wpisanie kodu.
+1. **Własny SMTP** (bez niego Supabase nie pozwala zmieniać szablonów, a limit to kilka maili na godzinę): **Authentication → Emails → SMTP Settings → Enable custom SMTP**. Do testów wystarczy Gmail: host `smtp.gmail.com`, port `587`, login = adres Gmail, hasło = [hasło do aplikacji Google](https://myaccount.google.com/apppasswords). Przed betą: własna domena + Resend.
+2. **Szablony**: w **Authentication → Emails → Templates** podmień treść szablonów **Confirm signup** (pierwsze logowanie) i **Magic Link** (kolejne):
+
+   Temat: `Twój kod do Podróżniczego`
+
+   ```html
+   <h2>Twój kod do logowania</h2>
+   <p style="font-size:32px;font-weight:bold;letter-spacing:6px">{{ .Token }}</p>
+   <p>Wpisz go w aplikacji Podróżniczy. Kod jest ważny przez godzinę.</p>
+   <p>Jeśli to nie Ty, zignoruj tę wiadomość.</p>
+   ```
+3. **Authentication → URL Configuration → Redirect URLs**: `pl.podrozniczy://login-callback` i adres wersji web z `/**`.
 
 ## 4. Uruchomienie
 
@@ -73,9 +82,9 @@ Wdrożenie po zmianach w kodzie funkcji: `supabase functions deploy plan-trip`. 
 
 ## 6. Wersja w przeglądarce (testy na iPhonie bez Maca)
 
-1. Zbuduj: `flutter build web --release --no-web-resources-cdn --dart-define-from-file=config/dev.json`.
-2. Wejdź na [app.netlify.com/drop](https://app.netlify.com/drop) i przeciągnij folder `build/web`. Załóż darmowe konto, żeby strona nie zniknęła.
-3. W Supabase: **Authentication → URL Configuration → Redirect URLs** dodaj adres strony z Netlify z `/**` na końcu, np. `https://twoja-strona.netlify.app/**`.
-4. Otwórz adres strony w Safari na iPhonie. Przez **Udostępnij → Do ekranu początkowego** dodasz ją jak aplikację.
+Strona stoi na GitHub Pages w osobnym repo `podrozniczy-web` (tylko zbudowane pliki): https://wiktorialuczynska.github.io/podrozniczy-web/
 
-Link logowania wraca na tę samą stronę, z której wysłano e-mail, więc maila otwórz w tym samym telefonie.
+1. Zbuduj: `flutter build web --release --no-web-resources-cdn --base-href /podrozniczy-web/ --dart-define-from-file=config/dev.json`.
+2. Skopiuj zawartość `build/web` do repo `podrozniczy-web` (zostaw `README.md` i `.nojekyll`) i wypchnij na `main`. Pages publikuje ją w ok. 2 minuty.
+3. W Supabase: **Authentication → URL Configuration**: Site URL i Redirect URLs (z `/**`) ustawione na adres strony.
+4. Otwórz adres strony w Safari na iPhonie. Przez **Udostępnij → Do ekranu początkowego** dodasz ją jak aplikację.

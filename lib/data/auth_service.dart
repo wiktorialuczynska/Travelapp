@@ -14,8 +14,13 @@ String webLoginRedirect(Uri page) {
   return '${page.origin}${path.isEmpty ? '/' : path}';
 }
 
-/// Logowanie bez haseł: link z e-maila otwiera aplikację, albo 6-cyfrowy kod,
-/// gdy szablon e-maila go zawiera (wymaga własnego SMTP w Supabase).
+/// Logowanie bez haseł kodem z e-maila. Szablony e-maili w Supabase muszą zawierać {{ .Token }}
+/// (a do ich edycji potrzebny jest własny SMTP). Link z wiadomości nadal działa jako zapas.
+/// Supabase odmówił wysłania wiadomości, bo przekroczono limit maili.
+class TooManyEmails implements Exception {
+  const TooManyEmails();
+}
+
 abstract class AuthService {
   Future<void> sendCode(String email);
   Future<void> verifyCode(String email, String code);
@@ -28,8 +33,14 @@ class SupabaseAuthService implements AuthService {
   final SupabaseClient _client;
 
   @override
-  Future<void> sendCode(String email) =>
-      _client.auth.signInWithOtp(email: email.trim(), emailRedirectTo: currentLoginRedirect);
+  Future<void> sendCode(String email) async {
+    try {
+      await _client.auth.signInWithOtp(email: email.trim(), emailRedirectTo: currentLoginRedirect);
+    } on AuthException catch (e) {
+      if (e.statusCode == '429') throw const TooManyEmails();
+      rethrow;
+    }
+  }
 
   @override
   Future<void> verifyCode(String email, String code) =>

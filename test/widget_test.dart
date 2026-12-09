@@ -13,8 +13,13 @@ import 'package:podrozniczy/features/auth/login_screen.dart';
 class FakeAuth implements AuthService {
   String? sentTo;
   String? verified;
+  bool limitReached = false;
   @override
-  Future<void> sendCode(String email) async => sentTo = email;
+  Future<void> sendCode(String email) async {
+    if (limitReached) throw const TooManyEmails();
+    sentTo = email;
+  }
+
   @override
   Future<void> verifyCode(String email, String code) async {
     if (code != '123456') throw Exception('zły kod');
@@ -91,24 +96,34 @@ void main() {
     await tester.pumpWidget(MaterialApp(home: LoginScreen(auth: auth)));
 
     await tester.enterText(find.byKey(const Key('login-email')), 'zly-adres');
-    await tester.tap(find.text('Wyślij link'));
+    await tester.tap(find.text('Wyślij kod'));
     await tester.pump();
     expect(find.text('Wpisz poprawny adres e-mail.'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('login-email')), 'ola@example.com');
-    await tester.tap(find.text('Wyślij link'));
+    await tester.tap(find.text('Wyślij kod'));
     await tester.pumpAndSettle();
     expect(auth.sentTo, 'ola@example.com');
 
     await tester.enterText(find.byKey(const Key('login-code')), '000000');
-    await tester.tap(find.text('Zaloguj kodem'));
+    await tester.tap(find.text('Zaloguj'));
     await tester.pumpAndSettle();
     expect(find.textContaining('nieprawidłowy'), findsOneWidget);
 
     await tester.enterText(find.byKey(const Key('login-code')), '123456');
-    await tester.tap(find.text('Zaloguj kodem'));
+    await tester.tap(find.text('Zaloguj'));
     await tester.pumpAndSettle();
     expect(auth.verified, 'ola@example.com');
+  });
+
+  testWidgets('Logowanie: limit maili pokazuje jasny komunikat', (tester) async {
+    final auth = FakeAuth()..limitReached = true;
+    await tester.pumpWidget(MaterialApp(home: LoginScreen(auth: auth)));
+    await tester.enterText(find.byKey(const Key('login-email')), 'ola@example.com');
+    await tester.tap(find.text('Wyślij kod'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('za godzinę'), findsOneWidget);
+    expect(find.byKey(const Key('login-code')), findsNothing);
   });
 
   test('Profil podróżnika: zapis i odczyt wiersza bazy', () {

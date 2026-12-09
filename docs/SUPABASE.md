@@ -70,3 +70,12 @@ Ograniczenia darmowego Gemini:
 Bez klucza aplikacja pokazuje komunikat „Planer AI nie jest jeszcze włączony na serwerze”.
 
 Wdrożenie po zmianach w kodzie funkcji: `supabase functions deploy plan-trip`. Testy funkcji: `deno test --allow-env` w katalogu funkcji.
+
+## 6. Wersja w przeglądarce (testy na iPhonie bez Maca)
+
+1. Zbuduj: `flutter build web --release --no-web-resources-cdn --dart-define-from-file=config/dev.json`.
+2. Wejdź na [app.netlify.com/drop](https://app.netlify.com/drop) i przeciągnij folder `build/web`. Załóż darmowe konto, żeby strona nie zniknęła.
+3. W Supabase: **Authentication → URL Configuration → Redirect URLs** dodaj adres strony z Netlify z `/**` na końcu, np. `https://twoja-strona.netlify.app/**`.
+4. Otwórz adres strony w Safari na iPhonie. Przez **Udostępnij → Do ekranu początkowego** dodasz ją jak aplikację.
+
+Link logowania wraca na tę samą stronę, z której wysłano e-mail, więc maila otwórz w tym samym telefonie.

@@ -1,7 +1,11 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Adres, pod który wraca link logowania z e-maila (zarejestrowany w Android i iOS).
 const loginRedirectUrl = 'pl.podrozniczy://login-callback';
+
+/// W przeglądarce link wraca na stronę, z której wysłano e-mail.
+String get currentLoginRedirect => kIsWeb ? '${Uri.base.origin}/' : loginRedirectUrl;
 
 /// Logowanie bez haseł: link z e-maila otwiera aplikację, albo 6-cyfrowy kod,
 /// gdy szablon e-maila go zawiera (wymaga własnego SMTP w Supabase).
@@ -18,7 +22,7 @@ class SupabaseAuthService implements AuthService {
 
   @override
   Future<void> sendCode(String email) =>
-      _client.auth.signInWithOtp(email: email.trim(), emailRedirectTo: loginRedirectUrl);
+      _client.auth.signInWithOtp(email: email.trim(), emailRedirectTo: currentLoginRedirect);
 
   @override
   Future<void> verifyCode(String email, String code) =>

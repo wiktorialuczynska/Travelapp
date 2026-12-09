@@ -5,7 +5,14 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 const loginRedirectUrl = 'pl.podrozniczy://login-callback';
 
 /// W przeglądarce link wraca na stronę, z której wysłano e-mail.
-String get currentLoginRedirect => kIsWeb ? '${Uri.base.origin}/' : loginRedirectUrl;
+String get currentLoginRedirect => kIsWeb ? webLoginRedirect(Uri.base) : loginRedirectUrl;
+
+/// Adres strony razem ze ścieżką (np. GitHub Pages: /podrozniczy-web/), bez nazwy pliku,
+/// zapytania i fragmentu, zawsze zakończony "/".
+String webLoginRedirect(Uri page) {
+  final path = page.path.substring(0, page.path.lastIndexOf('/') + 1);
+  return '${page.origin}${path.isEmpty ? '/' : path}';
+}
 
 /// Logowanie bez haseł: link z e-maila otwiera aplikację, albo 6-cyfrowy kod,
 /// gdy szablon e-maila go zawiera (wymaga własnego SMTP w Supabase).

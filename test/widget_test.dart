@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:podrozniczy/data/expenses_repository.dart';
 import 'package:podrozniczy/data/planner_repository.dart';
 import 'package:podrozniczy/app.dart';
 import 'package:podrozniczy/data/auth_service.dart';
@@ -34,6 +35,7 @@ void main() {
           profiles: InMemoryProfileRepository(),
           visits: InMemoryCountryVisitsRepository.demo(),
           planner: DemoPlannerRepository(delay: Duration.zero),
+          expenses: InMemoryExpensesRepository(demo: true),
         ),
       ),
     );
@@ -50,7 +52,7 @@ void main() {
 
     await tester.tap(find.text('Wydatki'));
     await tester.pumpAndSettle();
-    expect(find.text('Ola jest Ci winna'), findsOneWidget);
+    expect(find.text('Lizbona'), findsOneWidget);
 
     await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();
@@ -65,6 +67,7 @@ void main() {
           profiles: repo,
           visits: InMemoryCountryVisitsRepository(),
           planner: DemoPlannerRepository(delay: Duration.zero),
+          expenses: InMemoryExpensesRepository(demo: true),
         ),
       ),
     );

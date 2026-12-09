@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'config/env.dart';
 import 'data/auth_service.dart';
 import 'data/country_visits_repository.dart';
+import 'data/expenses_repository.dart';
 import 'data/planner_repository.dart';
 import 'data/profile_repository.dart';
 import 'features/auth/login_screen.dart';
@@ -29,6 +30,7 @@ class PodrozniczyApp extends StatelessWidget {
               profiles: InMemoryProfileRepository(),
               visits: InMemoryCountryVisitsRepository.demo(),
               planner: DemoPlannerRepository(),
+              expenses: InMemoryExpensesRepository(demo: true),
             ),
     );
   }
@@ -51,6 +53,7 @@ class AuthGate extends StatelessWidget {
           profiles: SupabaseProfileRepository(client),
           visits: SupabaseCountryVisitsRepository(client),
           planner: SupabasePlannerRepository(client),
+          expenses: SupabaseExpensesRepository(client),
           onSignOut: auth.signOut,
         );
       },
@@ -60,11 +63,19 @@ class AuthGate extends StatelessWidget {
 
 /// Główny ekran z dolnym paskiem czterech zakładek.
 class HomeShell extends StatefulWidget {
-  const HomeShell({super.key, required this.profiles, required this.visits, required this.planner, this.onSignOut});
+  const HomeShell({
+    super.key,
+    required this.profiles,
+    required this.visits,
+    required this.planner,
+    required this.expenses,
+    this.onSignOut,
+  });
 
   final ProfileRepository profiles;
   final CountryVisitsRepository visits;
   final PlannerRepository planner;
+  final ExpensesRepository expenses;
 
   /// Wylogowanie; null w trybie demo.
   final Future<void> Function()? onSignOut;
@@ -84,7 +95,7 @@ class _HomeShellState extends State<HomeShell> {
     final screens = [
       PlannerScreen(repository: widget.planner),
       WorldMapScreen(repository: widget.visits),
-      const ExpensesScreen(),
+      ExpensesScreen(repository: widget.expenses),
       ProfileScreen(repository: widget.profiles, onSignOut: widget.onSignOut),
     ];
     return Scaffold(

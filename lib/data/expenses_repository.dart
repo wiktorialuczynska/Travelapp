@@ -1,0 +1,285 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import 'expenses.dart';
+
+abstract class ExpensesRepository {
+  Future<List<Trip>> trips();
+
+  /// Nowy wyjazd; zalogowana osoba jest uczestnikiem, [guests] to imiona pozostałych.
+  Future<Trip> createTrip(String name, List<String> guests, {String currency = 'PLN'});
+
+  Future<TripLedger> ledger(String tripId);
+
+  Future<void> addMember(String tripId, String name);
+
+  Future<void> addExpense(
+    String tripId, {
+    required String title,
+    required String paidBy,
+    required int amountMinor,
+    required Map<String, int> shares,
+    ExpenseCategory category = ExpenseCategory.other,
+  });
+
+  Future<void> deleteExpense(String tripId, String expenseId);
+
+  Future<void> addSettlement(String tripId, Transfer transfer);
+}
+
+/// Tryb demo: wszystko w pamięci, z przykładowym wyjazdem do Lizbony.
+class InMemoryExpensesRepository implements ExpensesRepository {
+  InMemoryExpensesRepository({bool demo = false}) {
+    if (demo) _seed();
+  }
+
+  final _trips = <String, Trip>{};
+  final _members = <String, List<Member>>{};
+  final _expenses = <String, List<Expense>>{};
+  final _settlements = <String, List<Settlement>>{};
+  var _next = 0;
+
+  String _id() => 'id${_next++}';
+
+  void _seed() {
+    const trip = Trip(id: 'lizbona', name: 'Lizbona');
+    _trips[trip.id] = trip;
+    _members[trip.id] = const [
+      Member(id: 'me', name: 'Ty', isMe: true),
+      Member(id: 'ola', name: 'Ola'),
+      Member(id: 'kuba', name: 'Kuba'),
+    ];
+    final all = ['me', 'ola', 'kuba'];
+    _expenses[trip.id] = [
+      Expense(
+        id: 'e1',
+        title: 'Airbnb Alfama',
+        paidBy: 'me',
+        amountMinor: 151200,
+        shares: splitEqually(151200, all),
+        category: ExpenseCategory.lodging,
+      ),
+      Expense(
+        id: 'e2',
+        title: 'Kolacja w Mourarii',
+        paidBy: 'kuba',
+        amountMinor: 26430,
+        shares: splitEqually(26430, all),
+        category: ExpenseCategory.food,
+      ),
+      Expense(
+        id: 'e3',
+        title: 'Bilety Viva Viagem',
+        paidBy: 'ola',
+        amountMinor: 7680,
+        shares: splitEqually(7680, all),
+        category: ExpenseCategory.transport,
+      ),
+    ];
+    _settlements[trip.id] = [];
+  }
+
+  @override
+  Future<List<Trip>> trips() async => _trips.values.toList().reversed.toList();
+
+  @override
+  Future<Trip> createTrip(String name, List<String> guests, {String currency = 'PLN'}) async {
+    final trip = Trip(id: _id(), name: name.trim(), currency: currency);
+    _trips[trip.id] = trip;
+    _members[trip.id] = [
+      Member(id: _id(), name: 'Ty', isMe: true),
+      for (final g in guests) Member(id: _id(), name: g.trim()),
+    ];
+    _expenses[trip.id] = [];
+    _settlements[trip.id] = [];
+    return trip;
+  }
+
+  @override
+  Future<TripLedger> ledger(String tripId) async => TripLedger(
+    trip: _trips[tripId]!,
+    members: List.of(_members[tripId]!),
+    expenses: List.of(_expenses[tripId]!.reversed),
+    settlements: List.of(_settlements[tripId]!),
+  );
+
+  @override
+  Future<void> addMember(String tripId, String name) async =>
+      _members[tripId]!.add(Member(id: _id(), name: name.trim()));
+
+  @override
+  Future<void> addExpense(
+    String tripId, {
+    required String title,
+    required String paidBy,
+    required int amountMinor,
+    required Map<String, int> shares,
+    ExpenseCategory category = ExpenseCategory.other,
+  }) async {
+    checkShares(amountMinor, shares);
+    _expenses[tripId]!.add(
+      Expense(
+        id: _id(),
+        title: title.trim(),
+        paidBy: paidBy,
+        amountMinor: amountMinor,
+        shares: shares,
+        category: category,
+        equalSplit: looksEqual(shares),
+      ),
+    );
+  }
+
+  @override
+  Future<void> deleteExpense(String tripId, String expenseId) async =>
+      _expenses[tripId]!.removeWhere((e) => e.id == expenseId);
+
+  @override
+  Future<void> addSettlement(String tripId, Transfer t) async =>
+      _settlements[tripId]!.add(Settlement(id: _id(), from: t.from, to: t.to, amountMinor: t.amountMinor));
+}
+
+/// Rozliczenia w Supabase (tabele trips, trip_members, expenses, expense_shares, settlements).
+class SupabaseExpensesRepository implements ExpensesRepository {
+  SupabaseExpensesRepository(this._client);
+
+  final SupabaseClient _client;
+
+  String? get _uid => _client.auth.currentUser?.id;
+
+  @override
+  Future<List<Trip>> trips() async {
+    final rows = await _client.from('trips').select('id, name, currency').order('created_at', ascending: false);
+    return [for (final r in rows) _trip(r)];
+  }
+
+  @override
+  Future<Trip> createTrip(String name, List<String> guests, {String currency = 'PLN'}) async {
+    final row = await _client
+        .from('trips')
+        .insert({'owner_id': _uid, 'name': name.trim(), 'currency': currency})
+        .select('id, name, currency')
+        .single();
+    final trip = _trip(row);
+    if (guests.isNotEmpty) {
+      await _client.from('trip_members').insert([
+        for (final g in guests) {'trip_id': trip.id, 'display_name': g.trim()},
+      ]);
+    }
+    return trip;
+  }
+
+  @override
+  Future<TripLedger> ledger(String tripId) async {
+    final results = await Future.wait([
+      _client.from('trips').select('id, name, currency').eq('id', tripId).single(),
+      _client.from('trip_members').select('id, user_id, display_name').eq('trip_id', tripId).order('created_at'),
+      _client
+          .from('expenses')
+          .select('id, title, paid_by, amount_minor, category, expense_shares(member_id, amount_minor)')
+          .eq('trip_id', tripId)
+          .order('spent_on', ascending: false)
+          .order('created_at', ascending: false),
+      _client.from('settlements').select('id, from_member, to_member, amount_minor').eq('trip_id', tripId),
+    ]);
+    final uid = _uid;
+    return TripLedger(
+      trip: _trip(results[0] as Map<String, dynamic>),
+      members: [
+        for (final m in results[1] as List)
+          Member(
+            id: m['id'] as String,
+            name: m['user_id'] == uid ? 'Ty' : m['display_name'] as String,
+            isMe: m['user_id'] != null && m['user_id'] == uid,
+          ),
+      ],
+      expenses: [
+        for (final e in results[2] as List)
+          () {
+            final shares = {
+              for (final s in e['expense_shares'] as List) s['member_id'] as String: (s['amount_minor'] as num).toInt(),
+            };
+            return Expense(
+              id: e['id'] as String,
+              title: e['title'] as String,
+              paidBy: e['paid_by'] as String,
+              amountMinor: (e['amount_minor'] as num).toInt(),
+              shares: shares,
+              category: ExpenseCategory.fromDb(e['category'] as String?),
+              equalSplit: looksEqual(shares),
+            );
+          }(),
+      ],
+      settlements: [
+        for (final s in results[3] as List)
+          Settlement(
+            id: s['id'] as String,
+            from: s['from_member'] as String,
+            to: s['to_member'] as String,
+            amountMinor: (s['amount_minor'] as num).toInt(),
+          ),
+      ],
+    );
+  }
+
+  @override
+  Future<void> addMember(String tripId, String name) =>
+      _client.from('trip_members').insert({'trip_id': tripId, 'display_name': name.trim()});
+
+  @override
+  Future<void> addExpense(
+    String tripId, {
+    required String title,
+    required String paidBy,
+    required int amountMinor,
+    required Map<String, int> shares,
+    ExpenseCategory category = ExpenseCategory.other,
+  }) async {
+    checkShares(amountMinor, shares);
+    await _client.rpc(
+      'add_expense',
+      params: {
+        'p_trip': tripId,
+        'p_title': title.trim(),
+        'p_paid_by': paidBy,
+        'p_amount_minor': amountMinor,
+        'p_category': category.dbValue,
+        'p_spent_on': null,
+        'p_shares': [
+          for (final e in shares.entries) {'member_id': e.key, 'amount_minor': e.value},
+        ],
+      },
+    );
+  }
+
+  @override
+  Future<void> deleteExpense(String tripId, String expenseId) => _client.from('expenses').delete().eq('id', expenseId);
+
+  @override
+  Future<void> addSettlement(String tripId, Transfer t) => _client.from('settlements').insert({
+    'trip_id': tripId,
+    'from_member': t.from,
+    'to_member': t.to,
+    'amount_minor': t.amountMinor,
+  });
+
+  Trip _trip(Map<String, dynamic> r) =>
+      Trip(id: r['id'] as String, name: r['name'] as String, currency: (r['currency'] as String?) ?? 'PLN');
+}
+
+/// Suma części musi równać się kwocie.
+void checkShares(int amountMinor, Map<String, int> shares) {
+  if (amountMinor <= 0) throw ArgumentError('Kwota musi być większa od zera');
+  if (shares.isEmpty) throw ArgumentError('Wybierz, między kogo dzielimy');
+  final sum = shares.values.fold(0, (a, b) => a + b);
+  if (sum != amountMinor) throw ArgumentError('Części ($sum) nie sumują się do kwoty ($amountMinor)');
+}
+
+/// Czy wygląda na podział po równo (różnice najwyżej grosz).
+bool looksEqual(Map<String, int> shares) {
+  if (shares.isEmpty) return true;
+  final values = shares.values.where((v) => v > 0);
+  if (values.isEmpty) return true;
+  final min = values.reduce((a, b) => a < b ? a : b);
+  final max = values.reduce((a, b) => a > b ? a : b);
+  return max - min <= 1;
+}

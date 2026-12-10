@@ -215,5 +215,17 @@
   "budHint": "For the whole trip, in the trip currency.",
   "budRemove": "Remove budget",
   "budSave": "Save",
-  "budError": "Could not save the budget."
+  "budError": "Could not save the budget.",
+  "privacyPolicy": "Privacy policy",
+  "exportData": "Download my data",
+  "exportCopied": "Your data (a JSON file) is on the clipboard. Paste it into a note or an email.",
+  "exportError": "Could not get your data.",
+  "deleteAccount": "Delete account",
+  "deleteTitle": "Delete your account for good?",
+  "deleteBody": "We will delete your profile, photo, map of visited countries, trip plans and trips with no other account holders. Shared trips stay with your companions, and your expenses stay there under your nickname so the balances add up. This cannot be undone.",
+  "deleteWord": "DELETE",
+  "deleteTypeHint": "Type {word} to confirm",
+  "deleteConfirm": "Delete for good",
+  "deleteError": "Could not delete the account. Try again.",
+  "deleteDone": "Your account has been deleted."
 }

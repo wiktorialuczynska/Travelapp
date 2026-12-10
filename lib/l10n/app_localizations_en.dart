@@ -756,4 +756,44 @@ class LEn extends L {
 
   @override
   String get budError => 'Could not save the budget.';
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get exportData => 'Download my data';
+
+  @override
+  String get exportCopied =>
+      'Your data (a JSON file) is on the clipboard. Paste it into a note or an email.';
+
+  @override
+  String get exportError => 'Could not get your data.';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteTitle => 'Delete your account for good?';
+
+  @override
+  String get deleteBody =>
+      'We will delete your profile, photo, map of visited countries, trip plans and trips with no other account holders. Shared trips stay with your companions, and your expenses stay there under your nickname so the balances add up. This cannot be undone.';
+
+  @override
+  String get deleteWord => 'DELETE';
+
+  @override
+  String deleteTypeHint(String word) {
+    return 'Type $word to confirm';
+  }
+
+  @override
+  String get deleteConfirm => 'Delete for good';
+
+  @override
+  String get deleteError => 'Could not delete the account. Try again.';
+
+  @override
+  String get deleteDone => 'Your account has been deleted.';
 }

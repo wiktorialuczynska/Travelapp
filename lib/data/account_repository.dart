@@ -39,6 +39,12 @@ abstract class AccountRepository {
 
   /// Ustawia hasło do logowania e-mailem i hasłem.
   Future<void> setPassword(String password);
+
+  /// Wszystkie dane konta do pobrania (prawo dostępu z RODO).
+  Future<Map<String, dynamic>> exportData();
+
+  /// Usuwa konto na zawsze i wylogowuje.
+  Future<void> deleteAccount();
 }
 
 /// Wersja demo: dane w pamięci.
@@ -48,6 +54,9 @@ class InMemoryAccountRepository implements AccountRepository {
 
   Account _account;
   String? password;
+
+  /// Czy konto zostało usunięte (do testów).
+  bool deleted = false;
 
   @override
   Future<Account> load() async => _account;
@@ -65,6 +74,14 @@ class InMemoryAccountRepository implements AccountRepository {
 
   @override
   Future<void> setPassword(String password) async => this.password = password;
+
+  @override
+  Future<Map<String, dynamic>> exportData() async => {
+    'account': {'email': _account.email, 'nickname': _account.nickname, 'language': _account.language},
+  };
+
+  @override
+  Future<void> deleteAccount() async => deleted = true;
 }
 
 /// Wersja z Supabase: tabela profiles i schowek „avatars” (folder = id użytkownika).
@@ -140,4 +157,39 @@ class SupabaseAccountRepository implements AccountRepository {
 
   @override
   Future<void> setPassword(String password) => _client.auth.updateUser(UserAttributes(password: password));
+
+  @override
+  Future<Map<String, dynamic>> exportData() async {
+    final uid = _user.id;
+    final results = await Future.wait<dynamic>([
+      _client.from('profiles').select().eq('id', uid).single(),
+      _client.from('traveler_profiles').select().eq('user_id', uid).maybeSingle(),
+      _client.from('country_visits').select().eq('user_id', uid),
+      _client.from('trip_plans').select().eq('user_id', uid),
+      _client
+          .from('trips')
+          .select(
+            'id, name, currency, budget_minor, created_at, trip_members(id, display_name, user_id), '
+            'expenses(title, amount_minor, currency, category, spent_on, paid_by, original_amount_minor, '
+            'original_currency, fx_rate, expense_shares(member_id, amount_minor)), '
+            'settlements(from_member, to_member, amount_minor, created_at)',
+          ),
+    ]);
+    return {
+      'exported_at': DateTime.now().toUtc().toIso8601String(),
+      'email': _user.email,
+      'profile': results[0],
+      'traveler_profile': results[1],
+      'visited_countries': results[2],
+      'trip_plans': results[3],
+      'trips': results[4],
+    };
+  }
+
+  @override
+  Future<void> deleteAccount() async {
+    await _client.functions.invoke('delete-account', body: {'confirm': true});
+    // Konta już nie ma, więc wylogowujemy tylko na tym urządzeniu.
+    await _client.auth.signOut(scope: SignOutScope.local);
+  }
 }

@@ -450,5 +450,24 @@
   "budHint": "Na cały wyjazd, w walucie wyjazdu.",
   "budRemove": "Usuń budżet",
   "budSave": "Zapisz",
-  "budError": "Nie udało się zapisać budżetu."
+  "budError": "Nie udało się zapisać budżetu.",
+  "privacyPolicy": "Polityka prywatności",
+  "exportData": "Pobierz moje dane",
+  "exportCopied": "Twoje dane (plik JSON) są w schowku. Wklej je np. do notatki albo maila.",
+  "exportError": "Nie udało się pobrać danych.",
+  "deleteAccount": "Usuń konto",
+  "deleteTitle": "Usunąć konto na zawsze?",
+  "deleteBody": "Usuniemy Twój profil, zdjęcie, mapę odwiedzonych krajów, plany podróży i wyjazdy, w których nie ma innych osób z kontem. Wspólne wyjazdy zostaną u współtowarzyszy, a Twoje wydatki zostaną w nich pod Twoim nickiem, żeby rozliczenia się zgadzały. Tego nie da się cofnąć.",
+  "deleteWord": "USUŃ",
+  "deleteTypeHint": "Wpisz {word}, żeby potwierdzić",
+  "@deleteTypeHint": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteConfirm": "Usuń na zawsze",
+  "deleteError": "Nie udało się usunąć konta. Spróbuj ponownie.",
+  "deleteDone": "Konto zostało usunięte."
 }

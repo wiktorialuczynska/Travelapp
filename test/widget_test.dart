@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'test_app.dart';
@@ -274,6 +275,51 @@ void main() {
     await tester.tap(find.text('Zapisz'));
     await tester.pumpAndSettle();
     expect(repo.password, 'mojehaslo1');
+  });
+
+  testWidgets('usunięcie konta wymaga wpisania USUŃ, eksport kopiuje dane', (tester) async {
+    tester.view.physicalSize = const Size(1200, 3000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final repo = InMemoryAccountRepository();
+    var deleted = false;
+    String? clipboard;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'Clipboard.setData') clipboard = (call.arguments as Map)['text'] as String;
+      return null;
+    });
+    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null));
+    await tester.pumpWidget(
+      testApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: AccountSection(
+              repository: repo,
+              onLanguage: (_) {},
+              pickPhoto: noPhoto,
+              onDeleted: () => deleted = true,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('export-data')));
+    await tester.pumpAndSettle();
+    expect(clipboard, contains('demo@podrozniczy.pl'));
+
+    await tester.tap(find.byKey(const Key('delete-account')));
+    await tester.pumpAndSettle();
+    expect(find.text('Usunąć konto na zawsze?'), findsOneWidget);
+    final confirm = find.widgetWithText(FilledButton, 'Usuń na zawsze');
+    expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
+    await tester.enterText(find.byKey(const Key('delete-word')), 'usuń');
+    await tester.pump();
+    await tester.tap(confirm);
+    await tester.pumpAndSettle();
+    expect(repo.deleted, isTrue);
+    expect(deleted, isTrue);
   });
 
   test('Profil podróżnika: zapis i odczyt wiersza bazy', () {

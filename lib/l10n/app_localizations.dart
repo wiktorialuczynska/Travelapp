@@ -1392,6 +1392,78 @@ abstract class L {
   /// In pl, this message translates to:
   /// **'Nie udało się zapisać budżetu.'**
   String get budError;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In pl, this message translates to:
+  /// **'Polityka prywatności'**
+  String get privacyPolicy;
+
+  /// No description provided for @exportData.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pobierz moje dane'**
+  String get exportData;
+
+  /// No description provided for @exportCopied.
+  ///
+  /// In pl, this message translates to:
+  /// **'Twoje dane (plik JSON) są w schowku. Wklej je np. do notatki albo maila.'**
+  String get exportCopied;
+
+  /// No description provided for @exportError.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się pobrać danych.'**
+  String get exportError;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń konto'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usunąć konto na zawsze?'**
+  String get deleteTitle;
+
+  /// No description provided for @deleteBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuniemy Twój profil, zdjęcie, mapę odwiedzonych krajów, plany podróży i wyjazdy, w których nie ma innych osób z kontem. Wspólne wyjazdy zostaną u współtowarzyszy, a Twoje wydatki zostaną w nich pod Twoim nickiem, żeby rozliczenia się zgadzały. Tego nie da się cofnąć.'**
+  String get deleteBody;
+
+  /// No description provided for @deleteWord.
+  ///
+  /// In pl, this message translates to:
+  /// **'USUŃ'**
+  String get deleteWord;
+
+  /// No description provided for @deleteTypeHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wpisz {word}, żeby potwierdzić'**
+  String deleteTypeHint(String word);
+
+  /// No description provided for @deleteConfirm.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń na zawsze'**
+  String get deleteConfirm;
+
+  /// No description provided for @deleteError.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się usunąć konta. Spróbuj ponownie.'**
+  String get deleteError;
+
+  /// No description provided for @deleteDone.
+  ///
+  /// In pl, this message translates to:
+  /// **'Konto zostało usunięte.'**
+  String get deleteDone;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

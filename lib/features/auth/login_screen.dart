@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../config/links.dart';
+
 import '../../data/auth_service.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_tokens.dart';
@@ -253,6 +255,13 @@ class _LoginScreenState extends State<LoginScreen> {
                 ],
                 const SizedBox(height: AppSpacing.m),
                 ...actions,
+                const SizedBox(height: AppSpacing.l),
+                Center(
+                  child: TextButton(
+                    onPressed: () => openPrivacyPolicy(Localizations.localeOf(context).languageCode),
+                    child: Text(l.privacyPolicy, style: t.bodySmall),
+                  ),
+                ),
               ],
             ),
           ),

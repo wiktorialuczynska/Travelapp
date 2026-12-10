@@ -756,4 +756,44 @@ class LPl extends L {
 
   @override
   String get budError => 'Nie udało się zapisać budżetu.';
+
+  @override
+  String get privacyPolicy => 'Polityka prywatności';
+
+  @override
+  String get exportData => 'Pobierz moje dane';
+
+  @override
+  String get exportCopied =>
+      'Twoje dane (plik JSON) są w schowku. Wklej je np. do notatki albo maila.';
+
+  @override
+  String get exportError => 'Nie udało się pobrać danych.';
+
+  @override
+  String get deleteAccount => 'Usuń konto';
+
+  @override
+  String get deleteTitle => 'Usunąć konto na zawsze?';
+
+  @override
+  String get deleteBody =>
+      'Usuniemy Twój profil, zdjęcie, mapę odwiedzonych krajów, plany podróży i wyjazdy, w których nie ma innych osób z kontem. Wspólne wyjazdy zostaną u współtowarzyszy, a Twoje wydatki zostaną w nich pod Twoim nickiem, żeby rozliczenia się zgadzały. Tego nie da się cofnąć.';
+
+  @override
+  String get deleteWord => 'USUŃ';
+
+  @override
+  String deleteTypeHint(String word) {
+    return 'Wpisz $word, żeby potwierdzić';
+  }
+
+  @override
+  String get deleteConfirm => 'Usuń na zawsze';
+
+  @override
+  String get deleteError => 'Nie udało się usunąć konta. Spróbuj ponownie.';
+
+  @override
+  String get deleteDone => 'Konto zostało usunięte.';
 }

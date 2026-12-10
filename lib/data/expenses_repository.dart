@@ -32,7 +32,22 @@ abstract class ExpensesRepository {
     ForeignAmount? original,
   });
 
+  /// Nowa treść zapisanego wydatku (części podziału zastępujemy w całości).
+  Future<void> updateExpense(
+    String tripId,
+    String expenseId, {
+    required String title,
+    required String paidBy,
+    required int amountMinor,
+    required Map<String, int> shares,
+    ExpenseCategory category = ExpenseCategory.other,
+    ForeignAmount? original,
+  });
+
   Future<void> deleteExpense(String tripId, String expenseId);
+
+  /// Budżet wyjazdu w walucie wyjazdu; null usuwa budżet.
+  Future<void> setBudget(String tripId, int? budgetMinor);
 
   /// Kurs EBC: ile [to] kosztuje 1 [from] w dniu [day] (domyślnie dziś).
   Future<FxQuote> fxRate(String from, String to, {DateTime? day});
@@ -55,7 +70,7 @@ class InMemoryExpensesRepository implements ExpensesRepository {
   String _id() => 'id${_next++}';
 
   void _seed() {
-    const trip = Trip(id: 'lizbona', name: 'Lizbona');
+    const trip = Trip(id: 'lizbona', name: 'Lizbona', budgetMinor: 300000);
     _trips[trip.id] = trip;
     _members[trip.id] = [
       const Member(id: 'me', name: 'Ty', isMe: true),
@@ -185,8 +200,41 @@ class InMemoryExpensesRepository implements ExpensesRepository {
   }
 
   @override
+  Future<void> updateExpense(
+    String tripId,
+    String expenseId, {
+    required String title,
+    required String paidBy,
+    required int amountMinor,
+    required Map<String, int> shares,
+    ExpenseCategory category = ExpenseCategory.other,
+    ForeignAmount? original,
+  }) async {
+    checkShares(amountMinor, shares);
+    final list = _expenses[tripId]!;
+    final i = list.indexWhere((e) => e.id == expenseId);
+    if (i < 0) throw StateError('no_expense');
+    list[i] = Expense(
+      id: expenseId,
+      title: title.trim(),
+      paidBy: paidBy,
+      amountMinor: amountMinor,
+      shares: shares,
+      category: category,
+      equalSplit: looksEqual(shares),
+      original: original,
+    );
+  }
+
+  @override
   Future<void> deleteExpense(String tripId, String expenseId) async =>
       _expenses[tripId]!.removeWhere((e) => e.id == expenseId);
+
+  @override
+  Future<void> setBudget(String tripId, int? budgetMinor) async {
+    if (budgetMinor != null && budgetMinor <= 0) throw ArgumentError('Budżet musi być większy od zera');
+    _trips[tripId] = _trips[tripId]!.withBudget(budgetMinor);
+  }
 
   @override
   Future<void> addSettlement(String tripId, Transfer t) async =>
@@ -203,7 +251,10 @@ class SupabaseExpensesRepository implements ExpensesRepository {
 
   @override
   Future<List<Trip>> trips() async {
-    final rows = await _client.from('trips').select('id, name, currency').order('created_at', ascending: false);
+    final rows = await _client
+        .from('trips')
+        .select('id, name, currency, budget_minor')
+        .order('created_at', ascending: false);
     return [for (final r in rows) _trip(r)];
   }
 
@@ -212,7 +263,7 @@ class SupabaseExpensesRepository implements ExpensesRepository {
     final row = await _client
         .from('trips')
         .insert({'owner_id': _uid, 'name': name.trim(), 'currency': currency})
-        .select('id, name, currency')
+        .select('id, name, currency, budget_minor')
         .single();
     final trip = _trip(row);
     if (guests.isNotEmpty) {
@@ -226,7 +277,7 @@ class SupabaseExpensesRepository implements ExpensesRepository {
   @override
   Future<TripLedger> ledger(String tripId) async {
     final results = await Future.wait([
-      _client.from('trips').select('id, name, currency').eq('id', tripId).single(),
+      _client.from('trips').select('id, name, currency, budget_minor').eq('id', tripId).single(),
       _client
           .from('trip_members')
           .select('id, user_id, display_name, invite_email')
@@ -380,7 +431,41 @@ class SupabaseExpensesRepository implements ExpensesRepository {
   }
 
   @override
+  Future<void> updateExpense(
+    String tripId,
+    String expenseId, {
+    required String title,
+    required String paidBy,
+    required int amountMinor,
+    required Map<String, int> shares,
+    ExpenseCategory category = ExpenseCategory.other,
+    ForeignAmount? original,
+  }) async {
+    checkShares(amountMinor, shares);
+    await _client.rpc(
+      'update_trip_expense',
+      params: {
+        'p_expense': expenseId,
+        'p_title': title.trim(),
+        'p_paid_by': paidBy,
+        'p_amount_minor': amountMinor,
+        'p_category': category.dbValue,
+        'p_shares': [
+          for (final e in shares.entries) {'member_id': e.key, 'amount_minor': e.value},
+        ],
+        'p_original_amount_minor': original?.amountMinor,
+        'p_original_currency': original?.currency,
+        'p_fx_rate': original?.rate,
+      },
+    );
+  }
+
+  @override
   Future<void> deleteExpense(String tripId, String expenseId) => _client.from('expenses').delete().eq('id', expenseId);
+
+  @override
+  Future<void> setBudget(String tripId, int? budgetMinor) =>
+      _client.rpc('set_trip_budget', params: {'p_trip': tripId, 'p_budget_minor': budgetMinor});
 
   @override
   Future<void> addSettlement(String tripId, Transfer t) => _client.from('settlements').insert({
@@ -390,8 +475,12 @@ class SupabaseExpensesRepository implements ExpensesRepository {
     'amount_minor': t.amountMinor,
   });
 
-  Trip _trip(Map<String, dynamic> r) =>
-      Trip(id: r['id'] as String, name: r['name'] as String, currency: (r['currency'] as String?) ?? 'PLN');
+  Trip _trip(Map<String, dynamic> r) => Trip(
+    id: r['id'] as String,
+    name: r['name'] as String,
+    currency: (r['currency'] as String?) ?? 'PLN',
+    budgetMinor: (r['budget_minor'] as num?)?.toInt(),
+  );
 }
 
 /// Suma części musi równać się kwocie.

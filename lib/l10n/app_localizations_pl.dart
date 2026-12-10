@@ -717,4 +717,43 @@ class LPl extends L {
   String exConverted(String amount) {
     return 'Razem w walucie wyjazdu: $amount';
   }
+
+  @override
+  String get exEditExpense => 'Popraw wydatek';
+
+  @override
+  String get exSaveChanges => 'Zapisz zmiany';
+
+  @override
+  String get budTitle => 'Budżet';
+
+  @override
+  String get budSet => 'Ustaw budżet wyjazdu';
+
+  @override
+  String budSpent(String spent, String budget) {
+    return 'Wydane $spent z $budget';
+  }
+
+  @override
+  String budLeft(String amount) {
+    return 'Zostało $amount';
+  }
+
+  @override
+  String budOver(String amount) {
+    return 'Ponad budżet o $amount';
+  }
+
+  @override
+  String get budHint => 'Na cały wyjazd, w walucie wyjazdu.';
+
+  @override
+  String get budRemove => 'Usuń budżet';
+
+  @override
+  String get budSave => 'Zapisz';
+
+  @override
+  String get budError => 'Nie udało się zapisać budżetu.';
 }

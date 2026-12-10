@@ -717,4 +717,43 @@ class LEn extends L {
   String exConverted(String amount) {
     return 'In the trip currency: $amount';
   }
+
+  @override
+  String get exEditExpense => 'Edit expense';
+
+  @override
+  String get exSaveChanges => 'Save changes';
+
+  @override
+  String get budTitle => 'Budget';
+
+  @override
+  String get budSet => 'Set a trip budget';
+
+  @override
+  String budSpent(String spent, String budget) {
+    return 'Spent $spent of $budget';
+  }
+
+  @override
+  String budLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String budOver(String amount) {
+    return 'Over budget by $amount';
+  }
+
+  @override
+  String get budHint => 'For the whole trip, in the trip currency.';
+
+  @override
+  String get budRemove => 'Remove budget';
+
+  @override
+  String get budSave => 'Save';
+
+  @override
+  String get budError => 'Could not save the budget.';
 }

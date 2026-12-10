@@ -90,6 +90,8 @@ Wydatek zapisuje RPC `add_trip_expense`. Stara `add_expense` zostaje na razie dl
 
 Wdrożenie: `supabase functions deploy fx-rate`.
 
+Zapisany wydatek poprawia RPC `update_trip_expense` (zastępuje też podział). Budżet wyjazdu to `trips.budget_minor` w walucie wyjazdu; ustawia go każdy uczestnik przez RPC `set_trip_budget` (zwykła zmiana wyjazdu jest tylko dla właściciela).
+
 ## 6. Wersja w przeglądarce (testy na iPhonie bez Maca)
 
 Strona stoi na GitHub Pages w osobnym repo `podrozniczy-web` (tylko zbudowane pliki): https://wiktorialuczynska.github.io/podrozniczy-web/

@@ -53,13 +53,22 @@ class _TripScreenState extends State<TripScreen> {
     await _load();
   }
 
-  Future<void> _addExpense(TripLedger ledger) async {
+  Future<void> _addExpense(TripLedger ledger, [Expense? expense]) async {
     final saved = await Navigator.of(context).push<bool>(
       MaterialPageRoute(
-        builder: (_) => AddExpenseScreen(repository: widget.repository, ledger: ledger),
+        builder: (_) => AddExpenseScreen(repository: widget.repository, ledger: ledger, expense: expense),
       ),
     );
     if (saved == true) await _load();
+  }
+
+  Future<void> _editBudget(TripLedger ledger) async {
+    final result = await showDialog<({int? budget})>(
+      context: context,
+      builder: (_) => BudgetDialog(trip: ledger.trip),
+    );
+    if (result == null || !mounted) return;
+    await _guard(() => widget.repository.setBudget(ledger.trip.id, result.budget), L.of(context).budError);
   }
 
   Future<void> _settle(TripLedger ledger, Transfer t) async {
@@ -147,6 +156,8 @@ class _TripScreenState extends State<TripScreen> {
         MembersRow(members: ledger.members),
         const SizedBox(height: AppSpacing.s),
         BalanceCard(ledger: ledger),
+        const SizedBox(height: AppSpacing.s),
+        BudgetCard(ledger: ledger, onEdit: () => _editBudget(ledger)),
         if (transfers.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.m),
           Text(L.of(context).trToPay, style: t.titleMedium),
@@ -190,6 +201,7 @@ class _TripScreenState extends State<TripScreen> {
             onDismissed: (_) => _delete(ledger, e),
             child: ListTile(
               contentPadding: EdgeInsets.zero,
+              onTap: () => _addExpense(ledger, e),
               title: Text(e.title, style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
               subtitle: Text(
                 L
@@ -361,6 +373,122 @@ class _AddMemberDialogState extends State<AddMemberDialog> {
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: Text(l.dialogCancel)),
         FilledButton(onPressed: () => _ok(l), child: Text(l.trAdd)),
+      ],
+    );
+  }
+}
+
+/// Budżet wyjazdu: ile wydano z budżetu, pasek i ile zostało. Bez budżetu przycisk „Ustaw budżet”.
+class BudgetCard extends StatelessWidget {
+  const BudgetCard({super.key, required this.ledger, required this.onEdit});
+
+  final TripLedger ledger;
+  final VoidCallback onEdit;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final t = Theme.of(context).textTheme;
+    final budget = ledger.trip.budgetMinor;
+    if (budget == null) {
+      return Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton.icon(
+          key: const Key('budget-set'),
+          onPressed: onEdit,
+          icon: const Icon(Icons.savings_outlined),
+          label: Text(l.budSet),
+        ),
+      );
+    }
+    final spent = ledger.totalMinor;
+    final left = budget - spent;
+    final over = left < 0;
+    final color = over ? AppColors.coral : AppColors.accent;
+    return Card(
+      child: InkWell(
+        key: const Key('budget-card'),
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        onTap: onEdit,
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.m),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Expanded(child: Text(l.budTitle, style: t.titleMedium)),
+                  Text(
+                    over ? l.budOver(ledger.format(-left)) : l.budLeft(ledger.format(left)),
+                    style: t.bodyMedium?.copyWith(color: color, fontWeight: FontWeight.w700),
+                  ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.s),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(AppRadius.button),
+                child: LinearProgressIndicator(
+                  value: (spent / budget).clamp(0.0, 1.0),
+                  minHeight: 10,
+                  color: color,
+                  backgroundColor: AppColors.line,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.s),
+              Text(l.budSpent(ledger.format(spent), ledger.format(budget)), style: t.bodySmall),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Okno ustawiania budżetu. Zwraca nowy budżet (null = usuń) albo null, gdy anulowano.
+class BudgetDialog extends StatefulWidget {
+  const BudgetDialog({super.key, required this.trip});
+
+  final Trip trip;
+
+  @override
+  State<BudgetDialog> createState() => _BudgetDialogState();
+}
+
+class _BudgetDialogState extends State<BudgetDialog> {
+  late final _amount = TextEditingController(
+    text: widget.trip.budgetMinor == null ? '' : formatAmountInput(widget.trip.budgetMinor!, widget.trip.currency),
+  );
+
+  @override
+  void dispose() {
+    _amount.dispose();
+    super.dispose();
+  }
+
+  int? get _value => parseAmount(_amount.text, widget.trip.currency);
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final value = _value;
+    return AlertDialog(
+      title: Text(l.budTitle),
+      content: TextField(
+        key: const Key('budget-amount'),
+        controller: _amount,
+        autofocus: true,
+        keyboardType: TextInputType.numberWithOptions(decimal: currencyDecimals(widget.trip.currency) > 0),
+        decoration: InputDecoration(helperText: l.budHint, suffixText: currencyUnit(widget.trip.currency)),
+        onChanged: (_) => setState(() {}),
+      ),
+      actions: [
+        if (widget.trip.budgetMinor != null)
+          TextButton(onPressed: () => Navigator.pop(context, (budget: null)), child: Text(l.budRemove)),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(l.dialogCancel)),
+        FilledButton(
+          onPressed: value == null || value <= 0 ? null : () => Navigator.pop(context, (budget: value)),
+          child: Text(l.budSave),
+        ),
       ],
     );
   }

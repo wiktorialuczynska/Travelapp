@@ -279,8 +279,7 @@ class _TripScreenState extends State<TripScreen> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Text(ledger.format(e.amountMinor), style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w700)),
-                  if (e.original case final o?)
-                    Text(formatMinor(o.amountMinor, o.currency), style: t.bodySmall?.copyWith(color: AppColors.muted)),
+                  if (e.original case final o?) Text(formatMinor(o.amountMinor, o.currency), style: t.bodySmall),
                 ],
               ),
             ),
@@ -313,7 +312,7 @@ class BalanceCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label, style: const TextStyle(color: Colors.white70)),
+          Text(label, style: const TextStyle(color: Colors.white)),
           Text(amount, style: t.headlineMedium?.copyWith(color: Colors.white)),
         ],
       ),
@@ -364,7 +363,7 @@ class MembersRow extends StatelessWidget {
                       if (m.isInvited)
                         Text(
                           l.invPending,
-                          style: t.bodySmall?.copyWith(fontSize: 10),
+                          style: t.bodySmall?.copyWith(fontSize: 11.5),
                           maxLines: 2,
                           textAlign: TextAlign.center,
                         ),
@@ -474,7 +473,8 @@ class BudgetCard extends StatelessWidget {
     final spent = ledger.totalMinor;
     final left = budget - spent;
     final over = left < 0;
-    final color = over ? AppColors.coral : AppColors.accent;
+    final scheme = Theme.of(context).colorScheme;
+    final color = over ? scheme.error : scheme.secondary;
     return Card(
       child: InkWell(
         key: const Key('budget-card'),

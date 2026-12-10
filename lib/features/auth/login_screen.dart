@@ -296,7 +296,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ...fields,
                 if (_error != null) ...[
                   const SizedBox(height: AppSpacing.s),
-                  Text(_error!, style: t.bodySmall?.copyWith(color: AppColors.coral)),
+                  Text(_error!, style: t.bodySmall?.copyWith(color: Theme.of(context).colorScheme.error)),
                 ],
                 const SizedBox(height: AppSpacing.m),
                 ...actions,

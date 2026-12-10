@@ -160,7 +160,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         Text(age == null ? l.prAgeUnknown : l.prAge(age), style: t.titleSmall),
         if (_error != null) ...[
           const SizedBox(height: AppSpacing.s),
-          Text(_error!, style: t.bodySmall?.copyWith(color: AppColors.coral)),
+          Text(_error!, style: t.bodySmall?.copyWith(color: Theme.of(context).colorScheme.error)),
         ],
         const SizedBox(height: AppSpacing.m),
         FilledButton(onPressed: _dirty && !_saving ? _save : null, child: Text(_saving ? l.saving : l.prSave)),

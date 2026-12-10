@@ -204,7 +204,7 @@ class _PlannerScreenState extends State<PlannerScreen> {
             ),
         ],
         const SizedBox(height: AppSpacing.s),
-        Text(l.plCheckHours, style: t.bodySmall?.copyWith(color: AppColors.muted)),
+        Text(l.plCheckHours, style: t.bodySmall),
         const SizedBox(height: AppSpacing.m),
         TextField(
           controller: _feedback,
@@ -241,7 +241,7 @@ class _StopRow extends StatelessWidget {
             width: 52,
             child: Text(
               stop.time,
-              style: t.titleSmall?.copyWith(color: AppColors.primary, fontWeight: FontWeight.w700),
+              style: t.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary, fontWeight: FontWeight.w700),
             ),
           ),
           Expanded(
@@ -263,10 +263,7 @@ class _StopRow extends StatelessWidget {
                 ],
                 if (stop.funFact.isNotEmpty) ...[
                   const SizedBox(height: 2),
-                  Text(
-                    l.plFunFact(stop.funFact),
-                    style: t.bodySmall?.copyWith(fontStyle: FontStyle.italic, color: AppColors.muted),
-                  ),
+                  Text(l.plFunFact(stop.funFact), style: t.bodySmall?.copyWith(fontStyle: FontStyle.italic)),
                 ],
               ],
             ),

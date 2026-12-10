@@ -4,6 +4,9 @@
 //  Zmień wartość, zapisz plik, a cała aplikacja się dostosuje.
 //  Styl „D · Pocztówka” + mapa papierowa, wybrane przez Wikę 10.12.2026:
 //  https://claude.ai/artifact/WHRSKZVrMVRhDJruoqcmU1
+//  Kolory „A · Pocztówka czytelna” (10.12.2026): każdy tekst ma kontrast co najmniej 4,5:1
+//  (norma WCAG AA). Porównanie wariantów: https://claude.ai/artifact/1Uj2srvz2yEhmR4scbBKNt
+//  Zmieniając kolor tekstu, sprawdź kontrast, np. na https://webaim.org/resources/contrastchecker/
 //  Kolory zapisujemy jako 0xFF + kod HEX, np. #1F3BFF -> 0xFF1F3BFF.
 // ============================================================
 
@@ -14,10 +17,10 @@ class AppColors {
   AppColors._();
 
   /// Główny kolor (przyciski, aktywna zakładka, odwiedzone kraje).
-  static const primary = Color(0xFFE2302C);
+  static const primary = Color(0xFFCA201C);
 
   /// Akcent (mięta): hidden gems, kraje „planuję”, wyróżnienia.
-  static const accent = Color(0xFF0F8F7B);
+  static const accent = Color(0xFF0C7363);
 
   /// Błędy i ostrzeżenia.
   static const coral = Color(0xFFB3261E);
@@ -26,7 +29,7 @@ class AppColors {
   static const ink = Color(0xFF23142B);
 
   /// Tekst pomocniczy (podpisy, godziny otwarcia).
-  static const muted = Color(0xFF6A5665);
+  static const muted = Color(0xFF5F4D5A);
 
   /// Tło ekranów.
   static const background = Color(0xFFFFFFFF);
@@ -56,6 +59,18 @@ class AppColors {
   static const darkBackground = Color(0xFF1C1220);
   static const darkSurface = Color(0xFF2A1D2E);
   static const darkInk = Color(0xFFFFF3EE);
+
+  /// Kolor główny na ciemnym tle (jaśniejszy, żeby był czytelny); tekst na nim w kolorze darkBackground.
+  static const darkPrimary = Color(0xFFFF6B5E);
+
+  /// Akcent na ciemnym tle.
+  static const darkAccent = Color(0xFF4FD1B5);
+
+  /// Tekst pomocniczy na ciemnym tle.
+  static const darkMuted = Color(0xFFC9B6C3);
+
+  /// Błędy na ciemnym tle.
+  static const darkCoral = Color(0xFFFF8A80);
 }
 
 /// Czcionki (z Google Fonts: https://fonts.google.com).
@@ -75,7 +90,7 @@ class AppTextSizes {
   static const title = 26.0;
   static const heading = 20.0;
   static const body = 15.0;
-  static const small = 12.5;
+  static const small = 13.5;
   static const bigNumber = 40.0;
 }
 

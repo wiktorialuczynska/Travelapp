@@ -31,10 +31,12 @@ class LPl extends L {
   String get loginWithPassword => 'Hasło';
 
   @override
-  String get loginIntroCode => 'Zaloguj się e-mailem. Wyślemy Ci kod do logowania, bez hasła.';
+  String get loginIntroCode =>
+      'Zaloguj się e-mailem. Wyślemy Ci kod do logowania, bez hasła.';
 
   @override
-  String get loginIntroPassword => 'Zaloguj się e-mailem i hasłem albo załóż nowe konto.';
+  String get loginIntroPassword =>
+      'Zaloguj się e-mailem i hasłem albo załóż nowe konto.';
 
   @override
   String get emailLabel => 'E-mail';
@@ -101,7 +103,8 @@ class LPl extends L {
       'Nie udało się wysłać wiadomości. Sprawdź internet i spróbuj ponownie. Nową można wysłać co minutę.';
 
   @override
-  String get errTooManyEmails => 'Wysłaliśmy już za dużo wiadomości. Spróbuj ponownie za godzinę.';
+  String get errTooManyEmails =>
+      'Wysłaliśmy już za dużo wiadomości. Spróbuj ponownie za godzinę.';
 
   @override
   String get errCode => 'Kod jest nieprawidłowy albo wygasł. Wyślij nowy.';
@@ -110,13 +113,16 @@ class LPl extends L {
   String get errWrongPassword => 'Zły e-mail albo hasło.';
 
   @override
-  String get errEmailNotConfirmed => 'Ten adres nie jest jeszcze potwierdzony. Zaloguj się kodem z e-maila.';
+  String get errEmailNotConfirmed =>
+      'Ten adres nie jest jeszcze potwierdzony. Zaloguj się kodem z e-maila.';
 
   @override
-  String get errAccountExists => 'Konto z tym adresem już istnieje. Zaloguj się albo użyj „Nie pamiętam hasła”.';
+  String get errAccountExists =>
+      'Konto z tym adresem już istnieje. Zaloguj się albo użyj „Nie pamiętam hasła”.';
 
   @override
-  String get errWeakPassword => 'To hasło jest za słabe. Użyj dłuższego, z cyframi lub znakami.';
+  String get errWeakPassword =>
+      'To hasło jest za słabe. Użyj dłuższego, z cyframi lub znakami.';
 
   @override
   String get errGeneric => 'Coś poszło nie tak. Spróbuj ponownie.';
@@ -131,7 +137,8 @@ class LPl extends L {
   String get onbProfileTitle => 'Jak mają Cię widzieć znajomi?';
 
   @override
-  String get onbProfileText => 'Nick i zdjęcie zobaczą osoby, z którymi dzielisz wyjazdy i wydatki.';
+  String get onbProfileText =>
+      'Nick i zdjęcie zobaczą osoby, z którymi dzielisz wyjazdy i wydatki.';
 
   @override
   String get nicknameLabel => 'Nick';
@@ -146,7 +153,8 @@ class LPl extends L {
   String get changePhoto => 'Zmień zdjęcie';
 
   @override
-  String get errPhoto => 'Nie udało się wgrać zdjęcia. Wybierz JPG lub PNG do 2 MB.';
+  String get errPhoto =>
+      'Nie udało się wgrać zdjęcia. Wybierz JPG lub PNG do 2 MB.';
 
   @override
   String get next => 'Dalej';
@@ -173,7 +181,8 @@ class LPl extends L {
   String get setPassword => 'Ustaw hasło';
 
   @override
-  String get setPasswordText => 'Po ustawieniu hasła możesz logować się e-mailem i hasłem, bez czekania na kod.';
+  String get setPasswordText =>
+      'Po ustawieniu hasła możesz logować się e-mailem i hasłem, bez czekania na kod.';
 
   @override
   String get passwordSaved => 'Hasło zapisane.';

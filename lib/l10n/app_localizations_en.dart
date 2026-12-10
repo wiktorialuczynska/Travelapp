@@ -31,10 +31,12 @@ class LEn extends L {
   String get loginWithPassword => 'Password';
 
   @override
-  String get loginIntroCode => 'Sign in with your email. We will send you a one-time code, no password needed.';
+  String get loginIntroCode =>
+      'Sign in with your email. We will send you a one-time code, no password needed.';
 
   @override
-  String get loginIntroPassword => 'Sign in with your email and password, or create a new account.';
+  String get loginIntroPassword =>
+      'Sign in with your email and password, or create a new account.';
 
   @override
   String get emailLabel => 'Email';
@@ -94,14 +96,16 @@ class LEn extends L {
   String get errCodeFormat => 'Enter the code from the email (digits only).';
 
   @override
-  String get errPasswordShort => 'The password must be at least 8 characters long.';
+  String get errPasswordShort =>
+      'The password must be at least 8 characters long.';
 
   @override
   String get errSend =>
       'Could not send the email. Check your connection and try again. You can request a new one every minute.';
 
   @override
-  String get errTooManyEmails => 'We have sent too many emails. Please try again in an hour.';
+  String get errTooManyEmails =>
+      'We have sent too many emails. Please try again in an hour.';
 
   @override
   String get errCode => 'The code is wrong or has expired. Request a new one.';
@@ -110,13 +114,16 @@ class LEn extends L {
   String get errWrongPassword => 'Wrong email or password.';
 
   @override
-  String get errEmailNotConfirmed => 'This address is not confirmed yet. Sign in with an email code.';
+  String get errEmailNotConfirmed =>
+      'This address is not confirmed yet. Sign in with an email code.';
 
   @override
-  String get errAccountExists => 'An account with this email already exists. Sign in or use “Forgot password”.';
+  String get errAccountExists =>
+      'An account with this email already exists. Sign in or use “Forgot password”.';
 
   @override
-  String get errWeakPassword => 'This password is too weak. Use a longer one with digits or symbols.';
+  String get errWeakPassword =>
+      'This password is too weak. Use a longer one with digits or symbols.';
 
   @override
   String get errGeneric => 'Something went wrong. Please try again.';
@@ -131,7 +138,8 @@ class LEn extends L {
   String get onbProfileTitle => 'How should your friends see you?';
 
   @override
-  String get onbProfileText => 'Your nickname and photo are visible to people you share trips and expenses with.';
+  String get onbProfileText =>
+      'Your nickname and photo are visible to people you share trips and expenses with.';
 
   @override
   String get nicknameLabel => 'Nickname';
@@ -146,7 +154,8 @@ class LEn extends L {
   String get changePhoto => 'Change photo';
 
   @override
-  String get errPhoto => 'Could not upload the photo. Choose a JPG or PNG up to 2 MB.';
+  String get errPhoto =>
+      'Could not upload the photo. Choose a JPG or PNG up to 2 MB.';
 
   @override
   String get next => 'Next';
@@ -173,7 +182,8 @@ class LEn extends L {
   String get setPassword => 'Set password';
 
   @override
-  String get setPasswordText => 'With a password you can sign in with email and password, without waiting for a code.';
+  String get setPasswordText =>
+      'With a password you can sign in with email and password, without waiting for a code.';
 
   @override
   String get passwordSaved => 'Password saved.';

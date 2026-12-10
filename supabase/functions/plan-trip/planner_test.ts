@@ -1,6 +1,13 @@
 import { assert, assertEquals, assertStringIncludes } from "jsr:@std/assert@1";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
-import { describeTraveler, feedbackText, firstRequestText, PlanSchema } from "./planner.ts";
+import {
+  describeTraveler,
+  feedbackText,
+  firstRequestText,
+  planLanguage,
+  PlanSchema,
+  TravelRequestSchema,
+} from "./planner.ts";
 
 const profile = {
   interests: ["jedzenie", "historia"],
@@ -71,4 +78,11 @@ Deno.test("plan po angielsku: prośba mówi, w jakim języku pisać", () => {
   assertStringIncludes(en, "angielski");
   const pl = firstRequestText({ destination: "Lizbona", days: 2, language: "pl" }, null);
   assertStringIncludes(pl, "Język planu: polski.");
+});
+
+Deno.test("plan po ukraińsku i niemiecku; nieznany kod to polski", () => {
+  assertStringIncludes(firstRequestText({ destination: "Kyiv", days: 2, language: "uk" }, null), "ukraiński");
+  assertStringIncludes(firstRequestText({ destination: "Wien", days: 2, language: "de" }, null), "niemiecki");
+  assertEquals(planLanguage("xx"), "pl");
+  assertEquals(TravelRequestSchema.safeParse({ destination: "Roma", days: 3, language: "it" }).success, true);
 });

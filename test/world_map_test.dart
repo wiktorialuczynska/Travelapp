@@ -49,6 +49,20 @@ void main() {
       expect(countries.firstWhere((c) => c.iso == 'GL').isUnMember, isFalse); // Grenlandia to terytorium Danii
     });
 
+    test('nazwy krajów w każdym języku aplikacji', () {
+      final de = countries.firstWhere((c) => c.iso == 'DE');
+      expect(de.nameIn('pl'), 'Niemcy');
+      expect(de.nameIn('en'), 'Germany');
+      expect(de.nameIn('de'), 'Deutschland');
+      expect(de.nameIn('es'), 'Alemania');
+      expect(de.nameIn('fr'), 'Allemagne');
+      expect(de.nameIn('it'), 'Germania');
+      expect(de.nameIn('uk'), 'Німеччина');
+      for (final lang in ['de', 'es', 'fr', 'it', 'uk']) {
+        expect(countries.where((c) => c.isUnMember && c.names[lang] == null), isEmpty, reason: lang);
+      }
+    });
+
     test('rozpoznaje kraj po współrzędnych', () {
       expect(countryAt(countries, 21.01, 52.23)?.iso, 'PL'); // Warszawa
       expect(countryAt(countries, -7.91, 38.57)?.iso, 'PT'); // Évora

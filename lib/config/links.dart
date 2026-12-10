@@ -7,6 +7,6 @@ const appUrl = 'https://wiktorialuczynska.github.io/podrozniczy-web/';
 /// Po zakupie domeny zmienić na adres w domenie.
 const privacyPolicyUrl = 'https://wiktorialuczynska.github.io/podrozniczy-web/privacy.html';
 
-/// Otwiera politykę prywatności w przeglądarce, w wersji językowej aplikacji.
+/// Otwiera politykę prywatności: po polsku albo (dla pozostałych języków) po angielsku.
 Future<void> openPrivacyPolicy(String language) =>
-    launchUrl(Uri.parse(language == 'en' ? '$privacyPolicyUrl#en' : privacyPolicyUrl));
+    launchUrl(Uri.parse(language == 'pl' ? privacyPolicyUrl : '$privacyPolicyUrl#en'));

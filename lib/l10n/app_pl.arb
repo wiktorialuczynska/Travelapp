@@ -1,0 +1,83 @@
+{
+  "@@locale": "pl",
+  "appName": "Podróżniczy",
+  "navPlan": "Plan",
+  "navMap": "Mapa",
+  "navExpenses": "Wydatki",
+  "navProfile": "Profil",
+  "loginWithCode": "Kod z e-maila",
+  "loginWithPassword": "Hasło",
+  "loginIntroCode": "Zaloguj się e-mailem. Wyślemy Ci kod do logowania, bez hasła.",
+  "loginIntroPassword": "Zaloguj się e-mailem i hasłem albo załóż nowe konto.",
+  "emailLabel": "E-mail",
+  "passwordLabel": "Hasło",
+  "newPasswordLabel": "Nowe hasło",
+  "codeLabel": "Kod z e-maila",
+  "sendCode": "Wyślij kod",
+  "signIn": "Zaloguj",
+  "createAccount": "Załóż konto",
+  "forgotPassword": "Nie pamiętam hasła",
+  "changeEmail": "Zmień e-mail",
+  "back": "Wróć",
+  "codeSentTo": "Wysłaliśmy kod na {email}. Wpisz go poniżej. Wiadomość może trafić do spamu.",
+  "@codeSentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmSignupTo": "Konto prawie gotowe. Wpisz kod, który wysłaliśmy na {email}, żeby potwierdzić adres.",
+  "@confirmSignupTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "resetSentTo": "Wysłaliśmy kod na {email}. Wpisz go i ustaw nowe hasło.",
+  "@resetSentTo": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "setNewPassword": "Ustaw nowe hasło",
+  "pleaseWait": "Chwileczkę…",
+  "errEmail": "Wpisz poprawny adres e-mail.",
+  "errCodeFormat": "Wpisz kod z wiadomości (same cyfry).",
+  "errPasswordShort": "Hasło musi mieć co najmniej 8 znaków.",
+  "errSend": "Nie udało się wysłać wiadomości. Sprawdź internet i spróbuj ponownie. Nową można wysłać co minutę.",
+  "errTooManyEmails": "Wysłaliśmy już za dużo wiadomości. Spróbuj ponownie za godzinę.",
+  "errCode": "Kod jest nieprawidłowy albo wygasł. Wyślij nowy.",
+  "errWrongPassword": "Zły e-mail albo hasło.",
+  "errEmailNotConfirmed": "Ten adres nie jest jeszcze potwierdzony. Zaloguj się kodem z e-maila.",
+  "errAccountExists": "Konto z tym adresem już istnieje. Zaloguj się albo użyj „Nie pamiętam hasła”.",
+  "errWeakPassword": "To hasło jest za słabe. Użyj dłuższego, z cyframi lub znakami.",
+  "errGeneric": "Coś poszło nie tak. Spróbuj ponownie.",
+  "onbLanguageTitle": "Wybierz język",
+  "onbLanguageText": "Możesz go później zmienić w profilu.",
+  "onbProfileTitle": "Jak mają Cię widzieć znajomi?",
+  "onbProfileText": "Nick i zdjęcie zobaczą osoby, z którymi dzielisz wyjazdy i wydatki.",
+  "nicknameLabel": "Nick",
+  "errNickname": "Nick musi mieć od 1 do 40 znaków.",
+  "addPhoto": "Dodaj zdjęcie",
+  "changePhoto": "Zmień zdjęcie",
+  "errPhoto": "Nie udało się wgrać zdjęcia. Wybierz JPG lub PNG do 2 MB.",
+  "next": "Dalej",
+  "start": "Zaczynamy",
+  "save": "Zapisz",
+  "saving": "Zapisuję…",
+  "cancel": "Anuluj",
+  "accountSection": "Konto",
+  "languageLabel": "Język aplikacji",
+  "setPassword": "Ustaw hasło",
+  "setPasswordText": "Po ustawieniu hasła możesz logować się e-mailem i hasłem, bez czekania na kod.",
+  "passwordSaved": "Hasło zapisane.",
+  "accountSaved": "Zapisano.",
+  "errSave": "Nie udało się zapisać. Spróbuj ponownie.",
+  "errLoad": "Nie udało się wczytać danych.",
+  "retry": "Spróbuj ponownie",
+  "signOut": "Wyloguj"
+}

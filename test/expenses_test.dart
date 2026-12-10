@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'test_app.dart';
+
 import 'package:google_fonts/google_fonts.dart';
 import 'package:podrozniczy/data/expenses.dart';
 import 'package:podrozniczy/data/expenses_repository.dart';
@@ -89,7 +92,7 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
-        MaterialApp(
+        testApp(
           home: Scaffold(body: ExpensesScreen(repository: repo)),
         ),
       );

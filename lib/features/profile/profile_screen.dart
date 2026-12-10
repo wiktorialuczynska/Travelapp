@@ -1,16 +1,23 @@
 import 'package:flutter/material.dart';
 
+import '../../data/account_repository.dart';
 import '../../data/profile_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../data/traveler_profile.dart';
 import '../../theme/app_tokens.dart';
+import 'account_section.dart';
 
 const travelInterests = ['Jedzenie', 'Widoki', 'Historia', 'Muzea', 'Natura', 'Nocne życie', 'Plaże', 'Sztuka uliczna'];
 const tempoLabels = ['bardzo spokojne', 'spokojne', 'zrównoważone', 'intensywne', 'maraton'];
 
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({super.key, required this.repository, this.onSignOut});
+  const ProfileScreen({super.key, required this.repository, this.account, this.onLanguage, this.onSignOut});
 
   final ProfileRepository repository;
+
+  /// Konto (nick, zdjęcie, język, hasło); null ukrywa tę część.
+  final AccountRepository? account;
+  final ValueChanged<String>? onLanguage;
   final Future<void> Function()? onSignOut;
 
   @override
@@ -72,6 +79,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.m),
       children: [
+        if (widget.account != null) ...[
+          AccountSection(repository: widget.account!, onLanguage: widget.onLanguage ?? (_) {}),
+          const Divider(height: AppSpacing.xl),
+        ],
         Text('Profil podróżnika', style: t.bodySmall),
         Text('Jak lubisz podróżować?', style: t.headlineMedium),
         const SizedBox(height: AppSpacing.l),
@@ -131,7 +142,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           onPressed: _dirty && !_saving ? _save : null,
           child: Text(_saving ? 'Zapisuję…' : 'Zapisz preferencje'),
         ),
-        if (widget.onSignOut != null) TextButton(onPressed: () => widget.onSignOut!(), child: const Text('Wyloguj')),
+        if (widget.onSignOut != null)
+          TextButton(onPressed: () => widget.onSignOut!(), child: Text(L.of(context).signOut)),
       ],
     );
   }

@@ -30,7 +30,7 @@ Tworzy tabele `profiles`, `traveler_profiles`, `country_visits` z zasadami dost�
 Aplikacja wysyła e-mail z kodem, a użytkownik wpisuje go na ekranie logowania. Link z wiadomości działa jako zapas (`pl.podrozniczy://login-callback` w aplikacji, adres strony na webie).
 
 1. **Własny SMTP** (bez niego Supabase nie pozwala zmieniać szablonów, a limit to kilka maili na godzinę): **Authentication → Emails → SMTP Settings → Enable custom SMTP**. Do testów wystarczy Gmail: host `smtp.gmail.com`, port `587`, login = adres Gmail, hasło = [hasło do aplikacji Google](https://myaccount.google.com/apppasswords). Przed betą: własna domena + Resend.
-2. **Szablony**: w **Authentication → Emails → Templates** podmień treść szablonów **Confirm signup** (pierwsze logowanie) i **Magic Link** (kolejne):
+2. **Szablony**: w **Authentication → Emails → Templates** podmień treść szablonów **Confirm signup** (pierwsze logowanie i potwierdzenie konta z hasłem), **Magic Link** (kolejne logowania) i **Reset Password** („Nie pamiętam hasła”):
 
    Temat: `Twój kod do Podróżniczego`
 
@@ -41,6 +41,8 @@ Aplikacja wysyła e-mail z kodem, a użytkownik wpisuje go na ekranie logowania.
    <p>Jeśli to nie Ty, zignoruj tę wiadomość.</p>
    ```
 3. **Authentication → URL Configuration → Redirect URLs**: `pl.podrozniczy://login-callback` i adres wersji web z `/**`.
+4. **Konto z hasłem**: działa od razu (Authentication → Sign In / Providers → Email). Hasło ma min. 8 znaków; nowe konto potwierdza się kodem z szablonu **Confirm signup**.
+5. **Zdjęcia profilowe**: schowek `avatars` (publiczny odczyt, zapis tylko do folderu `{id użytkownika}/`, do 2 MB, JPG/PNG/WebP) zakłada migracja `20261210090000_konto_profil.sql`.
 
 ## 4. Uruchomienie
 

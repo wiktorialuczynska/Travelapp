@@ -159,6 +159,18 @@ odczytuje tytuł, kwotę, walutę i kategorię. Człowiek sprawdza dane przed za
 - Darmowy Gemini tylko do testów: Google może czytać zdjęcia, a regulamin nie pozwala używać darmowego limitu
   dla użytkowników z UE. Przed betą przełączyć na płatny model, jak w planerze.
 
+## 5e. Lokalizacja współtowarzyszy (ekran „Gdzie jesteśmy”)
+
+Migracja `20261211120000_lokalizacja.sql` (wgrana) tworzy tabelę `location_shares` i funkcje `start_location_sharing`, `set_location_privacy`, `stop_location_sharing` i `report_location`. Zasady:
+
+- zgoda osobno na każdy wyjazd, na 1, 3, 7 albo 14 dni (baza pozwala najwyżej na 31), potem wygasa sama,
+- tylko ostatnia pozycja, bez historii; pauza i tryb ducha od razu ją kasują, a wyłączenie usuwa cały wiersz,
+- widzą ją tylko uczestnicy wyjazdu (RLS), a zmiany przychodzą na żywo przez Realtime,
+- pozycja idzie tylko przy otwartej aplikacji (bez lokalizacji w tle), po przejściu ok. 75 m albo co 5 minut,
+- zadanie pg_cron `location-shares-cleanup` co godzinę kasuje wygasłe zgody.
+
+Mapa miasta korzysta z kafelków OpenStreetMap (`mapTilesUrl` w `lib/config/links.dart`). Do testów wystarczą, ale **przed betą trzeba przejść na dostawcę z darmowym limitem** (np. MapTiler albo Stadia Maps), bo zasady OpenStreetMap nie pozwalają na duży ruch z aplikacji. Opisy zgody na lokalizację, aparat i zdjęcia są w `ios/Runner/Info.plist`.
+
 ## 6. Wersja w przeglądarce (testy na iPhonie bez Maca)
 
 Strona stoi na GitHub Pages w osobnym repo `podrozniczy-web` (tylko zbudowane pliki): https://wiktorialuczynska.github.io/podrozniczy-web/

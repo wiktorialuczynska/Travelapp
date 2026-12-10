@@ -894,4 +894,134 @@ class LPl extends L {
 
   @override
   String get mapZoomOut => 'Oddal';
+
+  @override
+  String get locTitle => 'Gdzie jesteśmy';
+
+  @override
+  String get locOpen => 'Pokaż, gdzie jesteśmy';
+
+  @override
+  String get locNobody =>
+      'Nikt jeszcze nie udostępnia lokalizacji na tym wyjeździe.';
+
+  @override
+  String get locShareCta => 'Udostępnij moją lokalizację';
+
+  @override
+  String get locConsentTitle => 'Udostępnić lokalizację?';
+
+  @override
+  String locConsentBody(String trip) {
+    return 'Uczestnicy wyjazdu „$trip” zobaczą Twoją ostatnią pozycję, gdy masz otwartą aplikację. Nie zapisujemy historii tras. W każdej chwili możesz zrobić pauzę, ukryć się albo wyłączyć udostępnianie.';
+  }
+
+  @override
+  String get locWhoSees => 'Kto zobaczy';
+
+  @override
+  String get locWhoSeesMine => 'Kto widzi moją lokalizację';
+
+  @override
+  String get locNoOneElse =>
+      'Na razie nikt: na tym wyjeździe nie ma innych osób z kontem.';
+
+  @override
+  String get locHowLong => 'Na jak długo';
+
+  @override
+  String get locFor1Day => '1 dzień';
+
+  @override
+  String get locFor3Days => '3 dni';
+
+  @override
+  String get locForWeek => 'Tydzień';
+
+  @override
+  String get locFor2Weeks => '2 tygodnie';
+
+  @override
+  String get locShareConfirm => 'Udostępniaj';
+
+  @override
+  String locSharingUntil(String date) {
+    return 'Udostępniasz do $date';
+  }
+
+  @override
+  String locPausedUntil(String time) {
+    return 'Pauza do $time';
+  }
+
+  @override
+  String get locGhostOn => 'Tryb ducha: inni widzą tylko „ukryta”.';
+
+  @override
+  String get locPause1h => 'Pauza 1 h';
+
+  @override
+  String get locPauseTomorrow => 'Pauza do jutra';
+
+  @override
+  String get locResume => 'Wznów';
+
+  @override
+  String get locGhost => 'Tryb ducha';
+
+  @override
+  String get locStop => 'Wyłącz udostępnianie';
+
+  @override
+  String get locStopped =>
+      'Udostępnianie wyłączone. Twoja pozycja została usunięta.';
+
+  @override
+  String get locStatusHidden => 'ukryta';
+
+  @override
+  String get locStatusPaused => 'pauza';
+
+  @override
+  String get locStatusWaiting => 'czeka na pozycję';
+
+  @override
+  String get locStatusOff => 'nie udostępnia';
+
+  @override
+  String get locJustNow => 'przed chwilą';
+
+  @override
+  String locMinAgo(int n) {
+    return '$n min temu';
+  }
+
+  @override
+  String locHoursAgo(int n) {
+    return '$n godz. temu';
+  }
+
+  @override
+  String locAway(String distance) {
+    return '$distance od Ciebie';
+  }
+
+  @override
+  String get locPermDenied =>
+      'Telefon nie pozwala aplikacji używać lokalizacji. Zezwól na nią w ustawieniach i spróbuj jeszcze raz.';
+
+  @override
+  String get locServiceOff =>
+      'Lokalizacja w telefonie jest wyłączona. Włącz ją i spróbuj jeszcze raz.';
+
+  @override
+  String get locOpenSettings => 'Otwórz ustawienia';
+
+  @override
+  String get locError =>
+      'Nie udało się zmienić udostępniania. Spróbuj jeszcze raz.';
+
+  @override
+  String get locOnlyOpen =>
+      'Pozycja wysyła się tylko wtedy, gdy aplikacja jest otwarta.';
 }

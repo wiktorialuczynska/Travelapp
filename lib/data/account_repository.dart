@@ -183,6 +183,10 @@ class SupabaseAccountRepository implements AccountRepository {
             'original_currency, fx_rate, expense_shares(member_id, amount_minor)), '
             'settlements(from_member, to_member, amount_minor, created_at)',
           ),
+      _client
+          .from('location_shares')
+          .select('trip_id, consented_at, expires_at, ghost, paused_until, lat, lon, accuracy_m, updated_at')
+          .eq('user_id', uid),
     ]);
     return {
       'exported_at': DateTime.now().toUtc().toIso8601String(),
@@ -192,6 +196,7 @@ class SupabaseAccountRepository implements AccountRepository {
       'visited_countries': results[2],
       'trip_plans': results[3],
       'trips': results[4],
+      'location_sharing': results[5],
     };
   }
 

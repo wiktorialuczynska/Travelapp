@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Połączenie z Supabase w wersji wydanej (w debug Flutter dodaje je sam). -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Lokalizacja tylko przy otwartej aplikacji (udostępnianie na wyjeździe). -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <application
         android:label="podrozniczy"
         android:name="${applicationName}"

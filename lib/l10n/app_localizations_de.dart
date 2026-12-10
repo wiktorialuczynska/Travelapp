@@ -902,4 +902,132 @@ class LDe extends L {
 
   @override
   String get mapZoomOut => 'Verkleinern';
+
+  @override
+  String get locTitle => 'Wo wir sind';
+
+  @override
+  String get locOpen => 'Zeigen, wo wir sind';
+
+  @override
+  String get locNobody => 'Auf dieser Reise teilt noch niemand den Standort.';
+
+  @override
+  String get locShareCta => 'Meinen Standort teilen';
+
+  @override
+  String get locConsentTitle => 'Standort teilen?';
+
+  @override
+  String locConsentBody(String trip) {
+    return 'Die Teilnehmenden der Reise „$trip“ sehen deine letzte Position, solange die App geöffnet ist. Wir speichern keinen Verlauf deiner Wege. Du kannst jederzeit pausieren, dich verstecken oder das Teilen beenden.';
+  }
+
+  @override
+  String get locWhoSees => 'Wer es sieht';
+
+  @override
+  String get locWhoSeesMine => 'Wer meinen Standort sieht';
+
+  @override
+  String get locNoOneElse =>
+      'Noch niemand: Auf dieser Reise gibt es keine anderen Personen mit Konto.';
+
+  @override
+  String get locHowLong => 'Wie lange';
+
+  @override
+  String get locFor1Day => '1 Tag';
+
+  @override
+  String get locFor3Days => '3 Tage';
+
+  @override
+  String get locForWeek => 'Eine Woche';
+
+  @override
+  String get locFor2Weeks => '2 Wochen';
+
+  @override
+  String get locShareConfirm => 'Teilen';
+
+  @override
+  String locSharingUntil(String date) {
+    return 'Du teilst bis $date';
+  }
+
+  @override
+  String locPausedUntil(String time) {
+    return 'Pausiert bis $time';
+  }
+
+  @override
+  String get locGhostOn => 'Geistmodus: Andere sehen nur „versteckt“.';
+
+  @override
+  String get locPause1h => '1 Std. pausieren';
+
+  @override
+  String get locPauseTomorrow => 'Bis morgen pausieren';
+
+  @override
+  String get locResume => 'Fortsetzen';
+
+  @override
+  String get locGhost => 'Geistmodus';
+
+  @override
+  String get locStop => 'Teilen beenden';
+
+  @override
+  String get locStopped => 'Teilen beendet. Deine Position wurde gelöscht.';
+
+  @override
+  String get locStatusHidden => 'versteckt';
+
+  @override
+  String get locStatusPaused => 'pausiert';
+
+  @override
+  String get locStatusWaiting => 'wartet auf Position';
+
+  @override
+  String get locStatusOff => 'teilt nicht';
+
+  @override
+  String get locJustNow => 'gerade eben';
+
+  @override
+  String locMinAgo(int n) {
+    return 'vor $n Min.';
+  }
+
+  @override
+  String locHoursAgo(int n) {
+    return 'vor $n Std.';
+  }
+
+  @override
+  String locAway(String distance) {
+    return '$distance von dir';
+  }
+
+  @override
+  String get locPermDenied =>
+      'Dein Handy erlaubt der App keinen Standortzugriff. Erlaube ihn in den Einstellungen und versuche es erneut.';
+
+  @override
+  String get locServiceOff =>
+      'Die Standortdienste sind ausgeschaltet. Schalte sie ein und versuche es erneut.';
+
+  @override
+  String get locOpenSettings => 'Einstellungen öffnen';
+
+  @override
+  String get locError =>
+      'Das Teilen konnte nicht geändert werden. Versuche es erneut.';
+
+  @override
+  String get locOnlyOpen =>
+      'Deine Position wird nur gesendet, solange die App geöffnet ist.';
 }

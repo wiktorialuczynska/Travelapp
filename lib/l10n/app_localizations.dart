@@ -1642,6 +1642,228 @@ abstract class L {
   /// In pl, this message translates to:
   /// **'Oddal'**
   String get mapZoomOut;
+
+  /// No description provided for @locTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Gdzie jesteśmy'**
+  String get locTitle;
+
+  /// No description provided for @locOpen.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pokaż, gdzie jesteśmy'**
+  String get locOpen;
+
+  /// No description provided for @locNobody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nikt jeszcze nie udostępnia lokalizacji na tym wyjeździe.'**
+  String get locNobody;
+
+  /// No description provided for @locShareCta.
+  ///
+  /// In pl, this message translates to:
+  /// **'Udostępnij moją lokalizację'**
+  String get locShareCta;
+
+  /// No description provided for @locConsentTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Udostępnić lokalizację?'**
+  String get locConsentTitle;
+
+  /// No description provided for @locConsentBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Uczestnicy wyjazdu „{trip}” zobaczą Twoją ostatnią pozycję, gdy masz otwartą aplikację. Nie zapisujemy historii tras. W każdej chwili możesz zrobić pauzę, ukryć się albo wyłączyć udostępnianie.'**
+  String locConsentBody(String trip);
+
+  /// No description provided for @locWhoSees.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kto zobaczy'**
+  String get locWhoSees;
+
+  /// No description provided for @locWhoSeesMine.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kto widzi moją lokalizację'**
+  String get locWhoSeesMine;
+
+  /// No description provided for @locNoOneElse.
+  ///
+  /// In pl, this message translates to:
+  /// **'Na razie nikt: na tym wyjeździe nie ma innych osób z kontem.'**
+  String get locNoOneElse;
+
+  /// No description provided for @locHowLong.
+  ///
+  /// In pl, this message translates to:
+  /// **'Na jak długo'**
+  String get locHowLong;
+
+  /// No description provided for @locFor1Day.
+  ///
+  /// In pl, this message translates to:
+  /// **'1 dzień'**
+  String get locFor1Day;
+
+  /// No description provided for @locFor3Days.
+  ///
+  /// In pl, this message translates to:
+  /// **'3 dni'**
+  String get locFor3Days;
+
+  /// No description provided for @locForWeek.
+  ///
+  /// In pl, this message translates to:
+  /// **'Tydzień'**
+  String get locForWeek;
+
+  /// No description provided for @locFor2Weeks.
+  ///
+  /// In pl, this message translates to:
+  /// **'2 tygodnie'**
+  String get locFor2Weeks;
+
+  /// No description provided for @locShareConfirm.
+  ///
+  /// In pl, this message translates to:
+  /// **'Udostępniaj'**
+  String get locShareConfirm;
+
+  /// No description provided for @locSharingUntil.
+  ///
+  /// In pl, this message translates to:
+  /// **'Udostępniasz do {date}'**
+  String locSharingUntil(String date);
+
+  /// No description provided for @locPausedUntil.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pauza do {time}'**
+  String locPausedUntil(String time);
+
+  /// No description provided for @locGhostOn.
+  ///
+  /// In pl, this message translates to:
+  /// **'Tryb ducha: inni widzą tylko „ukryta”.'**
+  String get locGhostOn;
+
+  /// No description provided for @locPause1h.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pauza 1 h'**
+  String get locPause1h;
+
+  /// No description provided for @locPauseTomorrow.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pauza do jutra'**
+  String get locPauseTomorrow;
+
+  /// No description provided for @locResume.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wznów'**
+  String get locResume;
+
+  /// No description provided for @locGhost.
+  ///
+  /// In pl, this message translates to:
+  /// **'Tryb ducha'**
+  String get locGhost;
+
+  /// No description provided for @locStop.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyłącz udostępnianie'**
+  String get locStop;
+
+  /// No description provided for @locStopped.
+  ///
+  /// In pl, this message translates to:
+  /// **'Udostępnianie wyłączone. Twoja pozycja została usunięta.'**
+  String get locStopped;
+
+  /// No description provided for @locStatusHidden.
+  ///
+  /// In pl, this message translates to:
+  /// **'ukryta'**
+  String get locStatusHidden;
+
+  /// No description provided for @locStatusPaused.
+  ///
+  /// In pl, this message translates to:
+  /// **'pauza'**
+  String get locStatusPaused;
+
+  /// No description provided for @locStatusWaiting.
+  ///
+  /// In pl, this message translates to:
+  /// **'czeka na pozycję'**
+  String get locStatusWaiting;
+
+  /// No description provided for @locStatusOff.
+  ///
+  /// In pl, this message translates to:
+  /// **'nie udostępnia'**
+  String get locStatusOff;
+
+  /// No description provided for @locJustNow.
+  ///
+  /// In pl, this message translates to:
+  /// **'przed chwilą'**
+  String get locJustNow;
+
+  /// No description provided for @locMinAgo.
+  ///
+  /// In pl, this message translates to:
+  /// **'{n} min temu'**
+  String locMinAgo(int n);
+
+  /// No description provided for @locHoursAgo.
+  ///
+  /// In pl, this message translates to:
+  /// **'{n} godz. temu'**
+  String locHoursAgo(int n);
+
+  /// No description provided for @locAway.
+  ///
+  /// In pl, this message translates to:
+  /// **'{distance} od Ciebie'**
+  String locAway(String distance);
+
+  /// No description provided for @locPermDenied.
+  ///
+  /// In pl, this message translates to:
+  /// **'Telefon nie pozwala aplikacji używać lokalizacji. Zezwól na nią w ustawieniach i spróbuj jeszcze raz.'**
+  String get locPermDenied;
+
+  /// No description provided for @locServiceOff.
+  ///
+  /// In pl, this message translates to:
+  /// **'Lokalizacja w telefonie jest wyłączona. Włącz ją i spróbuj jeszcze raz.'**
+  String get locServiceOff;
+
+  /// No description provided for @locOpenSettings.
+  ///
+  /// In pl, this message translates to:
+  /// **'Otwórz ustawienia'**
+  String get locOpenSettings;
+
+  /// No description provided for @locError.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się zmienić udostępniania. Spróbuj jeszcze raz.'**
+  String get locError;
+
+  /// No description provided for @locOnlyOpen.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pozycja wysyła się tylko wtedy, gdy aplikacja jest otwarta.'**
+  String get locOnlyOpen;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

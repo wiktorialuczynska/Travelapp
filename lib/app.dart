@@ -7,10 +7,13 @@ import 'data/account_repository.dart';
 import 'data/auth_service.dart';
 import 'data/country_visits_repository.dart';
 import 'data/expenses_repository.dart';
+import 'data/location.dart';
+import 'data/locator.dart';
 import 'data/planner_repository.dart';
 import 'data/profile_repository.dart';
 import 'features/auth/login_screen.dart';
 import 'features/expenses/expenses_screen.dart';
+import 'features/location/location_uploader.dart';
 import 'features/map/world_map_screen.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'features/planner/planner_screen.dart';
@@ -59,6 +62,7 @@ class PodrozniczyApp extends StatelessWidget {
                 visits: InMemoryCountryVisitsRepository.demo(),
                 planner: DemoPlannerRepository(),
                 expenses: InMemoryExpensesRepository(demo: true),
+                location: InMemoryLocationRepository(demo: true),
               ),
       ),
     );
@@ -87,6 +91,7 @@ class AuthGate extends StatelessWidget {
             visits: SupabaseCountryVisitsRepository(client),
             planner: SupabasePlannerRepository(client),
             expenses: SupabaseExpensesRepository(client),
+            location: SupabaseLocationRepository(client),
             onSignOut: auth.signOut,
           ),
         );
@@ -162,6 +167,8 @@ class HomeShell extends StatefulWidget {
     required this.expenses,
     this.account,
     this.onSignOut,
+    this.location,
+    this.locator = const DeviceLocator(),
   });
 
   final ProfileRepository profiles;
@@ -175,6 +182,10 @@ class HomeShell extends StatefulWidget {
   /// Wylogowanie; null w trybie demo.
   final Future<void> Function()? onSignOut;
 
+  /// Udostępnianie lokalizacji na wyjazdach; null = funkcja ukryta.
+  final LocationRepository? location;
+  final Locator locator;
+
   @override
   State<HomeShell> createState() => _HomeShellState();
 }
@@ -185,8 +196,21 @@ class _HomeShellState extends State<HomeShell> {
   /// Zakładki można też przełączać, przesuwając palcem w lewo i w prawo.
   final _pages = PageController();
 
+  /// Wysyła moją pozycję, gdy udostępniam ją na jakimś wyjeździe i aplikacja jest otwarta.
+  LocationUploader? _uploader;
+
+  @override
+  void initState() {
+    super.initState();
+    final location = widget.location;
+    if (location != null) {
+      _uploader = LocationUploader(repository: location, locator: widget.locator)..start();
+    }
+  }
+
   @override
   void dispose() {
+    _uploader?.dispose();
     _pages.dispose();
     super.dispose();
   }
@@ -207,7 +231,7 @@ class _HomeShellState extends State<HomeShell> {
     final screens = [
       PlannerScreen(repository: widget.planner),
       WorldMapScreen(repository: widget.visits),
-      ExpensesScreen(repository: widget.expenses),
+      ExpensesScreen(repository: widget.expenses, location: widget.location, locator: widget.locator),
       ProfileScreen(
         repository: widget.profiles,
         account: widget.account,

@@ -5,19 +5,26 @@ import '../../config/links.dart';
 
 import '../../data/expenses.dart';
 import '../../data/expenses_repository.dart';
+import '../../data/location.dart';
+import '../../data/locator.dart';
 import '../../data/money.dart';
 import '../../l10n/app_localizations.dart';
 import 'labels.dart';
 import '../../theme/app_tokens.dart';
 import '../../widgets/avatar.dart';
 import 'add_expense_screen.dart';
+import '../location/trip_location_screen.dart';
 
 /// Jeden wyjazd: saldo, przelewy do zrobienia i lista wydatków.
 class TripScreen extends StatefulWidget {
-  const TripScreen({super.key, required this.repository, required this.tripId});
+  const TripScreen({super.key, required this.repository, required this.tripId, this.location, this.locator});
 
   final ExpensesRepository repository;
   final String tripId;
+
+  /// Udostępnianie lokalizacji; null = funkcja ukryta (np. w testach rozliczeń).
+  final LocationRepository? location;
+  final Locator? locator;
 
   @override
   State<TripScreen> createState() => _TripScreenState();
@@ -217,6 +224,23 @@ class _TripScreenState extends State<TripScreen> {
         const SizedBox(height: AppSpacing.s),
         MembersRow(members: ledger.members, onInvitedTap: (m) => _invitedOptions(ledger, m)),
         const SizedBox(height: AppSpacing.s),
+        if (widget.location case final location? when ledger.me != null) ...[
+          OutlinedButton.icon(
+            key: const Key('trip-location'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => TripLocationScreen(
+                  repository: location,
+                  locator: widget.locator ?? const DeviceLocator(),
+                  ledger: ledger,
+                ),
+              ),
+            ),
+            icon: const Icon(Icons.near_me_outlined),
+            label: Text(L.of(context).locOpen),
+          ),
+          const SizedBox(height: AppSpacing.s),
+        ],
         BalanceCard(ledger: ledger),
         const SizedBox(height: AppSpacing.s),
         BudgetCard(ledger: ledger, onEdit: () => _editBudget(ledger)),

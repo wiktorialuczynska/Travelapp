@@ -82,9 +82,9 @@ class InMemoryExpensesRepository implements ExpensesRepository {
     const trip = Trip(id: 'lizbona', name: 'Lizbona', budgetMinor: 300000);
     _trips[trip.id] = trip;
     _members[trip.id] = [
-      const Member(id: 'me', name: 'Ty', isMe: true),
-      const Member(id: 'ola', name: 'Ola'),
-      const Member(id: 'kuba', name: 'Kuba'),
+      const Member(id: 'me', name: 'Ty', isMe: true, hasAccount: true),
+      const Member(id: 'ola', name: 'Ola', hasAccount: true),
+      const Member(id: 'kuba', name: 'Kuba', hasAccount: true),
     ];
     final all = ['me', 'ola', 'kuba'];
     _expenses[trip.id] = [
@@ -124,7 +124,7 @@ class InMemoryExpensesRepository implements ExpensesRepository {
     final trip = Trip(id: _id(), name: name.trim(), currency: currency);
     _trips[trip.id] = trip;
     _members[trip.id] = [
-      Member(id: _id(), name: 'Ty', isMe: true),
+      Member(id: _id(), name: 'Ty', isMe: true, hasAccount: true),
       for (final g in guests) Member(id: _id(), name: g.trim()),
     ];
     _expenses[trip.id] = [];
@@ -182,7 +182,7 @@ class InMemoryExpensesRepository implements ExpensesRepository {
     pendingInvites.remove(invite);
     if (!accept) return;
     _trips[invite.tripId] = Trip(id: invite.tripId, name: invite.tripName);
-    _members[invite.tripId] = [Member(id: memberId, name: invite.nickname, isMe: true)];
+    _members[invite.tripId] = [Member(id: memberId, name: invite.nickname, isMe: true, hasAccount: true)];
     _expenses[invite.tripId] = [];
     _settlements[invite.tripId] = [];
   }
@@ -361,6 +361,7 @@ class SupabaseExpensesRepository implements ExpensesRepository {
             isMe: m['user_id'] != null && m['user_id'] == uid,
             invitedEmail: m['invite_email'] as String?,
             avatarUrl: avatars[m['user_id']],
+            hasAccount: m['user_id'] != null,
           ),
       ],
       expenses: [

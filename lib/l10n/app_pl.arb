@@ -765,5 +765,46 @@
   "wxSkySnow": "śnieg",
   "wxSkyFog": "mgła",
   "wxSkyStorm": "burza",
-  "bestTitle": "Kiedy najlepiej jechać?"
+  "bestTitle": "Kiedy najlepiej jechać?",
+  "navBestTime": "Kiedy jechać?",
+  "bestIntro": "Wybierz miejsce, a podpowiemy, w których miesiącach jest tam najlepiej: pogoda, tłumy, ceny i atrakcje.",
+  "bestPick": "Wybierz miejsce",
+  "bestChange": "Zmień miejsce",
+  "bestPrefWarm": "Lubię upał",
+  "bestPrefCrowds": "Bez tłumów",
+  "bestPrefBudget": "Taniej",
+  "bestTop": "Najlepiej: {months}",
+  "@bestTop": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "bestWeather": "{tmax}° / {tmin}°, opady {rain} mm",
+  "@bestWeather": {
+    "placeholders": {
+      "tmax": {
+        "type": "int"
+      },
+      "tmin": {
+        "type": "int"
+      },
+      "rain": {
+        "type": "int"
+      }
+    }
+  },
+  "bestCrowds1": "mało turystów",
+  "bestCrowds2": "średnio turystów",
+  "bestCrowds3": "tłumy",
+  "bestPrices1": "tanio",
+  "bestPrices2": "średnie ceny",
+  "bestPrices3": "drogo",
+  "bestAttr1": "spokojnie",
+  "bestAttr2": "coś się dzieje",
+  "bestAttr3": "dużo się dzieje",
+  "bestNoAi": "Oceny tłumów, cen i atrakcji są chwilowo niedostępne, więc liczymy tylko pogodę.",
+  "bestLimit": "Dziś sprawdzono już dużo nowych miejsc. Oceny tłumów i cen wrócą jutro, teraz liczymy tylko pogodę.",
+  "bestSources": "Pogoda: średnie z wielu lat (NASA POWER, CC BY 4.0). Tłumy, ceny i atrakcje to szacunki AI: sprawdź przed rezerwacją."
 }

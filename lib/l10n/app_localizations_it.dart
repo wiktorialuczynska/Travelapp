@@ -1323,4 +1323,75 @@ class LIt extends L {
 
   @override
   String get bestTitle => 'Quando conviene andare?';
+
+  @override
+  String get navBestTime => 'Quando andare';
+
+  @override
+  String get bestIntro =>
+      'Scegli un luogo e ti suggeriamo i mesi migliori: meteo, folla, prezzi e cose da fare.';
+
+  @override
+  String get bestPick => 'Scegli un luogo';
+
+  @override
+  String get bestChange => 'Cambia luogo';
+
+  @override
+  String get bestPrefWarm => 'Amo il caldo';
+
+  @override
+  String get bestPrefCrowds => 'Senza folla';
+
+  @override
+  String get bestPrefBudget => 'Più economico';
+
+  @override
+  String bestTop(String months) {
+    return 'Meglio: $months';
+  }
+
+  @override
+  String bestWeather(int tmax, int tmin, int rain) {
+    return '$tmax° / $tmin°, pioggia $rain mm';
+  }
+
+  @override
+  String get bestCrowds1 => 'pochi turisti';
+
+  @override
+  String get bestCrowds2 => 'turisti nella media';
+
+  @override
+  String get bestCrowds3 => 'affollato';
+
+  @override
+  String get bestPrices1 => 'prezzi bassi';
+
+  @override
+  String get bestPrices2 => 'prezzi medi';
+
+  @override
+  String get bestPrices3 => 'prezzi alti';
+
+  @override
+  String get bestAttr1 => 'tranquillo';
+
+  @override
+  String get bestAttr2 => 'qualche evento';
+
+  @override
+  String get bestAttr3 => 'tanti eventi';
+
+  @override
+  String get bestNoAi =>
+      'Le valutazioni di folla, prezzi ed eventi non sono disponibili ora: usiamo solo il meteo.';
+
+  @override
+  String get bestLimit =>
+      'Oggi hai già controllato molti luoghi nuovi. Folla e prezzi tornano domani; per ora usiamo solo il meteo.';
+
+  @override
+  String get bestSources =>
+      'Meteo: medie pluriennali (NASA POWER, CC BY 4.0). Folla, prezzi ed eventi sono stime dell’IA: verifica prima di prenotare.';
 }

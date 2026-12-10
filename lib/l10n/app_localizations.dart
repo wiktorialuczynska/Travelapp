@@ -2392,6 +2392,132 @@ abstract class L {
   /// In pl, this message translates to:
   /// **'Kiedy najlepiej jechać?'**
   String get bestTitle;
+
+  /// No description provided for @navBestTime.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kiedy jechać?'**
+  String get navBestTime;
+
+  /// No description provided for @bestIntro.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wybierz miejsce, a podpowiemy, w których miesiącach jest tam najlepiej: pogoda, tłumy, ceny i atrakcje.'**
+  String get bestIntro;
+
+  /// No description provided for @bestPick.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wybierz miejsce'**
+  String get bestPick;
+
+  /// No description provided for @bestChange.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zmień miejsce'**
+  String get bestChange;
+
+  /// No description provided for @bestPrefWarm.
+  ///
+  /// In pl, this message translates to:
+  /// **'Lubię upał'**
+  String get bestPrefWarm;
+
+  /// No description provided for @bestPrefCrowds.
+  ///
+  /// In pl, this message translates to:
+  /// **'Bez tłumów'**
+  String get bestPrefCrowds;
+
+  /// No description provided for @bestPrefBudget.
+  ///
+  /// In pl, this message translates to:
+  /// **'Taniej'**
+  String get bestPrefBudget;
+
+  /// No description provided for @bestTop.
+  ///
+  /// In pl, this message translates to:
+  /// **'Najlepiej: {months}'**
+  String bestTop(String months);
+
+  /// No description provided for @bestWeather.
+  ///
+  /// In pl, this message translates to:
+  /// **'{tmax}° / {tmin}°, opady {rain} mm'**
+  String bestWeather(int tmax, int tmin, int rain);
+
+  /// No description provided for @bestCrowds1.
+  ///
+  /// In pl, this message translates to:
+  /// **'mało turystów'**
+  String get bestCrowds1;
+
+  /// No description provided for @bestCrowds2.
+  ///
+  /// In pl, this message translates to:
+  /// **'średnio turystów'**
+  String get bestCrowds2;
+
+  /// No description provided for @bestCrowds3.
+  ///
+  /// In pl, this message translates to:
+  /// **'tłumy'**
+  String get bestCrowds3;
+
+  /// No description provided for @bestPrices1.
+  ///
+  /// In pl, this message translates to:
+  /// **'tanio'**
+  String get bestPrices1;
+
+  /// No description provided for @bestPrices2.
+  ///
+  /// In pl, this message translates to:
+  /// **'średnie ceny'**
+  String get bestPrices2;
+
+  /// No description provided for @bestPrices3.
+  ///
+  /// In pl, this message translates to:
+  /// **'drogo'**
+  String get bestPrices3;
+
+  /// No description provided for @bestAttr1.
+  ///
+  /// In pl, this message translates to:
+  /// **'spokojnie'**
+  String get bestAttr1;
+
+  /// No description provided for @bestAttr2.
+  ///
+  /// In pl, this message translates to:
+  /// **'coś się dzieje'**
+  String get bestAttr2;
+
+  /// No description provided for @bestAttr3.
+  ///
+  /// In pl, this message translates to:
+  /// **'dużo się dzieje'**
+  String get bestAttr3;
+
+  /// No description provided for @bestNoAi.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oceny tłumów, cen i atrakcji są chwilowo niedostępne, więc liczymy tylko pogodę.'**
+  String get bestNoAi;
+
+  /// No description provided for @bestLimit.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dziś sprawdzono już dużo nowych miejsc. Oceny tłumów i cen wrócą jutro, teraz liczymy tylko pogodę.'**
+  String get bestLimit;
+
+  /// No description provided for @bestSources.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pogoda: średnie z wielu lat (NASA POWER, CC BY 4.0). Tłumy, ceny i atrakcje to szacunki AI: sprawdź przed rezerwacją.'**
+  String get bestSources;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

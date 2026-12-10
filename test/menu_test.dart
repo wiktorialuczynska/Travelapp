@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:podrozniczy/app.dart';
+import 'package:podrozniczy/data/best_time.dart';
 import 'package:podrozniczy/data/country_visits_repository.dart';
 import 'package:podrozniczy/data/expenses_repository.dart';
 import 'package:podrozniczy/data/facts.dart';
@@ -49,6 +50,7 @@ Widget _shell() => testApp(
     facts: DemoFactsRepository(),
     travel: DemoTravelRepository(),
     weather: InMemoryWeatherRepository(demo: true),
+    bestTime: const DemoBestTimeRepository(),
   ),
 );
 
@@ -118,6 +120,7 @@ void main() {
     expect(find.byKey(const Key('menu-location')), findsOneWidget);
     expect(find.byKey(const Key('menu-travel')), findsOneWidget);
     expect(find.byKey(const Key('menu-weather')), findsOneWidget);
+    expect(find.byKey(const Key('menu-bestTime')), findsOneWidget);
     expect(find.text('Ustawienia'), findsOneWidget);
 
     // Sekcja z paska: skok do zakładki.
@@ -138,6 +141,22 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.byKey(const Key('section-facts')), findsNothing);
+  });
+
+  testWidgets('pogoda: „Kiedy najlepiej jechać?” dla miejsca z listy', (tester) async {
+    _phone(tester);
+    await tester.pumpWidget(_shell());
+    await tester.pump();
+    await _openMenu(tester);
+    await tester.tap(find.byKey(const Key('menu-weather')));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.byKey(const Key('weather-best-lizbona')));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byKey(const Key('best-time-page')), findsOneWidget);
+    expect(tester.widget<Text>(find.byKey(const Key('best-place'))).data, 'Lizbona');
+    expect(find.textContaining('Najlepiej:'), findsOneWidget);
   });
 
   testWidgets('ustawienia paska: dodanie, limity, zapis i przywrócenie', (tester) async {

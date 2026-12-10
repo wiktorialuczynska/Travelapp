@@ -1326,4 +1326,75 @@ class LPl extends L {
 
   @override
   String get bestTitle => 'Kiedy najlepiej jechać?';
+
+  @override
+  String get navBestTime => 'Kiedy jechać?';
+
+  @override
+  String get bestIntro =>
+      'Wybierz miejsce, a podpowiemy, w których miesiącach jest tam najlepiej: pogoda, tłumy, ceny i atrakcje.';
+
+  @override
+  String get bestPick => 'Wybierz miejsce';
+
+  @override
+  String get bestChange => 'Zmień miejsce';
+
+  @override
+  String get bestPrefWarm => 'Lubię upał';
+
+  @override
+  String get bestPrefCrowds => 'Bez tłumów';
+
+  @override
+  String get bestPrefBudget => 'Taniej';
+
+  @override
+  String bestTop(String months) {
+    return 'Najlepiej: $months';
+  }
+
+  @override
+  String bestWeather(int tmax, int tmin, int rain) {
+    return '$tmax° / $tmin°, opady $rain mm';
+  }
+
+  @override
+  String get bestCrowds1 => 'mało turystów';
+
+  @override
+  String get bestCrowds2 => 'średnio turystów';
+
+  @override
+  String get bestCrowds3 => 'tłumy';
+
+  @override
+  String get bestPrices1 => 'tanio';
+
+  @override
+  String get bestPrices2 => 'średnie ceny';
+
+  @override
+  String get bestPrices3 => 'drogo';
+
+  @override
+  String get bestAttr1 => 'spokojnie';
+
+  @override
+  String get bestAttr2 => 'coś się dzieje';
+
+  @override
+  String get bestAttr3 => 'dużo się dzieje';
+
+  @override
+  String get bestNoAi =>
+      'Oceny tłumów, cen i atrakcji są chwilowo niedostępne, więc liczymy tylko pogodę.';
+
+  @override
+  String get bestLimit =>
+      'Dziś sprawdzono już dużo nowych miejsc. Oceny tłumów i cen wrócą jutro, teraz liczymy tylko pogodę.';
+
+  @override
+  String get bestSources =>
+      'Pogoda: średnie z wielu lat (NASA POWER, CC BY 4.0). Tłumy, ceny i atrakcje to szacunki AI: sprawdź przed rezerwacją.';
 }

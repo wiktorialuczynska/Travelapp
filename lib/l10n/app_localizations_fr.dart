@@ -1329,4 +1329,75 @@ class LFr extends L {
 
   @override
   String get bestTitle => 'Quand partir ?';
+
+  @override
+  String get navBestTime => 'Quand partir';
+
+  @override
+  String get bestIntro =>
+      'Choisis un lieu et on te suggère les meilleurs mois : météo, affluence, prix et choses à faire.';
+
+  @override
+  String get bestPick => 'Choisir un lieu';
+
+  @override
+  String get bestChange => 'Changer de lieu';
+
+  @override
+  String get bestPrefWarm => 'J’aime la chaleur';
+
+  @override
+  String get bestPrefCrowds => 'Sans la foule';
+
+  @override
+  String get bestPrefBudget => 'Moins cher';
+
+  @override
+  String bestTop(String months) {
+    return 'Le mieux : $months';
+  }
+
+  @override
+  String bestWeather(int tmax, int tmin, int rain) {
+    return '$tmax° / $tmin°, pluie $rain mm';
+  }
+
+  @override
+  String get bestCrowds1 => 'peu de touristes';
+
+  @override
+  String get bestCrowds2 => 'affluence moyenne';
+
+  @override
+  String get bestCrowds3 => 'beaucoup de monde';
+
+  @override
+  String get bestPrices1 => 'prix bas';
+
+  @override
+  String get bestPrices2 => 'prix moyens';
+
+  @override
+  String get bestPrices3 => 'prix élevés';
+
+  @override
+  String get bestAttr1 => 'calme';
+
+  @override
+  String get bestAttr2 => 'quelques événements';
+
+  @override
+  String get bestAttr3 => 'plein d’animations';
+
+  @override
+  String get bestNoAi =>
+      'Les notes d’affluence, de prix et d’animations sont indisponibles pour l’instant : on n’utilise que la météo.';
+
+  @override
+  String get bestLimit =>
+      'Tu as déjà vérifié beaucoup de nouveaux lieux aujourd’hui. Affluence et prix reviennent demain ; pour l’instant, seulement la météo.';
+
+  @override
+  String get bestSources =>
+      'Météo : moyennes sur plusieurs années (NASA POWER, CC BY 4.0). Affluence, prix et animations sont des estimations de l’IA : vérifie avant de réserver.';
 }

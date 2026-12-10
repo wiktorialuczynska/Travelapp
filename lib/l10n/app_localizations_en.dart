@@ -1319,4 +1319,75 @@ class LEn extends L {
 
   @override
   String get bestTitle => 'When is the best time to go?';
+
+  @override
+  String get navBestTime => 'Best time to go';
+
+  @override
+  String get bestIntro =>
+      'Pick a place and we’ll suggest the best months to go: weather, crowds, prices and things to do.';
+
+  @override
+  String get bestPick => 'Pick a place';
+
+  @override
+  String get bestChange => 'Change place';
+
+  @override
+  String get bestPrefWarm => 'I like it hot';
+
+  @override
+  String get bestPrefCrowds => 'Avoid crowds';
+
+  @override
+  String get bestPrefBudget => 'Cheaper';
+
+  @override
+  String bestTop(String months) {
+    return 'Best: $months';
+  }
+
+  @override
+  String bestWeather(int tmax, int tmin, int rain) {
+    return '$tmax° / $tmin°, rain $rain mm';
+  }
+
+  @override
+  String get bestCrowds1 => 'few tourists';
+
+  @override
+  String get bestCrowds2 => 'some tourists';
+
+  @override
+  String get bestCrowds3 => 'crowded';
+
+  @override
+  String get bestPrices1 => 'low prices';
+
+  @override
+  String get bestPrices2 => 'average prices';
+
+  @override
+  String get bestPrices3 => 'high prices';
+
+  @override
+  String get bestAttr1 => 'quiet';
+
+  @override
+  String get bestAttr2 => 'some events';
+
+  @override
+  String get bestAttr3 => 'lots going on';
+
+  @override
+  String get bestNoAi =>
+      'Crowd, price and event ratings are unavailable right now, so we only use the weather.';
+
+  @override
+  String get bestLimit =>
+      'You’ve checked many new places today. Crowd and price ratings return tomorrow; for now we only use the weather.';
+
+  @override
+  String get bestSources =>
+      'Weather: long-term averages (NASA POWER, CC BY 4.0). Crowds, prices and events are AI estimates: check before booking.';
 }

@@ -225,12 +225,12 @@ class InMemoryWeatherRepository implements WeatherRepository {
   Future<List<ClimateMonth>> climate(double lat, double lon) async {
     // Półkula północna: najcieplej w lipcu, południowa: w styczniu.
     final north = lat >= 0;
-    final mean = 27 - lat.abs() * 0.4;
+    final mean = 31 - lat.abs() * 0.35;
     return [
       for (var m = 1; m <= 12; m++)
         () {
           final phase = math.cos((m - (north ? 7 : 1)) / 12 * 2 * math.pi);
-          final tmax = mean + 8 * phase;
+          final tmax = mean + 6 * phase;
           return ClimateMonth(
             month: m,
             tmax: (tmax * 10).round() / 10,

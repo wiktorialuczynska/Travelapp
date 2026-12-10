@@ -117,4 +117,12 @@ void main() {
     expect(pointInRing(square, 5, 5), isTrue);
     expect(pointInRing(square, 15, 5), isFalse);
   });
+
+  test('Mapa: punkt na ekranie → współrzędne (bez Antarktydy)', () {
+    const size = Size(720, 284);
+    expect(mapToLonLat(Offset.zero, size), (-180.0, 84.0));
+    final (lon, lat) = mapToLonLat(const Offset(360, 284), size);
+    expect(lon, 0);
+    expect(lat, closeTo(-58, 1e-9));
+  });
 }

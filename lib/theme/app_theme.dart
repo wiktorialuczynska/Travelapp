@@ -21,6 +21,7 @@ class AppTheme {
       primary: AppColors.primary,
       onPrimary: Colors.white,
       secondary: AppColors.accent,
+      onSecondary: AppColors.onAccent,
       tertiary: AppColors.coral,
       surface: bg,
       onSurface: ink,
@@ -66,6 +67,14 @@ class AppTheme {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.button)),
         ),
       ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: isDark ? ink : AppColors.primary,
+          minimumSize: const Size(44, 48),
+          side: BorderSide(color: isDark ? ink.withValues(alpha: 0.4) : AppColors.primary),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.button)),
+        ),
+      ),
       chipTheme: ChipThemeData(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.chip)),
         side: const BorderSide(color: AppColors.line),
@@ -73,7 +82,7 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: surface,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.button), borderSide: BorderSide.none),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.field), borderSide: BorderSide.none),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: bg,

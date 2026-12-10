@@ -1588,6 +1588,30 @@ abstract class L {
   /// In pl, this message translates to:
   /// **'Waluta z paragonu ({currency}) nie jest obsługiwana. Wpisz kwotę ręcznie.'**
   String exScanCurrency(String currency);
+
+  /// No description provided for @loginOr.
+  ///
+  /// In pl, this message translates to:
+  /// **'albo'**
+  String get loginOr;
+
+  /// No description provided for @continueApple.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kontynuuj z Apple'**
+  String get continueApple;
+
+  /// No description provided for @continueGoogle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kontynuuj z Google'**
+  String get continueGoogle;
+
+  /// No description provided for @errSocial.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się otworzyć logowania. Spróbuj ponownie.'**
+  String get errSocial;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

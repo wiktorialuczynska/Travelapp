@@ -44,6 +44,41 @@ Aplikacja wysyła e-mail z kodem, a użytkownik wpisuje go na ekranie logowania.
 4. **Konto z hasłem**: działa od razu (Authentication → Sign In / Providers → Email). Hasło ma min. 8 znaków; nowe konto potwierdza się kodem z szablonu **Confirm signup**.
 5. **Zdjęcia profilowe**: schowek `avatars` (publiczny odczyt, zapis tylko do folderu `{id użytkownika}/`, do 2 MB, JPG/PNG/WebP) zakłada migracja `20261210090000_konto_profil.sql`.
 
+## 3a. Logowanie przez Apple i Google
+
+Przyciski „Kontynuuj z Apple” i „Kontynuuj z Google” pokazują się same, gdy dane logowanie jest włączone
+w **Authentication → Sign In / Providers**. Wyłączone logowania są w aplikacji niewidoczne. Powrót z logowania
+działa przez te same adresy co link z e-maila (punkt 3.3), więc nic więcej nie trzeba dodawać.
+
+Adres powrotu do Supabase (potrzebny przy obu): `https://ovnbxazegjwsderchrmz.supabase.co/auth/v1/callback`.
+
+**Google (za darmo):**
+
+1. [Google Cloud Console](https://console.cloud.google.com/) → nowy projekt, np. „Podróżniczy”.
+2. **Google Auth Platform → Branding**: nazwa aplikacji, e-mail kontaktowy, logo (opcjonalnie). Odbiorcy:
+   **External**. Do czasu weryfikacji przez Google zalogować się mogą tylko osoby dodane jako testerzy
+   (**Audience → Test users**).
+3. **Clients → Create client** → typ **Web application**. W **Authorized redirect URIs** wklej adres powrotu
+   z góry. Skopiuj **Client ID** i **Client secret**.
+4. Supabase: **Authentication → Sign In / Providers → Google** → włącz, wklej Client ID i Client secret, zapisz.
+
+**Apple (wymaga konta Apple Developer, 99 USD rocznie):**
+
+1. [Apple Developer → Identifiers](https://developer.apple.com/account/resources/identifiers/list):
+   App ID `pl.podrozniczy` z włączonym **Sign in with Apple**.
+2. Tamże **Services ID** (np. `pl.podrozniczy.web`), włącz **Sign in with Apple** → **Configure**: domena
+   `ovnbxazegjwsderchrmz.supabase.co`, Return URL = adres powrotu z góry.
+3. **Keys** → nowy klucz z **Sign in with Apple** → pobierz plik `AuthKey_….p8` i schowaj go bezpiecznie
+   (nie do repozytorium).
+4. Sekret wygeneruj narzędziem na stronie [Supabase: Sign in with Apple](https://supabase.com/docs/guides/auth/social-sign-in/auth-apple)
+   (działa w Chrome/Firefox, nie w Safari; klucz nie opuszcza przeglądarki).
+5. Supabase: **Authentication → Sign In / Providers → Apple** → włącz, wpisz Services ID i sekret.
+6. **Co 6 miesięcy** trzeba wygenerować nowy sekret z tego samego pliku `.p8`, inaczej logowanie Apple przestanie
+   działać. Najlepiej ustawić przypomnienie w kalendarzu.
+
+Apple podaje imię tylko przy pierwszym logowaniu, dlatego nick i tak ustawia się na ekranie powitania.
+W App Store logowanie Apple jest wymagane, jeśli aplikacja ma logowanie Google.
+
 ## 4. Uruchomienie
 
 ```bash

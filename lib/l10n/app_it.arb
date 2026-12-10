@@ -246,5 +246,9 @@
   "exScanNotReceipt": "Nella foto non si vede uno scontrino. Prova con una foto più nitida.",
   "exScanLimit": "Hai raggiunto il limite di scansioni di oggi. Inserisci la spesa a mano.",
   "exScanError": "Impossibile leggere lo scontrino. Inserisci i dati a mano.",
-  "exScanCurrency": "La valuta dello scontrino ({currency}) non è supportata. Inserisci l'importo a mano."
+  "exScanCurrency": "La valuta dello scontrino ({currency}) non è supportata. Inserisci l'importo a mano.",
+  "loginOr": "oppure",
+  "continueApple": "Continua con Apple",
+  "continueGoogle": "Continua con Google",
+  "errSocial": "Impossibile aprire l'accesso. Riprova."
 }

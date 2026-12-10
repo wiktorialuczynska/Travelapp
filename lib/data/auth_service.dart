@@ -1,5 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
+import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../config/env.dart';
 
 /// Adres, pod który wraca link logowania z e-maila (zarejestrowany w Android i iOS).
 const loginRedirectUrl = 'pl.podrozniczy://login-callback';
@@ -11,6 +16,19 @@ String get currentLoginRedirect => kIsWeb ? webLoginRedirect(Uri.base) : loginRe
 String webLoginRedirect(Uri page) {
   final path = page.path.substring(0, page.path.lastIndexOf('/') + 1);
   return '${page.origin}${path.isEmpty ? '/' : path}';
+}
+
+/// Logowanie kontem innej firmy.
+enum SocialProvider { apple, google }
+
+/// Które logowania (Apple, Google) są włączone w ustawieniach Supabase: odpowiedź GET /auth/v1/settings.
+Set<SocialProvider> enabledProvidersFromSettings(Map<String, dynamic> settings) {
+  final external = settings['external'];
+  if (external is! Map) return {};
+  return {
+    for (final p in SocialProvider.values)
+      if (external[p.name] == true) p,
+  };
 }
 
 /// Do czego służy kod z e-maila.
@@ -74,13 +92,22 @@ abstract class AuthService {
 
   /// Kod z e-maila „Nie pamiętam hasła” + nowe hasło; po tym użytkownik jest zalogowany.
   Future<void> resetPassword(String email, String code, String newPassword);
+
+  /// Logowania Apple i Google włączone w panelu Supabase; przyciski pokazujemy tylko dla nich.
+  Future<Set<SocialProvider>> socialProviders();
+
+  /// Przenosi do strony Apple albo Google; po powrocie użytkownik jest zalogowany.
+  Future<void> signInWith(SocialProvider provider);
   Future<void> signOut();
 }
 
 class SupabaseAuthService implements AuthService {
-  SupabaseAuthService(this._client);
+  // Adres i klucz publiczny projektu: do odczytu, które logowania są włączone.
+  SupabaseAuthService(this._client) : _url = Env.supabaseUrl, _key = Env.supabaseAnonKey;
 
   final SupabaseClient _client;
+  final String _url;
+  final String _key;
   GoTrueClient get _auth => _client.auth;
 
   Future<T> _guard<T>(Future<T> Function() call) async {
@@ -130,6 +157,33 @@ class SupabaseAuthService implements AuthService {
   Future<void> resetPassword(String email, String code, String newPassword) => _guard(() async {
     await _auth.verifyOTP(type: OtpType.recovery, email: email.trim(), token: code.trim());
     await _auth.updateUser(UserAttributes(password: newPassword));
+  });
+
+  @override
+  Future<Set<SocialProvider>> socialProviders() async {
+    try {
+      final res = await http
+          .get(Uri.parse('$_url/auth/v1/settings'), headers: {'apikey': _key})
+          .timeout(const Duration(seconds: 10));
+      if (res.statusCode != 200) return {};
+      return enabledProvidersFromSettings(jsonDecode(res.body) as Map<String, dynamic>);
+    } catch (_) {
+      return {};
+    }
+  }
+
+  @override
+  Future<void> signInWith(SocialProvider provider) => _guard(() async {
+    final launched = await _auth.signInWithOAuth(
+      switch (provider) {
+        SocialProvider.apple => OAuthProvider.apple,
+        SocialProvider.google => OAuthProvider.google,
+      },
+      redirectTo: currentLoginRedirect,
+      // W aplikacji strona logowania otwiera się w przeglądarce, a link pl.podrozniczy:// wraca do aplikacji.
+      authScreenLaunchMode: kIsWeb ? LaunchMode.platformDefault : LaunchMode.externalApplication,
+    );
+    if (!launched) throw const AuthFailure(AuthProblem.other);
   });
 
   @override

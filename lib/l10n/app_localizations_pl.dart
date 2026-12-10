@@ -867,4 +867,16 @@ class LPl extends L {
   String exScanCurrency(String currency) {
     return 'Waluta z paragonu ($currency) nie jest obsługiwana. Wpisz kwotę ręcznie.';
   }
+
+  @override
+  String get loginOr => 'albo';
+
+  @override
+  String get continueApple => 'Kontynuuj z Apple';
+
+  @override
+  String get continueGoogle => 'Kontynuuj z Google';
+
+  @override
+  String get errSocial => 'Nie udało się otworzyć logowania. Spróbuj ponownie.';
 }

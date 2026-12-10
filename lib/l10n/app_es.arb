@@ -246,5 +246,9 @@
   "exScanNotReceipt": "No se ve ningún ticket en la foto. Prueba con una más nítida.",
   "exScanLimit": "Has alcanzado el límite de escaneos de hoy. Introduce el gasto a mano.",
   "exScanError": "No se pudo leer el ticket. Introduce los datos a mano.",
-  "exScanCurrency": "La moneda del ticket ({currency}) no es compatible. Introduce el importe a mano."
+  "exScanCurrency": "La moneda del ticket ({currency}) no es compatible. Introduce el importe a mano.",
+  "loginOr": "o",
+  "continueApple": "Continuar con Apple",
+  "continueGoogle": "Continuar con Google",
+  "errSocial": "No se pudo abrir el inicio de sesión. Inténtalo de nuevo."
 }

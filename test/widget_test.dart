@@ -58,6 +58,15 @@ class FakeAuth implements AuthService {
   @override
   Future<void> sendPasswordReset(String email) async => sentTo = email;
 
+  Set<SocialProvider> social = {};
+  SocialProvider? socialSignIn;
+
+  @override
+  Future<Set<SocialProvider>> socialProviders() async => social;
+
+  @override
+  Future<void> signInWith(SocialProvider provider) async => socialSignIn = provider;
+
   @override
   Future<void> resetPassword(String email, String code, String newPassword) async {
     if (code != '123456') throw const AuthFailure(AuthProblem.badCode);
@@ -216,6 +225,47 @@ void main() {
     );
     expect(find.text('Send code'), findsOneWidget);
     expect(find.text('Email code'), findsOneWidget);
+  });
+
+  testWidgets('Apple i Google: przyciski tylko dla włączonych logowań', (tester) async {
+    final auth = FakeAuth();
+    await tester.pumpWidget(testApp(home: LoginScreen(auth: auth)));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('login-apple')), findsNothing);
+    expect(find.byKey(const Key('login-google')), findsNothing);
+
+    auth.social = {SocialProvider.google};
+    await tester.pumpWidget(
+      testApp(
+        home: LoginScreen(key: UniqueKey(), auth: auth),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('login-apple')), findsNothing);
+    await tester.tap(find.text('Kontynuuj z Google'));
+    await tester.pumpAndSettle();
+    expect(auth.socialSignIn, SocialProvider.google);
+
+    auth.social = {SocialProvider.apple, SocialProvider.google};
+    await tester.pumpWidget(
+      testApp(
+        home: LoginScreen(key: UniqueKey(), auth: auth),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Kontynuuj z Apple'));
+    await tester.pumpAndSettle();
+    expect(auth.socialSignIn, SocialProvider.apple);
+  });
+
+  test('ustawienia Supabase: które logowania są włączone', () {
+    expect(enabledProvidersFromSettings({}), isEmpty);
+    expect(
+      enabledProvidersFromSettings({
+        'external': {'apple': false, 'google': true, 'email': true},
+      }),
+      {SocialProvider.google},
+    );
   });
 
   testWidgets('Logowanie po niemiecku i ukraińsku', (tester) async {

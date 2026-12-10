@@ -246,5 +246,9 @@
   "exScanNotReceipt": "Aucun ticket visible sur la photo. Essaie une photo plus nette.",
   "exScanLimit": "Limite de scans du jour atteinte. Saisis la dépense à la main.",
   "exScanError": "Impossible de lire le ticket. Saisis les données à la main.",
-  "exScanCurrency": "La devise du ticket ({currency}) n'est pas prise en charge. Saisis le montant à la main."
+  "exScanCurrency": "La devise du ticket ({currency}) n'est pas prise en charge. Saisis le montant à la main.",
+  "loginOr": "ou",
+  "continueApple": "Continuer avec Apple",
+  "continueGoogle": "Continuer avec Google",
+  "errSocial": "Impossible d'ouvrir la connexion. Réessaie."
 }

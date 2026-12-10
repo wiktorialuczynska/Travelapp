@@ -868,4 +868,16 @@ class LUk extends L {
   String exScanCurrency(String currency) {
     return 'Валюта чека ($currency) не підтримується. Введи суму вручну.';
   }
+
+  @override
+  String get loginOr => 'або';
+
+  @override
+  String get continueApple => 'Продовжити з Apple';
+
+  @override
+  String get continueGoogle => 'Продовжити з Google';
+
+  @override
+  String get errSocial => 'Не вдалося відкрити вхід. Спробуй ще раз.';
 }

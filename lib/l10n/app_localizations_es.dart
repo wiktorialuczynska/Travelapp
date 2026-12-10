@@ -898,4 +898,133 @@ class LEs extends L {
 
   @override
   String get mapZoomOut => 'Alejar';
+
+  @override
+  String get locTitle => 'Dónde estamos';
+
+  @override
+  String get locOpen => 'Ver dónde estamos';
+
+  @override
+  String get locNobody => 'Nadie comparte todavía su ubicación en este viaje.';
+
+  @override
+  String get locShareCta => 'Compartir mi ubicación';
+
+  @override
+  String get locConsentTitle => '¿Compartir tu ubicación?';
+
+  @override
+  String locConsentBody(String trip) {
+    return 'Quienes van al viaje «$trip» verán tu última posición mientras tengas la app abierta. No guardamos el historial de tus rutas. Puedes pausar, ocultarte o dejar de compartir cuando quieras.';
+  }
+
+  @override
+  String get locWhoSees => 'Quién la verá';
+
+  @override
+  String get locWhoSeesMine => 'Quién ve mi ubicación';
+
+  @override
+  String get locNoOneElse =>
+      'Nadie por ahora: no hay otras personas con cuenta en este viaje.';
+
+  @override
+  String get locHowLong => 'Durante cuánto tiempo';
+
+  @override
+  String get locFor1Day => '1 día';
+
+  @override
+  String get locFor3Days => '3 días';
+
+  @override
+  String get locForWeek => 'Una semana';
+
+  @override
+  String get locFor2Weeks => '2 semanas';
+
+  @override
+  String get locShareConfirm => 'Compartir';
+
+  @override
+  String locSharingUntil(String date) {
+    return 'Compartes hasta el $date';
+  }
+
+  @override
+  String locPausedUntil(String time) {
+    return 'En pausa hasta las $time';
+  }
+
+  @override
+  String get locGhostOn => 'Modo fantasma: los demás solo ven «oculta».';
+
+  @override
+  String get locPause1h => 'Pausa 1 h';
+
+  @override
+  String get locPauseTomorrow => 'Pausa hasta mañana';
+
+  @override
+  String get locResume => 'Reanudar';
+
+  @override
+  String get locGhost => 'Modo fantasma';
+
+  @override
+  String get locStop => 'Dejar de compartir';
+
+  @override
+  String get locStopped =>
+      'Has dejado de compartir. Tu posición se ha borrado.';
+
+  @override
+  String get locStatusHidden => 'oculta';
+
+  @override
+  String get locStatusPaused => 'en pausa';
+
+  @override
+  String get locStatusWaiting => 'esperando la posición';
+
+  @override
+  String get locStatusOff => 'no comparte';
+
+  @override
+  String get locJustNow => 'hace un momento';
+
+  @override
+  String locMinAgo(int n) {
+    return 'hace $n min';
+  }
+
+  @override
+  String locHoursAgo(int n) {
+    return 'hace $n h';
+  }
+
+  @override
+  String locAway(String distance) {
+    return 'a $distance de ti';
+  }
+
+  @override
+  String get locPermDenied =>
+      'Tu teléfono no deja que la app use la ubicación. Permítelo en los ajustes e inténtalo de nuevo.';
+
+  @override
+  String get locServiceOff =>
+      'La ubicación del teléfono está desactivada. Actívala e inténtalo de nuevo.';
+
+  @override
+  String get locOpenSettings => 'Abrir ajustes';
+
+  @override
+  String get locError =>
+      'No se pudo cambiar el uso compartido. Inténtalo de nuevo.';
+
+  @override
+  String get locOnlyOpen =>
+      'Tu posición solo se envía mientras la app está abierta.';
 }

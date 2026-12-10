@@ -895,4 +895,131 @@ class LUk extends L {
 
   @override
   String get mapZoomOut => 'Віддалити';
+
+  @override
+  String get locTitle => 'Де ми';
+
+  @override
+  String get locOpen => 'Показати, де ми';
+
+  @override
+  String get locNobody => 'На цій поїздці ще ніхто не ділиться геолокацією.';
+
+  @override
+  String get locShareCta => 'Поділитися моєю геолокацією';
+
+  @override
+  String get locConsentTitle => 'Поділитися геолокацією?';
+
+  @override
+  String locConsentBody(String trip) {
+    return 'Учасники поїздки «$trip» бачитимуть твою останню позицію, поки застосунок відкритий. Ми не зберігаємо історію маршрутів. Будь-коли можна поставити на паузу, сховатися або припинити ділитися.';
+  }
+
+  @override
+  String get locWhoSees => 'Хто побачить';
+
+  @override
+  String get locWhoSeesMine => 'Хто бачить мою геолокацію';
+
+  @override
+  String get locNoOneElse =>
+      'Поки ніхто: на цій поїздці немає інших людей з акаунтом.';
+
+  @override
+  String get locHowLong => 'На скільки';
+
+  @override
+  String get locFor1Day => '1 день';
+
+  @override
+  String get locFor3Days => '3 дні';
+
+  @override
+  String get locForWeek => 'Тиждень';
+
+  @override
+  String get locFor2Weeks => '2 тижні';
+
+  @override
+  String get locShareConfirm => 'Ділитися';
+
+  @override
+  String locSharingUntil(String date) {
+    return 'Ділишся до $date';
+  }
+
+  @override
+  String locPausedUntil(String time) {
+    return 'Пауза до $time';
+  }
+
+  @override
+  String get locGhostOn => 'Режим привида: інші бачать лише «прихована».';
+
+  @override
+  String get locPause1h => 'Пауза 1 год';
+
+  @override
+  String get locPauseTomorrow => 'Пауза до завтра';
+
+  @override
+  String get locResume => 'Відновити';
+
+  @override
+  String get locGhost => 'Режим привида';
+
+  @override
+  String get locStop => 'Припинити ділитися';
+
+  @override
+  String get locStopped => 'Ти більше не ділишся. Твою позицію видалено.';
+
+  @override
+  String get locStatusHidden => 'прихована';
+
+  @override
+  String get locStatusPaused => 'пауза';
+
+  @override
+  String get locStatusWaiting => 'чекає на позицію';
+
+  @override
+  String get locStatusOff => 'не ділиться';
+
+  @override
+  String get locJustNow => 'щойно';
+
+  @override
+  String locMinAgo(int n) {
+    return '$n хв тому';
+  }
+
+  @override
+  String locHoursAgo(int n) {
+    return '$n год тому';
+  }
+
+  @override
+  String locAway(String distance) {
+    return '$distance від тебе';
+  }
+
+  @override
+  String get locPermDenied =>
+      'Телефон не дозволяє застосунку користуватися геолокацією. Дозволь її в налаштуваннях і спробуй ще раз.';
+
+  @override
+  String get locServiceOff =>
+      'Геолокацію в телефоні вимкнено. Увімкни її і спробуй ще раз.';
+
+  @override
+  String get locOpenSettings => 'Відкрити налаштування';
+
+  @override
+  String get locError => 'Не вдалося змінити налаштування. Спробуй ще раз.';
+
+  @override
+  String get locOnlyOpen =>
+      'Позиція надсилається лише тоді, коли застосунок відкритий.';
 }

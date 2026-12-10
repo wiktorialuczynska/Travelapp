@@ -2,6 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Jeśli włączysz udostępnianie na wyjeździe, współtowarzysze zobaczą Twoją ostatnią pozycję, tylko gdy aplikacja jest otwarta.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Aparat służy do zrobienia zdjęcia paragonu albo zdjęcia profilowego.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Z galerii wybierasz zdjęcie paragonu albo zdjęcie profilowe.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>

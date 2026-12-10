@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../data/expenses.dart';
 import '../../data/expenses_repository.dart';
+import '../../data/location.dart';
+import '../../data/locator.dart';
 import '../../data/money.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_tokens.dart';
@@ -9,9 +11,13 @@ import 'trip_screen.dart';
 
 /// Zakładka Wydatki: lista wspólnych wyjazdów do rozliczenia.
 class ExpensesScreen extends StatefulWidget {
-  const ExpensesScreen({super.key, required this.repository});
+  const ExpensesScreen({super.key, required this.repository, this.location, this.locator});
 
   final ExpensesRepository repository;
+
+  /// Udostępnianie lokalizacji na wyjazdach; null = ukryte.
+  final LocationRepository? location;
+  final Locator? locator;
 
   @override
   State<ExpensesScreen> createState() => _ExpensesScreenState();
@@ -59,7 +65,12 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
   Future<void> _open(Trip trip) async {
     await Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => TripScreen(repository: widget.repository, tripId: trip.id),
+        builder: (_) => TripScreen(
+          repository: widget.repository,
+          tripId: trip.id,
+          location: widget.location,
+          locator: widget.locator,
+        ),
       ),
     );
     _reload();

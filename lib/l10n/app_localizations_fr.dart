@@ -901,4 +901,133 @@ class LFr extends L {
 
   @override
   String get mapZoomOut => 'Dézoomer';
+
+  @override
+  String get locTitle => 'Où on est';
+
+  @override
+  String get locOpen => 'Voir où on est';
+
+  @override
+  String get locNobody =>
+      'Personne ne partage encore sa position sur ce voyage.';
+
+  @override
+  String get locShareCta => 'Partager ma position';
+
+  @override
+  String get locConsentTitle => 'Partager ta position ?';
+
+  @override
+  String locConsentBody(String trip) {
+    return 'Les participants du voyage « $trip » verront ta dernière position tant que l’app est ouverte. Nous ne gardons pas l’historique de tes trajets. Tu peux mettre en pause, te cacher ou arrêter le partage à tout moment.';
+  }
+
+  @override
+  String get locWhoSees => 'Qui la verra';
+
+  @override
+  String get locWhoSeesMine => 'Qui voit ma position';
+
+  @override
+  String get locNoOneElse =>
+      'Personne pour l’instant : il n’y a pas d’autres personnes avec un compte sur ce voyage.';
+
+  @override
+  String get locHowLong => 'Pour combien de temps';
+
+  @override
+  String get locFor1Day => '1 jour';
+
+  @override
+  String get locFor3Days => '3 jours';
+
+  @override
+  String get locForWeek => 'Une semaine';
+
+  @override
+  String get locFor2Weeks => '2 semaines';
+
+  @override
+  String get locShareConfirm => 'Partager';
+
+  @override
+  String locSharingUntil(String date) {
+    return 'Partage jusqu’au $date';
+  }
+
+  @override
+  String locPausedUntil(String time) {
+    return 'En pause jusqu’à $time';
+  }
+
+  @override
+  String get locGhostOn =>
+      'Mode fantôme : les autres voient seulement « cachée ».';
+
+  @override
+  String get locPause1h => 'Pause 1 h';
+
+  @override
+  String get locPauseTomorrow => 'Pause jusqu’à demain';
+
+  @override
+  String get locResume => 'Reprendre';
+
+  @override
+  String get locGhost => 'Mode fantôme';
+
+  @override
+  String get locStop => 'Arrêter le partage';
+
+  @override
+  String get locStopped => 'Partage arrêté. Ta position a été supprimée.';
+
+  @override
+  String get locStatusHidden => 'cachée';
+
+  @override
+  String get locStatusPaused => 'en pause';
+
+  @override
+  String get locStatusWaiting => 'en attente de position';
+
+  @override
+  String get locStatusOff => 'ne partage pas';
+
+  @override
+  String get locJustNow => 'à l’instant';
+
+  @override
+  String locMinAgo(int n) {
+    return 'il y a $n min';
+  }
+
+  @override
+  String locHoursAgo(int n) {
+    return 'il y a $n h';
+  }
+
+  @override
+  String locAway(String distance) {
+    return 'à $distance de toi';
+  }
+
+  @override
+  String get locPermDenied =>
+      'Ton téléphone n’autorise pas l’app à utiliser ta position. Autorise-la dans les réglages et réessaie.';
+
+  @override
+  String get locServiceOff =>
+      'La localisation est désactivée sur ton téléphone. Active-la et réessaie.';
+
+  @override
+  String get locOpenSettings => 'Ouvrir les réglages';
+
+  @override
+  String get locError => 'Impossible de modifier le partage. Réessaie.';
+
+  @override
+  String get locOnlyOpen =>
+      'Ta position n’est envoyée que lorsque l’app est ouverte.';
 }

@@ -895,4 +895,130 @@ class LEn extends L {
 
   @override
   String get mapZoomOut => 'Zoom out';
+
+  @override
+  String get locTitle => 'Where we are';
+
+  @override
+  String get locOpen => 'Show where we are';
+
+  @override
+  String get locNobody => 'Nobody is sharing their location on this trip yet.';
+
+  @override
+  String get locShareCta => 'Share my location';
+
+  @override
+  String get locConsentTitle => 'Share your location?';
+
+  @override
+  String locConsentBody(String trip) {
+    return 'People on the trip “$trip” will see your latest position while the app is open. We don’t keep a history of your routes. You can pause, hide or stop sharing at any time.';
+  }
+
+  @override
+  String get locWhoSees => 'Who will see it';
+
+  @override
+  String get locWhoSeesMine => 'Who can see my location';
+
+  @override
+  String get locNoOneElse =>
+      'Nobody yet: there are no other people with an account on this trip.';
+
+  @override
+  String get locHowLong => 'For how long';
+
+  @override
+  String get locFor1Day => '1 day';
+
+  @override
+  String get locFor3Days => '3 days';
+
+  @override
+  String get locForWeek => 'A week';
+
+  @override
+  String get locFor2Weeks => '2 weeks';
+
+  @override
+  String get locShareConfirm => 'Share';
+
+  @override
+  String locSharingUntil(String date) {
+    return 'Sharing until $date';
+  }
+
+  @override
+  String locPausedUntil(String time) {
+    return 'Paused until $time';
+  }
+
+  @override
+  String get locGhostOn => 'Ghost mode: others only see “hidden”.';
+
+  @override
+  String get locPause1h => 'Pause 1 h';
+
+  @override
+  String get locPauseTomorrow => 'Pause until tomorrow';
+
+  @override
+  String get locResume => 'Resume';
+
+  @override
+  String get locGhost => 'Ghost mode';
+
+  @override
+  String get locStop => 'Stop sharing';
+
+  @override
+  String get locStopped => 'Sharing stopped. Your position has been deleted.';
+
+  @override
+  String get locStatusHidden => 'hidden';
+
+  @override
+  String get locStatusPaused => 'paused';
+
+  @override
+  String get locStatusWaiting => 'waiting for position';
+
+  @override
+  String get locStatusOff => 'not sharing';
+
+  @override
+  String get locJustNow => 'just now';
+
+  @override
+  String locMinAgo(int n) {
+    return '$n min ago';
+  }
+
+  @override
+  String locHoursAgo(int n) {
+    return '$n h ago';
+  }
+
+  @override
+  String locAway(String distance) {
+    return '$distance from you';
+  }
+
+  @override
+  String get locPermDenied =>
+      'Your phone doesn’t let the app use your location. Allow it in settings and try again.';
+
+  @override
+  String get locServiceOff =>
+      'Location is turned off on your phone. Turn it on and try again.';
+
+  @override
+  String get locOpenSettings => 'Open settings';
+
+  @override
+  String get locError => 'Couldn’t change sharing. Please try again.';
+
+  @override
+  String get locOnlyOpen => 'Your position is only sent while the app is open.';
 }

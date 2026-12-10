@@ -16,7 +16,14 @@ class Trip {
 
 /// Uczestnik: osoba z kontem, gość (tylko imię) albo zaproszona osoba (nick + e-mail).
 class Member {
-  const Member({required this.id, required this.name, this.isMe = false, this.invitedEmail, this.avatarUrl});
+  const Member({
+    required this.id,
+    required this.name,
+    this.isMe = false,
+    this.invitedEmail,
+    this.avatarUrl,
+    this.hasAccount = false,
+  });
 
   final String id;
   final String name;
@@ -29,6 +36,9 @@ class Member {
 
   /// Zdjęcie profilowe osoby z kontem.
   final String? avatarUrl;
+
+  /// Osoba z kontem (nie gość dopisany z imienia): może np. udostępniać lokalizację.
+  final bool hasAccount;
 
   bool get isInvited => invitedEmail != null;
 }

@@ -18,3 +18,12 @@ String privacyPolicyUrlFor(String language) {
 
 /// Otwiera politykę prywatności w języku aplikacji.
 Future<void> openPrivacyPolicy(String language) => launchUrl(Uri.parse(privacyPolicyUrlFor(language)));
+
+/// Kafelki mapy miasta (ekran „Gdzie jesteśmy”). Serwery OpenStreetMap wystarczą do testów,
+/// ale ich zasady nie pozwalają na duży ruch z aplikacji komercyjnej: przed betą zmienić na dostawcę
+/// z darmowym limitem (np. MapTiler albo Stadia Maps) i podać tu jego adres z kluczem.
+const mapTilesUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+
+/// Podpis wymagany przez licencję danych mapy.
+const mapAttribution = '© OpenStreetMap';
+const mapAttributionUrl = 'https://www.openstreetmap.org/copyright';

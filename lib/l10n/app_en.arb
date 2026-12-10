@@ -305,5 +305,20 @@
   "factsDailyLimit": "You’ve reached today’s limit of new countries. Come back tomorrow.",
   "factsNotAvailable": "Facts about this country aren’t available yet.",
   "factsBusy": "Too many requests right now. Try again in a moment.",
-  "factsAiNote": "The facts are written by an AI model from well-known sources, so they may contain mistakes."
+  "factsAiNote": "The facts are written by an AI model from well-known sources, so they may contain mistakes.",
+  "menuOpen": "Open menu",
+  "menuOnBar": "On the bottom bar",
+  "menuMore": "More",
+  "menuSettings": "Settings",
+  "menuChangeBar": "Change bar",
+  "barTitle": "Bottom bar",
+  "barText": "Pick 2 to 5 tabs to keep within reach. Drag the handle to change the order. The rest will be in the side menu.",
+  "barCount": "On the bar ({n} of {max})",
+  "barSettingsNote": "“Settings” always stay in the side menu so you can’t lose them.",
+  "barReset": "Restore defaults",
+  "barMin": "Keep at least 2 tabs on the bar.",
+  "barMax": "The bar fits at most 5 tabs.",
+  "barDrag": "Drag to reorder",
+  "locPickTrip": "Pick a trip to see where your companions are.",
+  "locNoTrips": "You have no trips yet. Add one in the “Expenses” tab."
 }

@@ -1067,4 +1067,55 @@ class LIt extends L {
   @override
   String get factsAiNote =>
       'Le curiosità sono scritte da un modello di IA basandosi su fonti note, quindi possono contenere errori.';
+
+  @override
+  String get menuOpen => 'Apri menu';
+
+  @override
+  String get menuOnBar => 'Nella barra in basso';
+
+  @override
+  String get menuMore => 'Altro';
+
+  @override
+  String get menuSettings => 'Impostazioni';
+
+  @override
+  String get menuChangeBar => 'Cambia barra';
+
+  @override
+  String get barTitle => 'Barra in basso';
+
+  @override
+  String get barText =>
+      'Scegli da 2 a 5 schede da avere sempre a portata di mano. Trascina la maniglia per cambiare l’ordine. Il resto sarà nel menu laterale.';
+
+  @override
+  String barCount(int n, int max) {
+    return 'Nella barra ($n su $max)';
+  }
+
+  @override
+  String get barSettingsNote =>
+      '«Impostazioni» resta sempre nel menu laterale, così non la perdi.';
+
+  @override
+  String get barReset => 'Ripristina predefiniti';
+
+  @override
+  String get barMin => 'Lascia almeno 2 schede nella barra.';
+
+  @override
+  String get barMax => 'Nella barra stanno al massimo 5 schede.';
+
+  @override
+  String get barDrag => 'Trascina per riordinare';
+
+  @override
+  String get locPickTrip =>
+      'Scegli un viaggio per vedere dove sono i tuoi compagni.';
+
+  @override
+  String get locNoTrips =>
+      'Non hai ancora viaggi. Aggiungine uno nella scheda «Spese».';
 }

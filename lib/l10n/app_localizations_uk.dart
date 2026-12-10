@@ -1065,4 +1065,54 @@ class LUk extends L {
   @override
   String get factsAiNote =>
       'Цікавинки пише модель ШІ на основі відомих джерел, тож вони можуть містити помилки.';
+
+  @override
+  String get menuOpen => 'Відкрити меню';
+
+  @override
+  String get menuOnBar => 'На нижній панелі';
+
+  @override
+  String get menuMore => 'Більше';
+
+  @override
+  String get menuSettings => 'Налаштування';
+
+  @override
+  String get menuChangeBar => 'Змінити панель';
+
+  @override
+  String get barTitle => 'Нижня панель';
+
+  @override
+  String get barText =>
+      'Обери від 2 до 5 вкладок, які завжди будуть під рукою. Порядок змінюй, перетягуючи за ручку. Решта буде в бічному меню.';
+
+  @override
+  String barCount(int n, int max) {
+    return 'На панелі ($n з $max)';
+  }
+
+  @override
+  String get barSettingsNote =>
+      '«Налаштування» завжди в бічному меню, щоб їх не загубити.';
+
+  @override
+  String get barReset => 'Відновити типові';
+
+  @override
+  String get barMin => 'На панелі має бути щонайменше 2 вкладки.';
+
+  @override
+  String get barMax => 'На панель вміщається щонайбільше 5 вкладок.';
+
+  @override
+  String get barDrag => 'Перетягни, щоб змінити порядок';
+
+  @override
+  String get locPickTrip => 'Обери подорож, щоб побачити, де твої супутники.';
+
+  @override
+  String get locNoTrips =>
+      'У тебе ще немає подорожей. Додай подорож у вкладці «Витрати».';
 }

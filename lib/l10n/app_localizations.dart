@@ -1942,6 +1942,96 @@ abstract class L {
   /// In pl, this message translates to:
   /// **'Ciekawostki pisze model AI na podstawie znanych źródeł, więc mogą zawierać błędy.'**
   String get factsAiNote;
+
+  /// No description provided for @menuOpen.
+  ///
+  /// In pl, this message translates to:
+  /// **'Otwórz menu'**
+  String get menuOpen;
+
+  /// No description provided for @menuOnBar.
+  ///
+  /// In pl, this message translates to:
+  /// **'Na dolnym pasku'**
+  String get menuOnBar;
+
+  /// No description provided for @menuMore.
+  ///
+  /// In pl, this message translates to:
+  /// **'Więcej'**
+  String get menuMore;
+
+  /// No description provided for @menuSettings.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ustawienia'**
+  String get menuSettings;
+
+  /// No description provided for @menuChangeBar.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zmień pasek'**
+  String get menuChangeBar;
+
+  /// No description provided for @barTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dolny pasek'**
+  String get barTitle;
+
+  /// No description provided for @barText.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wybierz od 2 do 5 zakładek, które mają być zawsze pod ręką. Kolejność zmienisz, przeciągając za uchwyt. Reszta będzie w menu bocznym.'**
+  String get barText;
+
+  /// No description provided for @barCount.
+  ///
+  /// In pl, this message translates to:
+  /// **'Na dole ({n} z {max})'**
+  String barCount(int n, int max);
+
+  /// No description provided for @barSettingsNote.
+  ///
+  /// In pl, this message translates to:
+  /// **'„Ustawienia” są zawsze w menu bocznym, żeby nie dało się ich zgubić.'**
+  String get barSettingsNote;
+
+  /// No description provided for @barReset.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przywróć domyślne'**
+  String get barReset;
+
+  /// No description provided for @barMin.
+  ///
+  /// In pl, this message translates to:
+  /// **'Na dole muszą zostać co najmniej 2 zakładki.'**
+  String get barMin;
+
+  /// No description provided for @barMax.
+  ///
+  /// In pl, this message translates to:
+  /// **'Na dole zmieści się najwyżej 5 zakładek.'**
+  String get barMax;
+
+  /// No description provided for @barDrag.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przeciągnij, żeby zmienić kolejność'**
+  String get barDrag;
+
+  /// No description provided for @locPickTrip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wybierz wyjazd, żeby zobaczyć, gdzie są współtowarzysze.'**
+  String get locPickTrip;
+
+  /// No description provided for @locNoTrips.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie masz jeszcze wyjazdów. Dodaj wyjazd w zakładce „Wydatki”.'**
+  String get locNoTrips;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

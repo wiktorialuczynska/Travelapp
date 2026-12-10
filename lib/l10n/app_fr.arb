@@ -305,5 +305,20 @@
   "factsDailyLimit": "Tu as atteint la limite de nouveaux pays pour aujourd’hui. Reviens demain.",
   "factsNotAvailable": "Pas encore d’anecdotes sur ce pays.",
   "factsBusy": "Trop de demandes en ce moment. Réessaie dans un instant.",
-  "factsAiNote": "Les anecdotes sont rédigées par un modèle d’IA à partir de sources connues : elles peuvent contenir des erreurs."
+  "factsAiNote": "Les anecdotes sont rédigées par un modèle d’IA à partir de sources connues : elles peuvent contenir des erreurs.",
+  "menuOpen": "Ouvrir le menu",
+  "menuOnBar": "Dans la barre du bas",
+  "menuMore": "Plus",
+  "menuSettings": "Réglages",
+  "menuChangeBar": "Modifier la barre",
+  "barTitle": "Barre du bas",
+  "barText": "Choisis de 2 à 5 onglets à garder sous la main. Fais glisser la poignée pour changer l’ordre. Le reste sera dans le menu latéral.",
+  "barCount": "Dans la barre ({n} sur {max})",
+  "barSettingsNote": "« Réglages » reste toujours dans le menu latéral pour ne pas le perdre.",
+  "barReset": "Rétablir par défaut",
+  "barMin": "Garde au moins 2 onglets dans la barre.",
+  "barMax": "La barre contient au plus 5 onglets.",
+  "barDrag": "Fais glisser pour réordonner",
+  "locPickTrip": "Choisis un voyage pour voir où sont tes compagnons.",
+  "locNoTrips": "Tu n’as pas encore de voyage. Ajoute-en un dans l’onglet « Dépenses »."
 }

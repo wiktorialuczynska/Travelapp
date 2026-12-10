@@ -15,6 +15,8 @@ import 'data/profile_repository.dart';
 import 'features/auth/login_screen.dart';
 import 'features/expenses/expenses_screen.dart';
 import 'features/facts/facts_screen.dart';
+import 'features/home/sections.dart';
+import 'features/location/location_trips_screen.dart';
 import 'features/location/location_uploader.dart';
 import 'features/map/world_map_screen.dart';
 import 'features/onboarding/onboarding_screen.dart';
@@ -22,6 +24,7 @@ import 'features/planner/planner_screen.dart';
 import 'features/profile/profile_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'theme/app_theme.dart';
+import 'theme/app_tokens.dart';
 
 /// Język aplikacji; null = język telefonu (polski albo angielski, inaczej polski).
 final appLocale = ValueNotifier<Locale?>(null);
@@ -199,13 +202,27 @@ class HomeShell extends StatefulWidget {
 }
 
 class _HomeShellState extends State<HomeShell> {
+  /// Sekcje na dolnym pasku, w kolejności; reszta jest w menu bocznym.
+  late List<AppSection> _bar = parseBar(null, _available.toSet());
   int _index = 0;
+
+  final _scaffold = GlobalKey<ScaffoldState>();
 
   /// Zakładki można też przełączać, przesuwając palcem w lewo i w prawo.
   final _pages = PageController();
 
   /// Wysyła moją pozycję, gdy udostępniam ją na jakimś wyjeździe i aplikacja jest otwarta.
   LocationUploader? _uploader;
+
+  /// Sekcje dostępne w tej wersji (lokalizacja i ciekawostki mogą być wyłączone).
+  List<AppSection> get _available => [
+    AppSection.plan,
+    AppSection.map,
+    if (widget.facts != null) AppSection.facts,
+    AppSection.expenses,
+    if (widget.location != null) AppSection.location,
+    AppSection.profile,
+  ];
 
   @override
   void initState() {
@@ -214,6 +231,13 @@ class _HomeShellState extends State<HomeShell> {
     if (location != null) {
       _uploader = LocationUploader(repository: location, locator: widget.locator)..start();
     }
+    _restoreBar();
+  }
+
+  Future<void> _restoreBar() async {
+    final saved = await loadBar(_available.toSet());
+    // Zapisany pasek wczytuje się tuż po starcie: zaczynamy od jego pierwszej zakładki.
+    if (saved != null && mounted) _setBar(saved, save: false, keepSection: false);
   }
 
   @override
@@ -221,6 +245,17 @@ class _HomeShellState extends State<HomeShell> {
     _uploader?.dispose();
     _pages.dispose();
     super.dispose();
+  }
+
+  /// Nowy układ paska; zostajemy na tej samej sekcji, jeśli nadal jest na dole.
+  void _setBar(List<AppSection> bar, {bool save = true, bool keepSection = true}) {
+    final index = keepSection ? bar.indexOf(_bar[_index]) : 0;
+    setState(() {
+      _bar = List.unmodifiable(bar);
+      _index = index < 0 ? 0 : index;
+    });
+    if (_pages.hasClients && _pages.page?.round() != _index) _pages.jumpToPage(_index);
+    if (save) saveBar(bar);
   }
 
   void _go(int i) {
@@ -233,67 +268,155 @@ class _HomeShellState extends State<HomeShell> {
     }
   }
 
+  Widget _screen(AppSection s) => switch (s) {
+    AppSection.plan => PlannerScreen(repository: widget.planner),
+    AppSection.map => WorldMapScreen(repository: widget.visits),
+    AppSection.facts => FactsScreen(repository: widget.facts!, visits: widget.visits),
+    AppSection.expenses => ExpensesScreen(
+      repository: widget.expenses,
+      location: widget.location,
+      locator: widget.locator,
+    ),
+    AppSection.location => LocationTripsScreen(
+      expenses: widget.expenses,
+      repository: widget.location!,
+      locator: widget.locator,
+    ),
+    AppSection.profile => ProfileScreen(
+      repository: widget.profiles,
+      account: widget.account,
+      onLanguage: setAppLanguage,
+      onSignOut: widget.onSignOut,
+    ),
+  };
+
+  /// Wybór w menu bocznym: sekcja z paska to skok do zakładki, inna otwiera się jako osobny ekran.
+  void _pick(AppSection s) {
+    Navigator.of(context).pop();
+    final i = _bar.indexOf(s);
+    if (i >= 0) return _go(i);
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(
+          key: Key('section-${s.name}'),
+          appBar: AppBar(),
+          body: SafeArea(top: false, child: _screen(s)),
+        ),
+      ),
+    );
+  }
+
+  void _openBarSettings() {
+    Navigator.of(context).pop();
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => BarSettingsScreen(available: _available, bar: _bar, onChanged: _setBar),
+      ),
+    );
+  }
+
+  Widget _drawer(L l) {
+    final more = _available.where((s) => !_bar.contains(s)).toList();
+    final t = Theme.of(context).textTheme;
+    Widget header(String text) => Padding(
+      padding: const EdgeInsets.fromLTRB(28, 16, 16, 8),
+      child: Text(text, style: t.titleSmall),
+    );
+    Widget item(AppSection s, {bool selected = false}) => ListTile(
+      key: Key('menu-${s.name}'),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 28),
+      leading: Icon(sectionIcon(s, selected: selected)),
+      title: Text(sectionLabel(l, s)),
+      selected: selected,
+      onTap: () => _pick(s),
+    );
+    return Drawer(
+      key: const Key('side-menu'),
+      child: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.only(bottom: AppSpacing.m),
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(28, 20, 16, 4),
+              child: Text('Podróżniczy', style: t.titleLarge),
+            ),
+            header(l.menuOnBar),
+            for (var i = 0; i < _bar.length; i++) item(_bar[i], selected: i == _index),
+            if (more.isNotEmpty) ...[
+              const Divider(indent: 28, endIndent: 28),
+              header(l.menuMore),
+              for (final s in more) item(s),
+            ],
+            const Divider(indent: 28, endIndent: 28),
+            ListTile(
+              key: const Key('menu-settings'),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 28),
+              leading: const Icon(Icons.tune),
+              title: Text(l.menuSettings),
+              subtitle: Text(l.menuChangeBar),
+              onTap: _openBarSettings,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
-    final screens = [
-      PlannerScreen(repository: widget.planner),
-      WorldMapScreen(repository: widget.visits),
-      if (widget.facts case final facts?) FactsScreen(repository: facts, visits: widget.visits),
-      ExpensesScreen(repository: widget.expenses, location: widget.location, locator: widget.locator),
-      ProfileScreen(
-        repository: widget.profiles,
-        account: widget.account,
-        onLanguage: setAppLanguage,
-        onSignOut: widget.onSignOut,
-      ),
-    ];
     return Scaffold(
+      key: _scaffold,
+      drawer: _drawer(l),
       body: SafeArea(
-        // Zakładka buduje się dopiero, gdy pojawi się na ekranie (np. mapa wczytuje granice krajów),
-        // a potem zostaje w pamięci.
-        child: PageView(
-          key: const Key('home-pages'),
-          controller: _pages,
-          onPageChanged: (i) => setState(() => _index = i),
+        child: Column(
           children: [
-            for (var i = 0; i < screens.length; i++)
-              _KeepAlive(
-                child: TickerMode(enabled: i == _index, child: screens[i]),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Padding(
+                padding: const EdgeInsets.only(left: AppSpacing.xs),
+                child: IconButton(
+                  key: const Key('menu-open'),
+                  tooltip: l.menuOpen,
+                  icon: const Icon(Icons.menu),
+                  onPressed: () => _scaffold.currentState?.openDrawer(),
+                ),
               ),
+            ),
+            Expanded(
+              // Zakładka buduje się dopiero, gdy pojawi się na ekranie (np. mapa wczytuje granice krajów),
+              // a potem zostaje w pamięci, także po zmianie kolejności na pasku.
+              child: PageView.custom(
+                key: const Key('home-pages'),
+                controller: _pages,
+                onPageChanged: (i) => setState(() => _index = i),
+                childrenDelegate: SliverChildBuilderDelegate(
+                  (context, i) => _KeepAlive(
+                    key: ValueKey(_bar[i]),
+                    child: TickerMode(enabled: i == _index, child: _screen(_bar[i])),
+                  ),
+                  childCount: _bar.length,
+                  findChildIndexCallback: (key) {
+                    final i = _bar.indexOf((key as ValueKey<AppSection>).value);
+                    return i < 0 ? null : i;
+                  },
+                ),
+              ),
+            ),
           ],
         ),
       ),
       bottomNavigationBar: NavigationBar(
+        key: const Key('bottom-bar'),
         selectedIndex: _index,
         onDestinationSelected: _go,
         destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.event_note_outlined),
-            selectedIcon: const Icon(Icons.event_note),
-            label: l.navPlan,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.public_outlined),
-            selectedIcon: const Icon(Icons.public),
-            label: l.navMap,
-          ),
-          if (widget.facts != null)
+          for (final s in _bar)
             NavigationDestination(
-              icon: const Icon(Icons.lightbulb_outline),
-              selectedIcon: const Icon(Icons.lightbulb),
-              label: l.navFacts,
+              icon: Icon(sectionIcon(s)),
+              selectedIcon: Icon(sectionIcon(s, selected: true)),
+              label: sectionLabel(l, s),
             ),
-          NavigationDestination(
-            icon: const Icon(Icons.account_balance_wallet_outlined),
-            selectedIcon: const Icon(Icons.account_balance_wallet),
-            label: l.navExpenses,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.person_outline),
-            selectedIcon: const Icon(Icons.person),
-            label: l.navProfile,
-          ),
         ],
       ),
     );
@@ -302,7 +425,7 @@ class _HomeShellState extends State<HomeShell> {
 
 /// Zachowuje stan zakładki (np. przewinięcie, wczytane dane), gdy przesuniemy się na inną.
 class _KeepAlive extends StatefulWidget {
-  const _KeepAlive({required this.child});
+  const _KeepAlive({super.key, required this.child});
 
   final Widget child;
 

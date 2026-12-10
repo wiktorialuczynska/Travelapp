@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'test_app.dart';
 
+import 'package:podrozniczy/l10n/app_localizations.dart';
+
 import 'package:google_fonts/google_fonts.dart';
 import 'package:podrozniczy/data/expenses_repository.dart';
 import 'package:podrozniczy/data/planner_repository.dart';
@@ -214,6 +216,37 @@ void main() {
     );
     expect(find.text('Send code'), findsOneWidget);
     expect(find.text('Email code'), findsOneWidget);
+  });
+
+  testWidgets('Logowanie po niemiecku i ukraińsku', (tester) async {
+    for (final (code, text) in [('de', 'Code senden'), ('uk', 'Надіслати код')]) {
+      await tester.pumpWidget(
+        testApp(
+          home: LoginScreen(auth: FakeAuth()),
+          locale: Locale(code),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(text), findsOneWidget, reason: code);
+    }
+  });
+
+  testWidgets('Powitanie pokazuje 7 języków', (tester) async {
+    await tester.pumpWidget(
+      testApp(
+        home: OnboardingScreen(
+          account: const Account(email: 'ola@example.com'),
+          repository: InMemoryAccountRepository(const Account(email: 'ola@example.com')),
+          onLanguage: (_) {},
+          onDone: (_) {},
+          pickPhoto: noPhoto,
+        ),
+      ),
+    );
+    for (final code in ['pl', 'en', 'de', 'es', 'fr', 'it', 'uk']) {
+      expect(find.byKey(Key('lang-$code')), findsOneWidget, reason: code);
+    }
+    expect(L.supportedLocales.length, 7);
   });
 
   testWidgets('Powitanie: język, nick i zapis konta', (tester) async {

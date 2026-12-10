@@ -1,0 +1,841 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Ukrainian (`uk`).
+class LUk extends L {
+  LUk([String locale = 'uk']) : super(locale);
+
+  @override
+  String get appName => 'Podróżniczy';
+
+  @override
+  String get navPlan => 'План';
+
+  @override
+  String get navMap => 'Мапа';
+
+  @override
+  String get navExpenses => 'Витрати';
+
+  @override
+  String get navProfile => 'Профіль';
+
+  @override
+  String get loginWithCode => 'Код на пошту';
+
+  @override
+  String get loginWithPassword => 'Пароль';
+
+  @override
+  String get loginIntroCode =>
+      'Увійди за допомогою пошти. Ми надішлемо одноразовий код, пароль не потрібен.';
+
+  @override
+  String get loginIntroPassword =>
+      'Увійди з поштою та паролем або створи новий акаунт.';
+
+  @override
+  String get emailLabel => 'Пошта';
+
+  @override
+  String get passwordLabel => 'Пароль';
+
+  @override
+  String get newPasswordLabel => 'Новий пароль';
+
+  @override
+  String get codeLabel => 'Код із листа';
+
+  @override
+  String get sendCode => 'Надіслати код';
+
+  @override
+  String get signIn => 'Увійти';
+
+  @override
+  String get createAccount => 'Створити акаунт';
+
+  @override
+  String get forgotPassword => 'Забули пароль';
+
+  @override
+  String get changeEmail => 'Змінити пошту';
+
+  @override
+  String get back => 'Назад';
+
+  @override
+  String codeSentTo(String email) {
+    return 'Ми надіслали код на $email. Введи його нижче. Перевір також папку «Спам».';
+  }
+
+  @override
+  String confirmSignupTo(String email) {
+    return 'Майже готово. Введи код, який ми надіслали на $email, щоб підтвердити адресу.';
+  }
+
+  @override
+  String resetSentTo(String email) {
+    return 'Ми надіслали код на $email. Введи його та обери новий пароль.';
+  }
+
+  @override
+  String get setNewPassword => 'Зберегти новий пароль';
+
+  @override
+  String get pleaseWait => 'Хвилинку…';
+
+  @override
+  String get errEmail => 'Введи правильну адресу пошти.';
+
+  @override
+  String get errCodeFormat => 'Введи код із листа (лише цифри).';
+
+  @override
+  String get errPasswordShort => 'Пароль має містити щонайменше 8 символів.';
+
+  @override
+  String get errSend =>
+      'Не вдалося надіслати лист. Перевір з’єднання і спробуй ще раз. Новий код можна просити щохвилини.';
+
+  @override
+  String get errTooManyEmails =>
+      'Ми надіслали забагато листів. Спробуй за годину.';
+
+  @override
+  String get errCode => 'Код неправильний або застарів. Попроси новий.';
+
+  @override
+  String get errWrongPassword => 'Неправильна пошта або пароль.';
+
+  @override
+  String get errEmailNotConfirmed =>
+      'Ця адреса ще не підтверджена. Увійди за кодом із пошти.';
+
+  @override
+  String get errAccountExists =>
+      'Акаунт із цією поштою вже існує. Увійди або скористайся «Забули пароль».';
+
+  @override
+  String get errWeakPassword =>
+      'Цей пароль занадто слабкий. Обери довший, із цифрами або символами.';
+
+  @override
+  String get errGeneric => 'Щось пішло не так. Спробуй ще раз.';
+
+  @override
+  String get onbLanguageTitle => 'Обери мову';
+
+  @override
+  String get onbLanguageText => 'Її можна змінити пізніше в профілі.';
+
+  @override
+  String get onbProfileTitle => 'Як тебе бачитимуть друзі?';
+
+  @override
+  String get onbProfileText =>
+      'Твій нікнейм і фото бачать люди, з якими ти ділиш подорожі та витрати.';
+
+  @override
+  String get nicknameLabel => 'Нікнейм';
+
+  @override
+  String get errNickname => 'Нікнейм має містити від 1 до 40 символів.';
+
+  @override
+  String get addPhoto => 'Додати фото';
+
+  @override
+  String get changePhoto => 'Змінити фото';
+
+  @override
+  String get errPhoto =>
+      'Не вдалося завантажити фото. Обери JPG або PNG до 2 МБ.';
+
+  @override
+  String get next => 'Далі';
+
+  @override
+  String get start => 'Почнімо';
+
+  @override
+  String get save => 'Зберегти';
+
+  @override
+  String get saving => 'Збереження…';
+
+  @override
+  String get cancel => 'Скасувати';
+
+  @override
+  String get accountSection => 'Акаунт';
+
+  @override
+  String get languageLabel => 'Мова застосунку';
+
+  @override
+  String get setPassword => 'Встановити пароль';
+
+  @override
+  String get setPasswordText =>
+      'З паролем можна входити з поштою та паролем, не чекаючи коду.';
+
+  @override
+  String get passwordSaved => 'Пароль збережено.';
+
+  @override
+  String get accountSaved => 'Збережено.';
+
+  @override
+  String get errSave => 'Не вдалося зберегти. Спробуй ще раз.';
+
+  @override
+  String get errLoad => 'Не вдалося завантажити твої дані.';
+
+  @override
+  String get retry => 'Спробувати ще';
+
+  @override
+  String get signOut => 'Вийти';
+
+  @override
+  String get plNewPlan => 'Новий план';
+
+  @override
+  String get plIntro =>
+      'Планувальник враховує інтереси, темп і бюджет із твого профілю.';
+
+  @override
+  String get plDestination => 'Куди їдеш?';
+
+  @override
+  String get plDestinationHint => 'напр. Лісабон';
+
+  @override
+  String get plDays => 'Кількість днів';
+
+  @override
+  String get plFewerDays => 'Менше днів';
+
+  @override
+  String get plMoreDays => 'Більше днів';
+
+  @override
+  String get plNotes => 'Щось іще? (необов’язково)';
+
+  @override
+  String get plNotesHint => 'напр. їду з дитиною, без музеїв';
+
+  @override
+  String get plCreate => 'Створити план';
+
+  @override
+  String get plBackToPlan => 'Назад до плану';
+
+  @override
+  String plVersion(int version) {
+    return 'План · версія $version';
+  }
+
+  @override
+  String plTitle(String title, String days) {
+    return '$title, $days';
+  }
+
+  @override
+  String plCostPerPerson(String amount) {
+    return 'бл. $amount / особа';
+  }
+
+  @override
+  String plDay(int n) {
+    return 'День $n';
+  }
+
+  @override
+  String get plTips => 'Поради в дорогу';
+
+  @override
+  String get plCheckHours => 'Перевір години роботи та ціни перед поїздкою.';
+
+  @override
+  String get plFeedbackHint => 'Що змінити в плані?';
+
+  @override
+  String get plRefine => 'Оновити план';
+
+  @override
+  String plFunFact(String fact) {
+    return 'Цікавий факт: $fact';
+  }
+
+  @override
+  String get plWorking => 'Створюємо твій план…';
+
+  @override
+  String get plWorkingHint => 'Зазвичай це триває кілька секунд.';
+
+  @override
+  String plDaysCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n дня',
+      many: '$n днів',
+      few: '$n дні',
+      one: '$n день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plOpen(String hours) {
+    return 'Відчинено $hours';
+  }
+
+  @override
+  String get hiddenGem => 'прихована перлина';
+
+  @override
+  String get plErrDailyLimit =>
+      'Ти вичерпав сьогоднішній ліміт планів. Спробуй завтра.';
+
+  @override
+  String get plErrNotConfigured =>
+      'ШІ-планувальник ще не ввімкнено на сервері.';
+
+  @override
+  String get plErrBusy => 'Планувальник зараз зайнятий. Спробуй за мить.';
+
+  @override
+  String get plErrRefused =>
+      'Не вдалося створити такий план. Спробуй змінити запит.';
+
+  @override
+  String get plErrUnauthorized => 'Увійди ще раз.';
+
+  @override
+  String get plErrBadRequest => 'Перевір напрямок і кількість днів (1–14).';
+
+  @override
+  String get plErrOffline => 'Немає з’єднання з інтернетом.';
+
+  @override
+  String get mapMyMap => 'Моя мапа';
+
+  @override
+  String get mapLoadError => 'Не вдалося завантажити мапу.';
+
+  @override
+  String get mapHint =>
+      'Торкнися країни, щоб позначити її. Зводь пальці для масштабу.';
+
+  @override
+  String mapWorldShare(int un, int total) {
+    return 'світу · $un з $total країн';
+  }
+
+  @override
+  String get mapVisited => 'Відвідано';
+
+  @override
+  String get mapPlanned => 'У планах';
+
+  @override
+  String get mapNotYet => 'Ще ні';
+
+  @override
+  String get mapFind => 'Знайти країну';
+
+  @override
+  String mapPlannedCount(int n) {
+    return 'У планах ($n)';
+  }
+
+  @override
+  String mapVisitedCount(int n) {
+    return 'Відвідано ($n)';
+  }
+
+  @override
+  String mapVisitedTitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n країни відвідано',
+      many: '$n країн відвідано',
+      few: '$n країни відвідано',
+      one: '$n країна відвідана',
+      zero: 'Познач країни, де ти вже був',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mapBeenHere => 'Я тут був';
+
+  @override
+  String get mapRemove => 'Прибрати з мапи';
+
+  @override
+  String get mapSearch => 'Шукати країни';
+
+  @override
+  String get mapVisitedShort => 'відвідано';
+
+  @override
+  String get mapPlannedShort => 'у планах';
+
+  @override
+  String get you => 'Ти';
+
+  @override
+  String get dialogCancel => 'Скасувати';
+
+  @override
+  String get exTitle => 'Витрати';
+
+  @override
+  String get exIntro => 'Спільні подорожі та хто кому скільки винен.';
+
+  @override
+  String get exNoTrips => 'У тебе ще немає подорожей для розрахунків.';
+
+  @override
+  String get exNewTrip => 'Нова подорож';
+
+  @override
+  String get exLoadTripsError => 'Не вдалося завантажити подорожі.';
+
+  @override
+  String get exSaveTripError => 'Не вдалося зберегти подорож.';
+
+  @override
+  String get exTripName => 'Назва';
+
+  @override
+  String get exTripNameHint => 'напр. Лісабон, травень';
+
+  @override
+  String get exWhoGoes => 'Хто їде з тобою?';
+
+  @override
+  String get exWhoGoesHint => 'Імена через кому, напр. Оля, Куба';
+
+  @override
+  String get exCreateTrip => 'Створити подорож';
+
+  @override
+  String get exNewExpense => 'Нова витрата';
+
+  @override
+  String get exSaveExpenseError => 'Не вдалося зберегти витрату.';
+
+  @override
+  String get exWhat => 'На що?';
+
+  @override
+  String get exWhatHint => 'напр. Вечеря';
+
+  @override
+  String get exAmount => 'Сума';
+
+  @override
+  String get exWhoPaid => 'Хто платив?';
+
+  @override
+  String get exEqual => 'Порівну';
+
+  @override
+  String get exParts => 'За сумами';
+
+  @override
+  String get exAllSplit => 'Усе розподілено';
+
+  @override
+  String exLeftToSplit(String amount) {
+    return 'Залишилось розподілити: $amount';
+  }
+
+  @override
+  String exTooMuch(String amount) {
+    return 'Забагато на $amount';
+  }
+
+  @override
+  String get exSaveExpense => 'Зберегти витрату';
+
+  @override
+  String get catFood => 'Їжа';
+
+  @override
+  String get catLodging => 'Житло';
+
+  @override
+  String get catTransport => 'Транспорт';
+
+  @override
+  String get catTickets => 'Квитки';
+
+  @override
+  String get catShopping => 'Покупки';
+
+  @override
+  String get catOther => 'Інше';
+
+  @override
+  String get trMarkPaid => 'Позначити як сплачене?';
+
+  @override
+  String get trPaid => 'Сплачено';
+
+  @override
+  String get trAddPerson => 'Додати людину';
+
+  @override
+  String get trName => 'Ім’я';
+
+  @override
+  String get trAdd => 'Додати';
+
+  @override
+  String get trAddPersonError => 'Не вдалося додати людину.';
+
+  @override
+  String get trDeleteError => 'Не вдалося видалити витрату.';
+
+  @override
+  String get trAddExpense => 'Додати витрату';
+
+  @override
+  String get trLoadError => 'Не вдалося завантажити. Спробувати ще';
+
+  @override
+  String trSummary(int n, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n особи',
+      many: '$n осіб',
+      few: '$n особи',
+      one: '$n особа',
+    );
+    return '$_temp0 · разом $total';
+  }
+
+  @override
+  String get trToPay => 'До сплати';
+
+  @override
+  String get trExpenses => 'Витрати';
+
+  @override
+  String get trNoExpenses => 'Витрат ще немає. Додай першу кнопкою внизу.';
+
+  @override
+  String trDeleteQ(String title) {
+    return 'Видалити «$title»?';
+  }
+
+  @override
+  String get trDelete => 'Видалити';
+
+  @override
+  String trPaidBy(String name, String split) {
+    return 'Платив(-ла): $name · $split';
+  }
+
+  @override
+  String get trEqualShort => 'порівну';
+
+  @override
+  String get trPartsShort => 'за сумами';
+
+  @override
+  String get trYouGet => 'Тобі повернуть загалом';
+
+  @override
+  String get trYouOwe => 'Ти винен загалом';
+
+  @override
+  String get trBalance => 'Твій баланс';
+
+  @override
+  String get trSettled => 'Усе розраховано';
+
+  @override
+  String get prTitleSmall => 'Профіль мандрівника';
+
+  @override
+  String get prTitle => 'Як ти любиш подорожувати?';
+
+  @override
+  String get prInterests => 'Інтереси';
+
+  @override
+  String get prStyle => 'Стиль';
+
+  @override
+  String prTempo(String label) {
+    return 'Темп: $label';
+  }
+
+  @override
+  String prBudget(int amount) {
+    return 'Денний бюджет: $amount zł';
+  }
+
+  @override
+  String get prAgeUnknown => 'Вік: не вказано';
+
+  @override
+  String prAge(int age) {
+    return 'Вік: $age';
+  }
+
+  @override
+  String get prSave => 'Зберегти вподобання';
+
+  @override
+  String get prSaved => 'Вподобання збережено';
+
+  @override
+  String get prLoadError => 'Не вдалося завантажити профіль.';
+
+  @override
+  String get tempo1 => 'дуже спокійний';
+
+  @override
+  String get tempo2 => 'спокійний';
+
+  @override
+  String get tempo3 => 'збалансований';
+
+  @override
+  String get tempo4 => 'інтенсивний';
+
+  @override
+  String get tempo5 => 'марафон';
+
+  @override
+  String get intFood => 'Їжа';
+
+  @override
+  String get intViews => 'Краєвиди';
+
+  @override
+  String get intHistory => 'Історія';
+
+  @override
+  String get intMuseums => 'Музеї';
+
+  @override
+  String get intNature => 'Природа';
+
+  @override
+  String get intNightlife => 'Нічне життя';
+
+  @override
+  String get intBeaches => 'Пляжі';
+
+  @override
+  String get intStreetArt => 'Стрит-арт';
+
+  @override
+  String get styleBackpacker => 'Бекпекер';
+
+  @override
+  String get styleComfort => 'Комфорт';
+
+  @override
+  String get styleLuxury => 'Розкіш';
+
+  @override
+  String get invEmailOptional => 'Пошта (необов’язково)';
+
+  @override
+  String get invEmailHelp =>
+      'Вкажи пошту, якщо ця людина має бачити подорож у застосунку.';
+
+  @override
+  String invSent(String email) {
+    return 'Запрошення для $email чекає. Попроси цю людину увійти в Podróżniczy з цією поштою.';
+  }
+
+  @override
+  String get invAlready => 'Цю пошту вже запрошено на цю подорож.';
+
+  @override
+  String get invPending => 'очікує приєднання';
+
+  @override
+  String invCardFrom(String who, String trip) {
+    return '$who запрошує тебе в «$trip»';
+  }
+
+  @override
+  String invCard(String trip) {
+    return 'Запрошення в «$trip»';
+  }
+
+  @override
+  String invCardNick(String nick) {
+    return 'Твій нікнейм у цій подорожі: $nick';
+  }
+
+  @override
+  String get invJoin => 'Приєднатися';
+
+  @override
+  String get invDecline => 'Відхилити';
+
+  @override
+  String get membersTitle => 'Учасники';
+
+  @override
+  String get exCurrency => 'Валюта';
+
+  @override
+  String get exTripCurrency => 'Валюта подорожі';
+
+  @override
+  String get exTripCurrencyHint => 'Баланси рахуються в цій валюті.';
+
+  @override
+  String get exRateLoading => 'Отримуємо курс…';
+
+  @override
+  String exRateSource(String date) {
+    return 'Курс ЄЦБ від $date. Його можна змінити, напр. на курс твоєї картки.';
+  }
+
+  @override
+  String get exRateError => 'Не вдалося отримати курс. Введи його сам.';
+
+  @override
+  String exConverted(String amount) {
+    return 'У валюті подорожі: $amount';
+  }
+
+  @override
+  String get exEditExpense => 'Редагувати витрату';
+
+  @override
+  String get exSaveChanges => 'Зберегти зміни';
+
+  @override
+  String get budTitle => 'Бюджет';
+
+  @override
+  String get budSet => 'Встановити бюджет подорожі';
+
+  @override
+  String budSpent(String spent, String budget) {
+    return 'Витрачено $spent з $budget';
+  }
+
+  @override
+  String budLeft(String amount) {
+    return 'Залишилось $amount';
+  }
+
+  @override
+  String budOver(String amount) {
+    return 'Бюджет перевищено на $amount';
+  }
+
+  @override
+  String get budHint => 'На всю подорож, у валюті подорожі.';
+
+  @override
+  String get budRemove => 'Прибрати бюджет';
+
+  @override
+  String get budSave => 'Зберегти';
+
+  @override
+  String get budError => 'Не вдалося зберегти бюджет.';
+
+  @override
+  String get privacyPolicy => 'Політика конфіденційності';
+
+  @override
+  String get exportData => 'Завантажити мої дані';
+
+  @override
+  String get exportCopied =>
+      'Твої дані (файл JSON) у буфері обміну. Встав їх у нотатку або лист.';
+
+  @override
+  String get exportError => 'Не вдалося отримати твої дані.';
+
+  @override
+  String get deleteAccount => 'Видалити акаунт';
+
+  @override
+  String get deleteTitle => 'Видалити акаунт назавжди?';
+
+  @override
+  String get deleteBody =>
+      'Ми видалимо твій профіль, фото, мапу відвіданих країн, плани подорожей і подорожі без інших власників акаунтів. Спільні подорожі залишаться в супутників, а твої витрати залишаться там під твоїм нікнеймом, щоб баланси сходилися. Це не можна скасувати.';
+
+  @override
+  String get deleteWord => 'ВИДАЛИТИ';
+
+  @override
+  String deleteTypeHint(String word) {
+    return 'Введи $word, щоб підтвердити';
+  }
+
+  @override
+  String get deleteConfirm => 'Видалити назавжди';
+
+  @override
+  String get deleteError => 'Не вдалося видалити акаунт. Спробуй ще раз.';
+
+  @override
+  String get deleteDone => 'Твій акаунт видалено.';
+
+  @override
+  String invMailed(String email) {
+    return 'Ми надіслали запрошення на $email.';
+  }
+
+  @override
+  String get invTooSoon =>
+      'Ця людина щойно отримала запрошення. Спробуй за кілька хвилин.';
+
+  @override
+  String get invShareTitle => 'Надішли запрошення сам';
+
+  @override
+  String invShareBody(String email) {
+    return 'Не вдалося надіслати лист автоматично. Скопіюй запрошення і надішли його $email, напр. повідомленням.';
+  }
+
+  @override
+  String invShareText(String trip, String nick, String email, String url) {
+    return 'Приєднуйся до моєї подорожі «$trip» у Podróżniczy! Твій нікнейм: $nick. Увійди з поштою $email тут: $url і приєднуйся одним дотиком.';
+  }
+
+  @override
+  String get invCopy => 'Скопіювати запрошення';
+
+  @override
+  String get invCopied => 'Запрошення скопійовано.';
+
+  @override
+  String get invResend => 'Надіслати лист ще раз';
+
+  @override
+  String invOptionsTitle(String nick) {
+    return 'Запрошення для $nick';
+  }
+
+  @override
+  String get close => 'Закрити';
+}

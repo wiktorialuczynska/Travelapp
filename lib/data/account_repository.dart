@@ -3,7 +3,16 @@ import 'dart:typed_data';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Języki aplikacji (kod -> nazwa w tym języku).
-const appLanguages = {'pl': 'Polski', 'en': 'English'};
+/// Języki aplikacji: kod → nazwa w tym języku (kolejność jak na liście wyboru).
+const appLanguages = {
+  'pl': 'Polski',
+  'en': 'English',
+  'de': 'Deutsch',
+  'es': 'Español',
+  'fr': 'Français',
+  'it': 'Italiano',
+  'uk': 'Українська',
+};
 
 /// Dane konta: nick, język, zdjęcie i czy użytkownik przeszedł powitanie.
 class Account {

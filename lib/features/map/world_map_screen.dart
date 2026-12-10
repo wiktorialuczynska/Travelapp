@@ -184,7 +184,7 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
 /// 0.1179 → „11,8%”.
 String formatPercent(double v, [String locale = 'pl']) {
   final s = (v * 100).toStringAsFixed(1);
-  return '${locale.startsWith('pl') ? s.replaceAll('.', ',') : s}%';
+  return '${locale.startsWith('en') ? s : s.replaceAll('.', ',')}%';
 }
 
 /// Pokazujemy świat od 84° N do 58° S (bez Antarktydy), w odwzorowaniu walcowym.

@@ -6,21 +6,34 @@ import 'package:flutter/services.dart';
 
 /// Kraj na mapie świata. Granice: Natural Earth 1:50m (domena publiczna).
 class Country {
-  Country({required this.iso, required this.name, String? nameEn, required this.isUnMember, required this.rings})
-    : nameEn = nameEn ?? name;
+  Country({
+    required this.iso,
+    required this.name,
+    String? nameEn,
+    this.names = const {},
+    required this.isUnMember,
+    required this.rings,
+  }) : nameEn = nameEn ?? name;
 
   /// Kod ISO 3166-1 alfa-2, np. "PT".
   final String iso;
 
-  /// Nazwa po polsku.
   /// Nazwa po polsku.
   final String name;
 
   /// Nazwa po angielsku.
   final String nameEn;
 
-  /// Nazwa w języku aplikacji (kod języka, np. „pl”, „en”).
-  String nameIn(String language) => language.startsWith('en') ? nameEn : name;
+  /// Nazwy w pozostałych językach aplikacji (de, es, fr, it, uk).
+  final Map<String, String> names;
+
+  /// Nazwa w języku aplikacji (kod języka, np. „pl”, „en”, „de”); gdy brak, po angielsku.
+  String nameIn(String language) {
+    final code = language.split(RegExp('[_-]')).first;
+    if (code == 'pl') return name;
+    if (code == 'en') return nameEn;
+    return names[code] ?? nameEn;
+  }
 
   /// Czy liczy się do „% świata” (państwo, a nie terytorium zależne).
   final bool isUnMember;
@@ -74,6 +87,10 @@ List<Country> parseCountries(String json) {
         iso: c['iso'] as String,
         name: c['name'] as String,
         nameEn: c['name_en'] as String?,
+        names: {
+          for (final l in const ['de', 'es', 'fr', 'it', 'uk'])
+            if (c['name_$l'] case final String n) l: n,
+        },
         isUnMember: c['un'] as bool,
         rings: [
           for (final r in c['rings'] as List) Float32List.fromList([for (final v in r as List) (v as num).toDouble()]),

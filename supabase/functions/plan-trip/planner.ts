@@ -2,6 +2,10 @@
 // Bez zależności od Deno, żeby dało się ją testować osobno.
 import { z } from "zod";
 
+/** Języki planu (te same co języki aplikacji). */
+export const PLAN_LANGUAGES = ["pl", "en", "de", "es", "fr", "it", "uk"] as const;
+export type PlanLanguage = (typeof PLAN_LANGUAGES)[number];
+
 export const StopSchema = z.object({
   time: z.string().describe("Godzina rozpoczęcia w formacie HH:MM"),
   name: z.string(),
@@ -36,7 +40,7 @@ export const TravelRequestSchema = z.object({
   days: z.number().int().min(1).max(14),
   startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullish(),
   notes: z.string().max(500).nullish(),
-  language: z.enum(["pl", "en"]).default("pl"),
+  language: z.enum(PLAN_LANGUAGES).default("pl"),
 });
 
 export type TravelRequest = z.input<typeof TravelRequestSchema>;
@@ -102,11 +106,27 @@ export function firstRequestText(req: TravelRequest, profile: TravelerProfile | 
   return parts.join("\n");
 }
 
+const LANGUAGE_NAMES: Record<PlanLanguage, string> = {
+  pl: "polski",
+  en: "angielski",
+  de: "niemiecki",
+  es: "hiszpański",
+  fr: "francuski",
+  it: "włoski",
+  uk: "ukraiński",
+};
+
+/** Zamienia dowolny kod na obsługiwany język planu (domyślnie polski). */
+export function planLanguage(code: unknown): PlanLanguage {
+  return (PLAN_LANGUAGES as readonly unknown[]).includes(code) ? (code as PlanLanguage) : "pl";
+}
+
 /** Język wszystkich tekstów w planie (nazwy własne zostają oryginalne). */
-export function languageLine(language: "pl" | "en" | undefined): string {
-  return language === "en"
-    ? "Język planu: angielski. Wszystkie teksty w planie (tytuł, opisy, rady) napisz po angielsku."
-    : "Język planu: polski.";
+export function languageLine(language: PlanLanguage | undefined): string {
+  const lang = planLanguage(language);
+  if (lang === "pl") return "Język planu: polski.";
+  const name = LANGUAGE_NAMES[lang];
+  return `Język planu: ${name}. Wszystkie teksty w planie (tytuł, opisy, rady) napisz w języku: ${name}.`;
 }
 
 export function feedbackText(feedback: string): string {

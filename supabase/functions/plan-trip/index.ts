@@ -10,6 +10,7 @@ import { z } from "zod";
 import {
   feedbackText,
   firstRequestText,
+  planLanguage,
   type TravelerProfile,
   type TravelRequest,
   TravelRequestSchema,
@@ -105,7 +106,7 @@ Deno.serve(async (req) => {
       destination: plan.destination,
       days: plan.days,
       startDate: plan.start_date,
-      language: plan.language === "en" ? "en" : "pl",
+      language: planLanguage(plan.language),
     };
     planId = plan.id;
     version = last.version + 1;

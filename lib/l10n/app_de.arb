@@ -93,7 +93,7 @@
   "plErrOffline": "Keine Internetverbindung.",
   "mapMyMap": "Meine Karte",
   "mapLoadError": "Die Karte konnte nicht geladen werden.",
-  "mapHint": "Tippe auf ein Land, um es zu markieren. Mit zwei Fingern zoomen.",
+  "mapHint": "Ziehen zum Drehen, mit zwei Fingern zoomen. Tippe auf ein Land, um es zu markieren.",
   "mapWorldShare": "der Welt · {un} von {total} Ländern",
   "mapVisited": "Besucht",
   "mapPlanned": "Geplant",
@@ -250,5 +250,10 @@
   "loginOr": "oder",
   "continueApple": "Weiter mit Apple",
   "continueGoogle": "Weiter mit Google",
-  "errSocial": "Die Anmeldung konnte nicht geöffnet werden. Versuche es erneut."
+  "errSocial": "Die Anmeldung konnte nicht geöffnet werden. Versuche es erneut.",
+  "mapGlobe": "Globus",
+  "mapFlat": "Karte",
+  "mapScratch": "Rubbelkarte",
+  "mapZoomIn": "Vergrößern",
+  "mapZoomOut": "Verkleinern"
 }

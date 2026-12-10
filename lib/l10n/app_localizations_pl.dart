@@ -330,7 +330,7 @@ class LPl extends L {
 
   @override
   String get mapHint =>
-      'Stuknij kraj, żeby go zaznaczyć. Rozsuń palce, żeby przybliżyć.';
+      'Przeciągnij, żeby obrócić świat, rozsuń palce, żeby przybliżyć. Stuknij kraj, żeby go zaznaczyć.';
 
   @override
   String mapWorldShare(int un, int total) {
@@ -879,4 +879,19 @@ class LPl extends L {
 
   @override
   String get errSocial => 'Nie udało się otworzyć logowania. Spróbuj ponownie.';
+
+  @override
+  String get mapGlobe => 'Globus';
+
+  @override
+  String get mapFlat => 'Mapa';
+
+  @override
+  String get mapScratch => 'Zdrapka';
+
+  @override
+  String get mapZoomIn => 'Przybliż';
+
+  @override
+  String get mapZoomOut => 'Oddal';
 }

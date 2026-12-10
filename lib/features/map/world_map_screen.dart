@@ -1,16 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../data/countries.dart';
 import '../../data/country_visits_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_tokens.dart';
+import 'globe_map.dart';
 
 /// Mapa świata: kraje odwiedzone i planowane, licznik i % świata.
 class WorldMapScreen extends StatefulWidget {
-  const WorldMapScreen({super.key, required this.repository, this.countriesLoader = loadCountries});
+  const WorldMapScreen({
+    super.key,
+    required this.repository,
+    this.countriesLoader = loadCountries,
+    this.autoRotate = true,
+  });
 
   final CountryVisitsRepository repository;
   final Future<List<Country>> Function() countriesLoader;
+
+  /// Powolny obrót globusa po otwarciu (w testach wyłączony).
+  final bool autoRotate;
 
   @override
   State<WorldMapScreen> createState() => _WorldMapScreenState();
@@ -20,6 +30,10 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
   List<Country>? _countries;
   Map<String, VisitStatus> _visits = {};
   String? _error;
+  MapMode _mode = MapMode.globe;
+  MapLook _look = MapLook.classic;
+
+  static const _modeKey = 'map_mode', _lookKey = 'map_look';
 
   @override
   void initState() {
@@ -28,6 +42,7 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
   }
 
   Future<void> _load() async {
+    _loadPrefs();
     try {
       final results = await Future.wait([widget.countriesLoader(), widget.repository.load()]);
       if (!mounted) return;
@@ -38,6 +53,26 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
     } catch (_) {
       if (mounted) setState(() => _error = L.of(context).mapLoadError);
     }
+  }
+
+  /// Zapamiętany widok (globus/mapa) i wygląd (zwykły/zdrapka) na tym urządzeniu.
+  Future<void> _loadPrefs() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (!mounted) return;
+      setState(() {
+        _mode = prefs.getString(_modeKey) == MapMode.flat.name ? MapMode.flat : MapMode.globe;
+        _look = prefs.getString(_lookKey) == MapLook.scratch.name ? MapLook.scratch : MapLook.classic;
+      });
+    } catch (_) {
+      // Bez zapisanych ustawień zostaje globus w zwykłym wyglądzie.
+    }
+  }
+
+  Future<void> _savePref(String key, String value) async {
+    try {
+      await (await SharedPreferences.getInstance()).setString(key, value);
+    } catch (_) {}
   }
 
   Future<void> _setStatus(Country c, VisitStatus? status) async {
@@ -95,35 +130,49 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
         Text(L.of(context).mapMyMap, style: t.bodySmall),
         Text(L.of(context).mapVisitedTitle(visited.length + unknown), style: t.headlineMedium),
         const SizedBox(height: AppSpacing.m),
+        Row(
+          children: [
+            Expanded(
+              child: SegmentedButton<MapMode>(
+                key: const Key('map-mode'),
+                segments: [
+                  ButtonSegment(value: MapMode.globe, label: Text(L.of(context).mapGlobe)),
+                  ButtonSegment(value: MapMode.flat, label: Text(L.of(context).mapFlat)),
+                ],
+                selected: {_mode},
+                showSelectedIcon: false,
+                onSelectionChanged: (s) {
+                  setState(() => _mode = s.first);
+                  _savePref(_modeKey, s.first.name);
+                },
+              ),
+            ),
+            const SizedBox(width: AppSpacing.s),
+            FilterChip(
+              key: const Key('map-scratch'),
+              label: Text(L.of(context).mapScratch),
+              selected: _look == MapLook.scratch,
+              onSelected: (on) {
+                final look = on ? MapLook.scratch : MapLook.classic;
+                setState(() => _look = look);
+                _savePref(_lookKey, look.name);
+              },
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.s),
         Card(
           clipBehavior: Clip.antiAlias,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadius.card),
-            child: ColoredBox(
-              color: Theme.of(context).brightness == Brightness.dark ? AppColors.darkSurface : AppColors.ocean,
-              child: AspectRatio(
-                aspectRatio: mapAspectRatio,
-                child: LayoutBuilder(
-                  builder: (context, box) => InteractiveViewer(
-                    maxScale: 12,
-                    child: GestureDetector(
-                      key: const Key('world-map'),
-                      onTapUp: (d) {
-                        final (lon, lat) = mapToLonLat(d.localPosition, Size(box.maxWidth, box.maxHeight));
-                        final c = countryAt(countries, lon, lat);
-                        if (c != null) _openCountry(c);
-                      },
-                      child: CustomPaint(
-                        size: Size(box.maxWidth, box.maxHeight),
-                        painter: WorldMapPainter(
-                          countries: countries,
-                          visits: _visits,
-                          border: Theme.of(context).scaffoldBackgroundColor,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
+          child: LayoutBuilder(
+            builder: (context, box) => SizedBox(
+              height: (box.maxWidth * 0.95).clamp(280.0, 520.0),
+              child: GlobeMap(
+                countries: countries,
+                visits: _visits,
+                mode: _mode,
+                look: _look,
+                autoRotate: widget.autoRotate,
+                onCountryTap: _openCountry,
               ),
             ),
           ),
@@ -185,77 +234,6 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
 String formatPercent(double v, [String locale = 'pl']) {
   final s = (v * 100).toStringAsFixed(1);
   return '${locale.startsWith('en') ? s : s.replaceAll('.', ',')}%';
-}
-
-/// Pokazujemy świat od 84° N do 58° S (bez Antarktydy), w odwzorowaniu walcowym.
-const mapNorth = 84.0, mapSouth = -58.0;
-const mapAspectRatio = 360 / (mapNorth - mapSouth);
-
-/// Punkt na mapie → długość i szerokość geograficzna.
-(double, double) mapToLonLat(Offset p, Size size) =>
-    (p.dx / size.width * 360 - 180, mapNorth - p.dy / size.height * (mapNorth - mapSouth));
-
-/// „Papierowa” mapa: siatka, cień pod lądem i kraje w kolorach statusu.
-class WorldMapPainter extends CustomPainter {
-  WorldMapPainter({required this.countries, required this.visits, required this.border});
-
-  final List<Country> countries;
-  final Map<String, VisitStatus> visits;
-  final Color border;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final grid = Paint()
-      ..color = AppColors.mapGrid
-      ..strokeWidth = 1;
-    for (var k = 1; k < 6; k++) {
-      final y = size.height * k / 6;
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
-    }
-    for (var k = 1; k < 10; k++) {
-      final x = size.width * k / 10;
-      canvas.drawLine(Offset(x, 0), Offset(x, size.height), grid);
-    }
-
-    final sx = size.width / 360, sy = size.height / (mapNorth - mapSouth);
-    void toMap() {
-      canvas.scale(sx, sy);
-      canvas.translate(0, -(90 - mapNorth));
-    }
-
-    // Cień: te same kształty przesunięte w prawo i w dół.
-    canvas.save();
-    canvas.translate(size.width * 0.003, size.height * 0.01);
-    toMap();
-    final shadow = Paint()..color = AppColors.mapShadow;
-    for (final c in countries) {
-      if (c.iso != 'AQ') canvas.drawPath(c.path, shadow);
-    }
-    canvas.restore();
-
-    canvas.save();
-    toMap();
-    final fill = Paint()..style = PaintingStyle.fill;
-    final stroke = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.0 / sx
-      ..strokeJoin = StrokeJoin.round
-      ..color = border;
-    for (final c in countries) {
-      if (c.iso == 'AQ') continue;
-      fill.color = switch (visits[c.iso]) {
-        VisitStatus.visited => AppColors.primary,
-        VisitStatus.planned => AppColors.accent,
-        null => AppColors.unvisited,
-      };
-      canvas.drawPath(c.path, fill);
-      canvas.drawPath(c.path, stroke);
-    }
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(WorldMapPainter old) => old.visits != visits || old.countries != countries || old.border != border;
 }
 
 class _Legend extends StatelessWidget {

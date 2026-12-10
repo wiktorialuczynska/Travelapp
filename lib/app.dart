@@ -182,8 +182,24 @@ class HomeShell extends StatefulWidget {
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
-  /// Zakładki budujemy dopiero przy pierwszym otwarciu (np. mapa wczytuje granice krajów).
-  final _opened = <int>{0};
+  /// Zakładki można też przełączać, przesuwając palcem w lewo i w prawo.
+  final _pages = PageController();
+
+  @override
+  void dispose() {
+    _pages.dispose();
+    super.dispose();
+  }
+
+  void _go(int i) {
+    if (i == _index) return;
+    // Sąsiednią zakładkę przewijamy, dalszą pokazujemy od razu (bez budowania tych pomiędzy).
+    if ((i - _index).abs() == 1) {
+      _pages.animateToPage(i, duration: const Duration(milliseconds: 280), curve: Curves.easeOutCubic);
+    } else {
+      _pages.jumpToPage(i);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -201,20 +217,23 @@ class _HomeShellState extends State<HomeShell> {
     ];
     return Scaffold(
       body: SafeArea(
-        child: IndexedStack(
-          index: _index,
+        // Zakładka buduje się dopiero, gdy pojawi się na ekranie (np. mapa wczytuje granice krajów),
+        // a potem zostaje w pamięci.
+        child: PageView(
+          key: const Key('home-pages'),
+          controller: _pages,
+          onPageChanged: (i) => setState(() => _index = i),
           children: [
             for (var i = 0; i < screens.length; i++)
-              TickerMode(enabled: i == _index, child: _opened.contains(i) ? screens[i] : const SizedBox.shrink()),
+              _KeepAlive(
+                child: TickerMode(enabled: i == _index, child: screens[i]),
+              ),
           ],
         ),
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() {
-          _index = i;
-          _opened.add(i);
-        }),
+        onDestinationSelected: _go,
         destinations: [
           NavigationDestination(
             icon: const Icon(Icons.event_note_outlined),
@@ -239,5 +258,26 @@ class _HomeShellState extends State<HomeShell> {
         ],
       ),
     );
+  }
+}
+
+/// Zachowuje stan zakładki (np. przewinięcie, wczytane dane), gdy przesuniemy się na inną.
+class _KeepAlive extends StatefulWidget {
+  const _KeepAlive({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_KeepAlive> createState() => _KeepAliveState();
+}
+
+class _KeepAliveState extends State<_KeepAlive> with AutomaticKeepAliveClientMixin {
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    return widget.child;
   }
 }

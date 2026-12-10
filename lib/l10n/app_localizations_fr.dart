@@ -335,7 +335,8 @@ class LFr extends L {
   String get mapLoadError => 'Impossible de charger la carte.';
 
   @override
-  String get mapHint => 'Touche un pays pour le marquer. Pince pour zoomer.';
+  String get mapHint =>
+      'Fais glisser pour tourner le monde, pince pour zoomer. Touche un pays pour le marquer.';
 
   @override
   String mapWorldShare(int un, int total) {
@@ -885,4 +886,19 @@ class LFr extends L {
 
   @override
   String get errSocial => 'Impossible d\'ouvrir la connexion. Réessaie.';
+
+  @override
+  String get mapGlobe => 'Globe';
+
+  @override
+  String get mapFlat => 'Carte';
+
+  @override
+  String get mapScratch => 'Carte à gratter';
+
+  @override
+  String get mapZoomIn => 'Zoomer';
+
+  @override
+  String get mapZoomOut => 'Dézoomer';
 }

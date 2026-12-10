@@ -332,7 +332,7 @@ class LUk extends L {
 
   @override
   String get mapHint =>
-      'Торкнися країни, щоб позначити її. Зводь пальці для масштабу.';
+      'Тягни, щоб обертати світ, зводь пальці для масштабу. Торкнися країни, щоб позначити її.';
 
   @override
   String mapWorldShare(int un, int total) {
@@ -880,4 +880,19 @@ class LUk extends L {
 
   @override
   String get errSocial => 'Не вдалося відкрити вхід. Спробуй ще раз.';
+
+  @override
+  String get mapGlobe => 'Глобус';
+
+  @override
+  String get mapFlat => 'Мапа';
+
+  @override
+  String get mapScratch => 'Скретч-мапа';
+
+  @override
+  String get mapZoomIn => 'Наблизити';
+
+  @override
+  String get mapZoomOut => 'Віддалити';
 }

@@ -332,7 +332,8 @@ class LEn extends L {
   String get mapLoadError => 'Could not load the map.';
 
   @override
-  String get mapHint => 'Tap a country to mark it. Pinch to zoom.';
+  String get mapHint =>
+      'Drag to turn the world, pinch to zoom. Tap a country to mark it.';
 
   @override
   String mapWorldShare(int un, int total) {
@@ -879,4 +880,19 @@ class LEn extends L {
 
   @override
   String get errSocial => 'Couldn\'t open sign-in. Please try again.';
+
+  @override
+  String get mapGlobe => 'Globe';
+
+  @override
+  String get mapFlat => 'Map';
+
+  @override
+  String get mapScratch => 'Scratch map';
+
+  @override
+  String get mapZoomIn => 'Zoom in';
+
+  @override
+  String get mapZoomOut => 'Zoom out';
 }

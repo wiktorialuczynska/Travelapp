@@ -335,7 +335,7 @@ class LDe extends L {
 
   @override
   String get mapHint =>
-      'Tippe auf ein Land, um es zu markieren. Mit zwei Fingern zoomen.';
+      'Ziehen zum Drehen, mit zwei Fingern zoomen. Tippe auf ein Land, um es zu markieren.';
 
   @override
   String mapWorldShare(int un, int total) {
@@ -887,4 +887,19 @@ class LDe extends L {
   @override
   String get errSocial =>
       'Die Anmeldung konnte nicht geöffnet werden. Versuche es erneut.';
+
+  @override
+  String get mapGlobe => 'Globus';
+
+  @override
+  String get mapFlat => 'Karte';
+
+  @override
+  String get mapScratch => 'Rubbelkarte';
+
+  @override
+  String get mapZoomIn => 'Vergrößern';
+
+  @override
+  String get mapZoomOut => 'Verkleinern';
 }

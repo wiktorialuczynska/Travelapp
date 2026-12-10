@@ -1242,4 +1242,88 @@ class LEs extends L {
 
   @override
   String get trvPickCities => 'Escribe origen y destino.';
+
+  @override
+  String get navWeather => 'Tiempo';
+
+  @override
+  String get wxIntro =>
+      'Previsión para los lugares donde estarás. Añade la ciudad y tus fechas.';
+
+  @override
+  String get wxAdd => 'Añadir lugar';
+
+  @override
+  String get wxDatesHelp => '¿Cuándo estarás allí?';
+
+  @override
+  String get wxNoDates => 'sin fechas';
+
+  @override
+  String wxForecastFrom(String date) {
+    return 'La previsión aparecerá hacia el $date.';
+  }
+
+  @override
+  String wxClimate(String month, int tmax, int tmin, int rain) {
+    return '$month de media: $tmax° / $tmin°, lluvia $rain mm';
+  }
+
+  @override
+  String get wxTripOver => 'Esta estancia ya pasó.';
+
+  @override
+  String get wxRemove => 'Eliminar';
+
+  @override
+  String get wxChangeDates => 'Cambiar fechas';
+
+  @override
+  String get wxOptions => 'Opciones';
+
+  @override
+  String get wxError => 'No se pudo cargar el tiempo. Inténtalo de nuevo.';
+
+  @override
+  String get wxEmpty => 'Aún no hay lugares. Añade una ciudad a la que viajas.';
+
+  @override
+  String get wxSources =>
+      'Previsión: MET Norway. Medias: NASA POWER. Licencia CC BY 4.0.';
+
+  @override
+  String get wxLimit => 'Ya tienes 30 lugares. Elimina uno para añadir otro.';
+
+  @override
+  String get wxNoCoords => 'No tenemos coordenadas de este lugar. Elige otro.';
+
+  @override
+  String get wxToday => 'hoy';
+
+  @override
+  String get wxSkyClear => 'soleado';
+
+  @override
+  String get wxSkyPartly => 'parcialmente nublado';
+
+  @override
+  String get wxSkyCloudy => 'nublado';
+
+  @override
+  String get wxSkyRain => 'lluvia';
+
+  @override
+  String get wxSkySleet => 'aguanieve';
+
+  @override
+  String get wxSkySnow => 'nieve';
+
+  @override
+  String get wxSkyFog => 'niebla';
+
+  @override
+  String get wxSkyStorm => 'tormenta';
+
+  @override
+  String get bestTitle => '¿Cuándo es mejor ir?';
 }

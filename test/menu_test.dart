@@ -10,6 +10,7 @@ import 'package:podrozniczy/data/locator.dart';
 import 'package:podrozniczy/data/planner_repository.dart';
 import 'package:podrozniczy/data/profile_repository.dart';
 import 'package:podrozniczy/data/travel.dart';
+import 'package:podrozniczy/data/weather.dart';
 import 'package:podrozniczy/features/home/sections.dart';
 import 'package:podrozniczy/features/location/location_trips_screen.dart';
 import 'package:podrozniczy/features/location/trip_location_screen.dart';
@@ -47,6 +48,7 @@ Widget _shell() => testApp(
     locator: _NoLocator(),
     facts: DemoFactsRepository(),
     travel: DemoTravelRepository(),
+    weather: InMemoryWeatherRepository(demo: true),
   ),
 );
 
@@ -57,6 +59,13 @@ List<String> _barLabels(WidgetTester tester) => [
   ))
     d.label,
 ];
+
+/// Ekran jak w telefonie (390×844), żeby całe menu boczne się mieściło.
+void _phone(WidgetTester tester) {
+  tester.view.physicalSize = const Size(1170, 2532);
+  tester.view.devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+}
 
 Future<void> _openMenu(WidgetTester tester) async {
   await tester.tap(find.byKey(const Key('menu-open')));
@@ -97,6 +106,7 @@ void main() {
   });
 
   testWidgets('menu boczne: sekcje z paska i „Więcej”', (tester) async {
+    _phone(tester);
     await tester.pumpWidget(_shell());
     await tester.pump();
     expect(_barLabels(tester), ['Plan', 'Mapa', 'Wydatki', 'Profil']);
@@ -107,6 +117,7 @@ void main() {
     expect(find.byKey(const Key('menu-facts')), findsOneWidget);
     expect(find.byKey(const Key('menu-location')), findsOneWidget);
     expect(find.byKey(const Key('menu-travel')), findsOneWidget);
+    expect(find.byKey(const Key('menu-weather')), findsOneWidget);
     expect(find.text('Ustawienia'), findsOneWidget);
 
     // Sekcja z paska: skok do zakładki.
@@ -130,6 +141,7 @@ void main() {
   });
 
   testWidgets('ustawienia paska: dodanie, limity, zapis i przywrócenie', (tester) async {
+    _phone(tester);
     await tester.pumpWidget(_shell());
     await tester.pump();
     await _openMenu(tester);
@@ -173,6 +185,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('menu-settings')));
     await tester.pumpAndSettle();
+    // Komunikat o limicie zasłania dół ekranu, dopóki sam nie zniknie.
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.byKey(const Key('bar-reset')),
       200,
@@ -211,6 +226,7 @@ void main() {
 
   testWidgets('zapisany pasek wraca po ponownym uruchomieniu', (tester) async {
     SharedPreferences.setMockInitialValues({barPrefsKey: 'expenses,plan,location'});
+    _phone(tester);
     await tester.pumpWidget(_shell());
     await tester.pumpAndSettle();
     expect(_barLabels(tester), ['Wydatki', 'Plan', 'Gdzie jesteśmy']);

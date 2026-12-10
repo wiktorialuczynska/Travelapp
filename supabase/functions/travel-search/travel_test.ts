@@ -113,12 +113,12 @@ Deno.test("miejsca z autocomplete", () => {
   assertEquals(parseQuery({ action: "places", term: "L" }), null);
   assertEquals(
     parsePlaces([
-      { code: "LIS", name: "Lizbona", country_name: "Portugalia", type: "city" },
+      { code: "LIS", name: "Lizbona", country_name: "Portugalia", type: "city", coordinates: { lat: 38.72, lon: -9.14 } },
       { code: "PT", name: "Portugalia", type: "country" },
       { code: "lis", name: "Humberto Delgado", city_name: "Lizbona", country_name: "Portugalia", type: "airport" },
     ]),
     [
-      { code: "LIS", name: "Lizbona", city: "Lizbona", country: "Portugalia", type: "city" },
+      { code: "LIS", name: "Lizbona", city: "Lizbona", country: "Portugalia", type: "city", lat: 38.72, lon: -9.14 },
       { code: "LIS", name: "Humberto Delgado", city: "Lizbona", country: "Portugalia", type: "airport" },
     ],
   );

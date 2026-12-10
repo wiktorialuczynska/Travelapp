@@ -1233,4 +1233,90 @@ class LEn extends L {
 
   @override
   String get trvPickCities => 'Enter where you’re travelling from and to.';
+
+  @override
+  String get navWeather => 'Weather';
+
+  @override
+  String get wxIntro =>
+      'Forecasts for the places you’ll be. Add a city and your dates.';
+
+  @override
+  String get wxAdd => 'Add place';
+
+  @override
+  String get wxDatesHelp => 'When will you be there?';
+
+  @override
+  String get wxNoDates => 'no dates';
+
+  @override
+  String wxForecastFrom(String date) {
+    return 'The forecast will appear around $date.';
+  }
+
+  @override
+  String wxClimate(String month, int tmax, int tmin, int rain) {
+    return '$month on average: $tmax° / $tmin°, rain $rain mm';
+  }
+
+  @override
+  String get wxTripOver => 'This stay is over.';
+
+  @override
+  String get wxRemove => 'Remove';
+
+  @override
+  String get wxChangeDates => 'Change dates';
+
+  @override
+  String get wxOptions => 'Place options';
+
+  @override
+  String get wxError => 'Couldn’t load the weather. Try again.';
+
+  @override
+  String get wxEmpty => 'No places yet. Add a city you’re travelling to.';
+
+  @override
+  String get wxSources =>
+      'Forecast: MET Norway. Averages: NASA POWER. Licence CC BY 4.0.';
+
+  @override
+  String get wxLimit =>
+      'You already have 30 places. Remove one to add another.';
+
+  @override
+  String get wxNoCoords =>
+      'We don’t have coordinates for this place. Pick another from the list.';
+
+  @override
+  String get wxToday => 'today';
+
+  @override
+  String get wxSkyClear => 'sunny';
+
+  @override
+  String get wxSkyPartly => 'partly cloudy';
+
+  @override
+  String get wxSkyCloudy => 'cloudy';
+
+  @override
+  String get wxSkyRain => 'rain';
+
+  @override
+  String get wxSkySleet => 'sleet';
+
+  @override
+  String get wxSkySnow => 'snow';
+
+  @override
+  String get wxSkyFog => 'fog';
+
+  @override
+  String get wxSkyStorm => 'thunderstorm';
+
+  @override
+  String get bestTitle => 'When is the best time to go?';
 }

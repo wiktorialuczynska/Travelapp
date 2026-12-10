@@ -91,7 +91,15 @@ export function parseQuery(body: unknown): Query | null {
   return null;
 }
 
-export type Place = { code: string; name: string; city: string; country: string; type: "city" | "airport" };
+export type Place = {
+  code: string;
+  name: string;
+  city: string;
+  country: string;
+  type: "city" | "airport";
+  lat?: number;
+  lon?: number;
+};
 
 export function placesUrl(q: PlacesQuery): string {
   const u = new URL(AUTOCOMPLETE);
@@ -111,12 +119,16 @@ export function parsePlaces(raw: unknown): Place[] {
     const code = typeof p.code === "string" ? p.code.toUpperCase() : "";
     if (!IATA.test(code) || (p.type !== "city" && p.type !== "airport")) continue;
     const name = typeof p.name === "string" ? p.name : code;
+    const c = p.coordinates as Record<string, unknown> | undefined;
+    const lat = typeof c?.lat === "number" ? c.lat : undefined;
+    const lon = typeof c?.lon === "number" ? c.lon : undefined;
     out.push({
       code,
       name,
       city: typeof p.city_name === "string" ? p.city_name : name,
       country: typeof p.country_name === "string" ? p.country_name : "",
       type: p.type,
+      ...(lat !== undefined && lon !== undefined ? { lat, lon } : {}),
     });
     if (out.length >= 10) break;
   }

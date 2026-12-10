@@ -1236,4 +1236,87 @@ class LUk extends L {
 
   @override
   String get trvPickCities => 'Введи, звідки й куди їдеш.';
+
+  @override
+  String get navWeather => 'Погода';
+
+  @override
+  String get wxIntro => 'Прогноз для місць, де ти будеш. Додай місто й дати.';
+
+  @override
+  String get wxAdd => 'Додати місце';
+
+  @override
+  String get wxDatesHelp => 'Коли ти там будеш?';
+
+  @override
+  String get wxNoDates => 'без дат';
+
+  @override
+  String wxForecastFrom(String date) {
+    return 'Прогноз з’явиться приблизно $date.';
+  }
+
+  @override
+  String wxClimate(String month, int tmax, int tmin, int rain) {
+    return '$month у середньому: $tmax° / $tmin°, опади $rain мм';
+  }
+
+  @override
+  String get wxTripOver => 'Це перебування вже минуло.';
+
+  @override
+  String get wxRemove => 'Видалити';
+
+  @override
+  String get wxChangeDates => 'Змінити дати';
+
+  @override
+  String get wxOptions => 'Параметри';
+
+  @override
+  String get wxError => 'Не вдалося завантажити погоду. Спробуй ще раз.';
+
+  @override
+  String get wxEmpty => 'Місць ще немає. Додай місто, куди їдеш.';
+
+  @override
+  String get wxSources =>
+      'Прогноз: MET Norway. Середні: NASA POWER. Ліцензія CC BY 4.0.';
+
+  @override
+  String get wxLimit => 'У тебе вже 30 місць. Видали одне, щоб додати нове.';
+
+  @override
+  String get wxNoCoords => 'Для цього місця немає координат. Обери інше.';
+
+  @override
+  String get wxToday => 'сьогодні';
+
+  @override
+  String get wxSkyClear => 'сонячно';
+
+  @override
+  String get wxSkyPartly => 'мінлива хмарність';
+
+  @override
+  String get wxSkyCloudy => 'хмарно';
+
+  @override
+  String get wxSkyRain => 'дощ';
+
+  @override
+  String get wxSkySleet => 'дощ зі снігом';
+
+  @override
+  String get wxSkySnow => 'сніг';
+
+  @override
+  String get wxSkyFog => 'туман';
+
+  @override
+  String get wxSkyStorm => 'гроза';
+
+  @override
+  String get bestTitle => 'Коли найкраще їхати?';
 }

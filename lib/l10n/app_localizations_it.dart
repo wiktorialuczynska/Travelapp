@@ -1237,4 +1237,90 @@ class LIt extends L {
 
   @override
   String get trvPickCities => 'Scrivi partenza e destinazione.';
+
+  @override
+  String get navWeather => 'Meteo';
+
+  @override
+  String get wxIntro =>
+      'Previsioni per i posti in cui sarai. Aggiungi città e date.';
+
+  @override
+  String get wxAdd => 'Aggiungi luogo';
+
+  @override
+  String get wxDatesHelp => 'Quando ci sarai?';
+
+  @override
+  String get wxNoDates => 'senza date';
+
+  @override
+  String wxForecastFrom(String date) {
+    return 'La previsione apparirà verso il $date.';
+  }
+
+  @override
+  String wxClimate(String month, int tmax, int tmin, int rain) {
+    return '$month in media: $tmax° / $tmin°, pioggia $rain mm';
+  }
+
+  @override
+  String get wxTripOver => 'Questo soggiorno è passato.';
+
+  @override
+  String get wxRemove => 'Rimuovi';
+
+  @override
+  String get wxChangeDates => 'Cambia date';
+
+  @override
+  String get wxOptions => 'Opzioni';
+
+  @override
+  String get wxError => 'Impossibile caricare il meteo. Riprova.';
+
+  @override
+  String get wxEmpty => 'Ancora nessun luogo. Aggiungi una città dove andrai.';
+
+  @override
+  String get wxSources =>
+      'Previsioni: MET Norway. Medie: NASA POWER. Licenza CC BY 4.0.';
+
+  @override
+  String get wxLimit =>
+      'Hai già 30 luoghi. Rimuovine uno per aggiungerne un altro.';
+
+  @override
+  String get wxNoCoords =>
+      'Non abbiamo le coordinate di questo luogo. Scegline un altro.';
+
+  @override
+  String get wxToday => 'oggi';
+
+  @override
+  String get wxSkyClear => 'soleggiato';
+
+  @override
+  String get wxSkyPartly => 'parzialmente nuvoloso';
+
+  @override
+  String get wxSkyCloudy => 'nuvoloso';
+
+  @override
+  String get wxSkyRain => 'pioggia';
+
+  @override
+  String get wxSkySleet => 'nevischio';
+
+  @override
+  String get wxSkySnow => 'neve';
+
+  @override
+  String get wxSkyFog => 'nebbia';
+
+  @override
+  String get wxSkyStorm => 'temporale';
+
+  @override
+  String get bestTitle => 'Quando conviene andare?';
 }

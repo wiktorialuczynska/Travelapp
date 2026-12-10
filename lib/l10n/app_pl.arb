@@ -716,5 +716,54 @@
   "trvCity": "Miasto",
   "trvMaps": "Rozkład w Mapach Google",
   "trvOmio": "Bilety w Omio",
-  "trvPickCities": "Wpisz, skąd i dokąd jedziesz."
+  "trvPickCities": "Wpisz, skąd i dokąd jedziesz.",
+  "navWeather": "Pogoda",
+  "wxIntro": "Prognoza dla miejsc, w których będziesz. Dodaj miasto i daty pobytu.",
+  "wxAdd": "Dodaj miejsce",
+  "wxDatesHelp": "Kiedy tam będziesz?",
+  "wxNoDates": "bez dat",
+  "wxForecastFrom": "Prognoza pojawi się ok. {date}.",
+  "@wxForecastFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "wxClimate": "{month} średnio: {tmax}° / {tmin}°, opady {rain} mm",
+  "@wxClimate": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "tmax": {
+        "type": "int"
+      },
+      "tmin": {
+        "type": "int"
+      },
+      "rain": {
+        "type": "int"
+      }
+    }
+  },
+  "wxTripOver": "Ten pobyt już minął.",
+  "wxRemove": "Usuń",
+  "wxChangeDates": "Zmień daty",
+  "wxOptions": "Opcje miejsca",
+  "wxError": "Nie udało się pobrać pogody. Spróbuj jeszcze raz.",
+  "wxEmpty": "Nie masz jeszcze miejsc. Dodaj miasto, do którego jedziesz.",
+  "wxSources": "Prognoza: MET Norway. Średnie: NASA POWER. Licencja CC BY 4.0.",
+  "wxLimit": "Masz już 30 miejsc. Usuń któreś, żeby dodać nowe.",
+  "wxNoCoords": "Dla tego miejsca nie mamy współrzędnych. Wybierz inne z listy.",
+  "wxToday": "dziś",
+  "wxSkyClear": "słonecznie",
+  "wxSkyPartly": "częściowe zachmurzenie",
+  "wxSkyCloudy": "pochmurno",
+  "wxSkyRain": "deszcz",
+  "wxSkySleet": "deszcz ze śniegiem",
+  "wxSkySnow": "śnieg",
+  "wxSkyFog": "mgła",
+  "wxSkyStorm": "burza",
+  "bestTitle": "Kiedy najlepiej jechać?"
 }

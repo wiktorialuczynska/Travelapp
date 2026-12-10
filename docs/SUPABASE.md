@@ -196,6 +196,18 @@ Bez sekretów wyszukiwarka działa, ale bez cen: pokazuje przycisk „Wszystkie 
 
 Pełne wyszukiwanie na żywo (Aviasales Search API) Travelpayouts udostępnia dopiero od 50 tys. aktywnych użytkowników miesięcznie; do tego czasu ceny to najtańsze bilety znalezione przez innych w ostatnich 48 godzinach, a aktualną cenę widać na stronie sprzedawcy.
 
+## 5h. Pogoda (funkcja `weather`, sekcja „Pogoda”)
+
+Migracja `20261211160000_pogoda.sql` (wgrana) tworzy tabelę `weather_places` (moje miejsca z datami pobytu, widoczne tylko dla właściciela, najwyżej 30) oraz pamięć podręczną `weather_cache` (prognozy) i `climate_cache` (średnie miesięczne). Codziennie o 3:43 pg_cron czyści stare prognozy.
+
+Funkcja `weather` (wdrożona) pobiera:
+- prognozę na 9 dni z MET Norway (Locationforecast 2.0), z pamięcią według nagłówka `Expires`,
+- średnie z wielu lat (temperatura, opady, wilgotność) z NASA POWER, zapamiętane na stałe w siatce 0,5°.
+
+Obie usługi są darmowe i wolno ich używać komercyjnie (licencja CC BY 4.0, źródła są podane w aplikacji). Open-Meteo odpadło, bo za darmo pozwala tylko na użycie niekomercyjne.
+
+MET Norway wymaga, żeby zapytania podpisywać nazwą aplikacji i kontaktem. Ustaw sekret `WEATHER_CONTACT` (np. adres strony aplikacji albo e-mail do spraw technicznych); bez niego funkcja wysyła samą nazwę „Podrozniczy/1.0”, co działa, ale MET może takie zapytania ograniczyć.
+
 ## 6. Wersja w przeglądarce (testy na iPhonie bez Maca)
 
 Strona stoi na GitHub Pages w osobnym repo `podrozniczy-web` (tylko zbudowane pliki): https://wiktorialuczynska.github.io/podrozniczy-web/

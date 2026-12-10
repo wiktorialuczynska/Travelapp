@@ -41,6 +41,7 @@
       "<b>frankfurter.dev</b>: pobieramy z niego kursy walut Europejskiego Banku Centralnego. Nie dostaje żadnych Twoich danych.",
       "<b>OpenStreetMap</b>: dostarcza kafelki mapy miasta na ekranie „Gdzie jesteśmy” i widzi standardowe dane połączenia (adres IP), ale nie Twoją pozycję ani pozycje innych.",
       "<b>Travelpayouts (Aviasales) i Omio</b>: gdy szukasz lotów, przekazujemy tylko trasę, daty i walutę (bez danych konta), żeby pokazać ceny. Po stuknięciu „Sprawdź” albo „Bilety w Omio” przechodzisz na stronę sprzedawcy, która ma własną politykę prywatności i może zapisać, że przyszłaś lub przyszedłeś z naszej aplikacji (to podstawa naszej prowizji).",
+      "<b>MET Norway i NASA POWER</b>: prognozę i średnie pogodowe pobiera nasz serwer, podając tylko współrzędne miasta (bez danych konta). Twoja lista miejsc i dat pobytu jest zapisana na Twoim koncie i widzisz ją tylko Ty.",
       "<b>GitHub Pages</b>: hostuje wersję w przeglądarce i widzi standardowe dane połączenia (adres IP)."
      ],
      "Część tych firm ma siedzibę poza Europejskim Obszarem Gospodarczym. Wtedy dane są chronione standardowymi klauzulami umownymi Komisji Europejskiej albo innym mechanizmem z art. 46 RODO."
@@ -114,6 +115,7 @@
       "<b>frankfurter.dev</b>: we get European Central Bank exchange rates from it. It receives none of your data.",
       "<b>OpenStreetMap</b>: provides the city map tiles on the “Where we are” screen and sees standard connection data (IP address), but not your position or anyone else’s.",
       "<b>Travelpayouts (Aviasales) and Omio</b>: when you search for flights, we send only the route, dates and currency (no account data) to show prices. When you tap “Check” or “Tickets on Omio”, you go to the seller’s website, which has its own privacy policy and may record that you came from our app (this is how we earn a commission).",
+      "<b>MET Norway and NASA POWER</b>: our server fetches forecasts and weather averages using only the city’s coordinates (no account data). Your list of places and dates is stored in your account and only you can see it.",
       "<b>GitHub Pages</b>: hosts the web version and sees standard connection data (IP address)."
      ],
      "Some of these companies are based outside the European Economic Area. In that case your data is protected by the European Commission's standard contractual clauses or another mechanism under Art. 46 GDPR."
@@ -187,6 +189,7 @@
       "<b>frankfurter.dev</b>: liefert uns Wechselkurse der Europäischen Zentralbank. Es erhält keine deiner Daten.",
       "<b>OpenStreetMap</b>: liefert die Stadtkarte auf dem Bildschirm „Wo wir sind“ und sieht übliche Verbindungsdaten (IP-Adresse), aber weder deine Position noch die anderer.",
       "<b>Travelpayouts (Aviasales) und Omio</b>: Wenn du Flüge suchst, senden wir nur Strecke, Daten und Währung (keine Kontodaten), um Preise anzuzeigen. Tippst du auf „Ansehen“ oder „Tickets bei Omio“, gelangst du zur Website des Anbieters, die eine eigene Datenschutzerklärung hat und speichern kann, dass du über unsere App kamst (darauf beruht unsere Provision).",
+      "<b>MET Norway und NASA POWER</b>: Unser Server ruft Vorhersagen und Wetter-Mittelwerte nur mit den Koordinaten der Stadt ab (ohne Kontodaten). Deine Liste der Orte und Daten wird in deinem Konto gespeichert und nur du siehst sie.",
       "<b>GitHub Pages</b>: hostet die Webversion und sieht übliche Verbindungsdaten (IP-Adresse)."
      ],
      "Einige dieser Unternehmen haben ihren Sitz außerhalb des Europäischen Wirtschaftsraums. Dann sind deine Daten durch Standardvertragsklauseln der Europäischen Kommission oder einen anderen Mechanismus nach Art. 46 DSGVO geschützt."
@@ -260,6 +263,7 @@
       "<b>frankfurter.dev</b>: nos da los tipos de cambio del Banco Central Europeo. No recibe ninguno de tus datos.",
       "<b>OpenStreetMap</b>: proporciona el mapa de la ciudad en la pantalla «Dónde estamos» y ve los datos de conexión habituales (dirección IP), pero no tu posición ni la de los demás.",
       "<b>Travelpayouts (Aviasales) y Omio</b>: cuando buscas vuelos, enviamos solo la ruta, las fechas y la moneda (sin datos de la cuenta) para mostrar precios. Al tocar «Ver» o «Billetes en Omio», vas al sitio del vendedor, que tiene su propia política de privacidad y puede registrar que llegaste desde nuestra app (así recibimos una comisión).",
+      "<b>MET Norway y NASA POWER</b>: nuestro servidor obtiene la previsión y las medias del tiempo usando solo las coordenadas de la ciudad (sin datos de la cuenta). Tu lista de lugares y fechas se guarda en tu cuenta y solo tú la ves.",
       "<b>GitHub Pages</b>: aloja la versión web y ve los datos de conexión habituales (dirección IP)."
      ],
      "Algunas de estas empresas tienen sede fuera del Espacio Económico Europeo. En ese caso tus datos están protegidos por las cláusulas contractuales tipo de la Comisión Europea u otro mecanismo del art. 46 del RGPD."
@@ -333,6 +337,7 @@
       "<b>frankfurter.dev</b> : nous fournit les taux de change de la Banque centrale européenne. Il ne reçoit aucune de tes données.",
       "<b>OpenStreetMap</b> : fournit la carte de la ville sur l’écran « Où on est » et voit les données de connexion habituelles (adresse IP), mais ni ta position ni celle des autres.",
       "<b>Travelpayouts (Aviasales) et Omio</b> : quand tu cherches des vols, nous envoyons seulement le trajet, les dates et la devise (aucune donnée de compte) pour afficher les prix. En touchant « Voir » ou « Billets sur Omio », tu vas sur le site du vendeur, qui a sa propre politique de confidentialité et peut enregistrer que tu viens de notre appli (c’est ainsi que nous touchons une commission).",
+      "<b>MET Norway et NASA POWER</b> : notre serveur récupère les prévisions et les moyennes météo avec seulement les coordonnées de la ville (aucune donnée de compte). Ta liste de lieux et de dates est enregistrée dans ton compte et toi seul·e la vois.",
       "<b>GitHub Pages</b> : héberge la version web et voit les données de connexion habituelles (adresse IP)."
      ],
      "Certaines de ces entreprises sont établies hors de l’Espace économique européen. Dans ce cas, tes données sont protégées par les clauses contractuelles types de la Commission européenne ou un autre mécanisme prévu à l’art. 46 du RGPD."
@@ -406,6 +411,7 @@
       "<b>frankfurter.dev</b>: ci fornisce i tassi di cambio della Banca centrale europea. Non riceve nessuno dei tuoi dati.",
       "<b>OpenStreetMap</b>: fornisce la mappa della città nella schermata «Dove siamo» e vede i normali dati di connessione (indirizzo IP), ma non la tua posizione né quella degli altri.",
       "<b>Travelpayouts (Aviasales) e Omio</b>: quando cerchi voli inviamo solo tratta, date e valuta (nessun dato dell’account) per mostrare i prezzi. Toccando «Vedi» o «Biglietti su Omio» vai sul sito del venditore, che ha la propria informativa privacy e può registrare che arrivi dalla nostra app (così riceviamo una commissione).",
+      "<b>MET Norway e NASA POWER</b>: il nostro server scarica previsioni e medie meteo usando solo le coordinate della città (nessun dato dell’account). La tua lista di luoghi e date è salvata nel tuo account e la vedi solo tu.",
       "<b>GitHub Pages</b>: ospita la versione web e vede i normali dati di connessione (indirizzo IP)."
      ],
      "Alcune di queste aziende hanno sede fuori dallo Spazio economico europeo. In quel caso i tuoi dati sono protetti dalle clausole contrattuali tipo della Commissione europea o da un altro meccanismo previsto dall’art. 46 GDPR."
@@ -479,6 +485,7 @@
       "<b>frankfurter.dev</b>: дає нам курси валют Європейського центрального банку. Не отримує жодних твоїх даних.",
       "<b>OpenStreetMap</b>: надає мапу міста на екрані «Де ми» і бачить стандартні дані з’єднання (IP-адресу), але не твою позицію чи позиції інших.",
       "<b>Travelpayouts (Aviasales) і Omio</b>: коли ти шукаєш перельоти, ми передаємо лише маршрут, дати й валюту (без даних акаунта), щоб показати ціни. Після натискання «Переглянути» або «Квитки на Omio» ти переходиш на сайт продавця, який має власну політику конфіденційності й може зберегти, що ти прийшов або прийшла з нашого застосунку (на цьому ґрунтується наша комісія).",
+      "<b>MET Norway і NASA POWER</b>: наш сервер отримує прогноз і середні показники погоди лише за координатами міста (без даних акаунта). Твій список місць і дат зберігається у твоєму акаунті, і бачиш його лише ти.",
       "<b>GitHub Pages</b>: розміщує вебверсію і бачить стандартні дані з’єднання (IP-адресу)."
      ],
      "Деякі з цих компаній розташовані за межами Європейської економічної зони. Тоді твої дані захищені стандартними договірними положеннями Європейської комісії або іншим механізмом зі ст. 46 GDPR."

@@ -1243,4 +1243,90 @@ class LFr extends L {
 
   @override
   String get trvPickCities => 'Indique le départ et l’arrivée.';
+
+  @override
+  String get navWeather => 'Météo';
+
+  @override
+  String get wxIntro =>
+      'Prévisions pour les lieux où tu seras. Ajoute une ville et tes dates.';
+
+  @override
+  String get wxAdd => 'Ajouter un lieu';
+
+  @override
+  String get wxDatesHelp => 'Quand y seras-tu ?';
+
+  @override
+  String get wxNoDates => 'sans dates';
+
+  @override
+  String wxForecastFrom(String date) {
+    return 'La prévision apparaîtra vers le $date.';
+  }
+
+  @override
+  String wxClimate(String month, int tmax, int tmin, int rain) {
+    return '$month en moyenne : $tmax° / $tmin°, pluie $rain mm';
+  }
+
+  @override
+  String get wxTripOver => 'Ce séjour est terminé.';
+
+  @override
+  String get wxRemove => 'Supprimer';
+
+  @override
+  String get wxChangeDates => 'Modifier les dates';
+
+  @override
+  String get wxOptions => 'Options';
+
+  @override
+  String get wxError => 'Impossible de charger la météo. Réessaie.';
+
+  @override
+  String get wxEmpty =>
+      'Aucun lieu pour l’instant. Ajoute une ville où tu vas.';
+
+  @override
+  String get wxSources =>
+      'Prévisions : MET Norway. Moyennes : NASA POWER. Licence CC BY 4.0.';
+
+  @override
+  String get wxLimit => 'Tu as déjà 30 lieux. Supprimes-en un pour en ajouter.';
+
+  @override
+  String get wxNoCoords =>
+      'Nous n’avons pas les coordonnées de ce lieu. Choisis-en un autre.';
+
+  @override
+  String get wxToday => 'aujourd’hui';
+
+  @override
+  String get wxSkyClear => 'ensoleillé';
+
+  @override
+  String get wxSkyPartly => 'partiellement nuageux';
+
+  @override
+  String get wxSkyCloudy => 'nuageux';
+
+  @override
+  String get wxSkyRain => 'pluie';
+
+  @override
+  String get wxSkySleet => 'neige fondue';
+
+  @override
+  String get wxSkySnow => 'neige';
+
+  @override
+  String get wxSkyFog => 'brouillard';
+
+  @override
+  String get wxSkyStorm => 'orage';
+
+  @override
+  String get bestTitle => 'Quand partir ?';
 }

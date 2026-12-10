@@ -420,7 +420,9 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                   : _remaining > 0
                   ? l.exLeftToSplit(ledger.format(_remaining))
                   : l.exTooMuch(ledger.format(-_remaining)),
-              style: t.bodySmall?.copyWith(color: _remaining == 0 ? AppColors.primary : AppColors.coral),
+              style: t.bodySmall?.copyWith(
+                color: _remaining == 0 ? Theme.of(context).colorScheme.secondary : Theme.of(context).colorScheme.error,
+              ),
             ),
           ],
           const SizedBox(height: AppSpacing.l),

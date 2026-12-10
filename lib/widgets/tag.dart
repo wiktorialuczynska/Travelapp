@@ -19,7 +19,12 @@ class Tag extends StatelessWidget {
       ),
       child: Text(
         text,
-        style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: Color.lerp(color, Colors.black, 0.35)),
+        style: TextStyle(
+          fontSize: 12.5,
+          fontWeight: FontWeight.w700,
+          // Napis ciemniejszy (na jasnym tle) albo jaśniejszy (na ciemnym) od koloru plakietki, żeby był czytelny.
+          color: Color.lerp(color, Theme.of(context).brightness == Brightness.dark ? Colors.white : Colors.black, 0.45),
+        ),
       ),
     );
   }

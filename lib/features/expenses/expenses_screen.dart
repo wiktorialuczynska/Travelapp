@@ -18,11 +18,41 @@ class ExpensesScreen extends StatefulWidget {
 
 class _ExpensesScreenState extends State<ExpensesScreen> {
   late Future<List<Trip>> _trips = widget.repository.trips();
+  List<TripInvite> _invites = const [];
+  bool _answering = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadInvites();
+  }
+
+  Future<void> _loadInvites() async {
+    try {
+      final list = await widget.repository.invites();
+      if (mounted) setState(() => _invites = list);
+    } catch (_) {
+      // Bez zaproszeń lista wyjazdów i tak działa.
+    }
+  }
 
   void _reload() {
     setState(() {
       _trips = widget.repository.trips();
     });
+    _loadInvites();
+  }
+
+  Future<void> _answer(TripInvite invite, bool accept) async {
+    setState(() => _answering = true);
+    try {
+      await widget.repository.answerInvite(invite.memberId, accept: accept);
+      _reload();
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(L.of(context).errGeneric)));
+    } finally {
+      if (mounted) setState(() => _answering = false);
+    }
   }
 
   Future<void> _open(Trip trip) async {
@@ -71,7 +101,11 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
             const SizedBox(height: AppSpacing.xs),
             Text(L.of(context).exIntro, style: t.bodySmall),
             const SizedBox(height: AppSpacing.m),
-            if (trips.isEmpty)
+            for (final invite in _invites) ...[
+              InviteCard(invite: invite, busy: _answering, onAnswer: (accept) => _answer(invite, accept)),
+              const SizedBox(height: AppSpacing.s),
+            ],
+            if (trips.isEmpty && _invites.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: AppSpacing.l),
                 child: Text(L.of(context).exNoTrips, style: t.bodyMedium),
@@ -177,4 +211,44 @@ List<String> parseNames(String text) {
       if (raw.trim().isNotEmpty && seen.add(raw.trim().toLowerCase()))
         raw.trim().length > 40 ? raw.trim().substring(0, 40) : raw.trim(),
   ];
+}
+
+/// Zaproszenie na wyjazd z przyciskami „Dołącz” i „Odrzuć”.
+class InviteCard extends StatelessWidget {
+  const InviteCard({super.key, required this.invite, required this.onAnswer, this.busy = false});
+
+  final TripInvite invite;
+  final ValueChanged<bool> onAnswer;
+  final bool busy;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final t = Theme.of(context).textTheme;
+    final who = invite.invitedBy;
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.m),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              who == null || who.isEmpty ? l.invCard(invite.tripName) : l.invCardFrom(who, invite.tripName),
+              style: t.titleMedium,
+            ),
+            const SizedBox(height: AppSpacing.xs),
+            Text(l.invCardNick(invite.nickname), style: t.bodySmall),
+            const SizedBox(height: AppSpacing.s),
+            Wrap(
+              spacing: AppSpacing.s,
+              children: [
+                FilledButton(onPressed: busy ? null : () => onAnswer(true), child: Text(l.invJoin)),
+                TextButton(onPressed: busy ? null : () => onAnswer(false), child: Text(l.invDecline)),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

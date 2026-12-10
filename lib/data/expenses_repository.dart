@@ -12,6 +12,16 @@ abstract class ExpensesRepository {
 
   Future<void> addMember(String tripId, String name);
 
+  /// Zaprasza osobę po e-mailu; [nickname] to nazwa widoczna na wyjeździe.
+  /// Osoba dołącza po zalogowaniu tym adresem i przyjęciu zaproszenia.
+  Future<void> inviteMember(String tripId, {required String email, required String nickname});
+
+  /// Zaproszenia czekające na zalogowaną osobę.
+  Future<List<TripInvite>> invites();
+
+  /// Przyjęcie albo odrzucenie zaproszenia.
+  Future<void> answerInvite(String memberId, {required bool accept});
+
   Future<void> addExpense(
     String tripId, {
     required String title,
@@ -43,10 +53,10 @@ class InMemoryExpensesRepository implements ExpensesRepository {
   void _seed() {
     const trip = Trip(id: 'lizbona', name: 'Lizbona');
     _trips[trip.id] = trip;
-    _members[trip.id] = const [
-      Member(id: 'me', name: 'Ty', isMe: true),
-      Member(id: 'ola', name: 'Ola'),
-      Member(id: 'kuba', name: 'Kuba'),
+    _members[trip.id] = [
+      const Member(id: 'me', name: 'Ty', isMe: true),
+      const Member(id: 'ola', name: 'Ola'),
+      const Member(id: 'kuba', name: 'Kuba'),
     ];
     final all = ['me', 'ola', 'kuba'];
     _expenses[trip.id] = [
@@ -105,6 +115,31 @@ class InMemoryExpensesRepository implements ExpensesRepository {
   @override
   Future<void> addMember(String tripId, String name) async =>
       _members[tripId]!.add(Member(id: _id(), name: name.trim()));
+
+  @override
+  Future<void> inviteMember(String tripId, {required String email, required String nickname}) async {
+    final members = _members[tripId]!;
+    final e = email.trim().toLowerCase();
+    if (members.any((m) => m.invitedEmail == e)) throw StateError('already_invited');
+    members.add(Member(id: _id(), name: nickname.trim(), invitedEmail: e));
+  }
+
+  /// Zaproszenia do pokazania w trybie demo/testach.
+  final pendingInvites = <TripInvite>[];
+
+  @override
+  Future<List<TripInvite>> invites() async => List.of(pendingInvites);
+
+  @override
+  Future<void> answerInvite(String memberId, {required bool accept}) async {
+    final invite = pendingInvites.firstWhere((i) => i.memberId == memberId);
+    pendingInvites.remove(invite);
+    if (!accept) return;
+    _trips[invite.tripId] = Trip(id: invite.tripId, name: invite.tripName);
+    _members[invite.tripId] = [Member(id: memberId, name: invite.nickname, isMe: true)];
+    _expenses[invite.tripId] = [];
+    _settlements[invite.tripId] = [];
+  }
 
   @override
   Future<void> addExpense(
@@ -172,7 +207,11 @@ class SupabaseExpensesRepository implements ExpensesRepository {
   Future<TripLedger> ledger(String tripId) async {
     final results = await Future.wait([
       _client.from('trips').select('id, name, currency').eq('id', tripId).single(),
-      _client.from('trip_members').select('id, user_id, display_name').eq('trip_id', tripId).order('created_at'),
+      _client
+          .from('trip_members')
+          .select('id, user_id, display_name, invite_email')
+          .eq('trip_id', tripId)
+          .order('created_at'),
       _client
           .from('expenses')
           .select('id, title, paid_by, amount_minor, category, expense_shares(member_id, amount_minor)')
@@ -182,14 +221,26 @@ class SupabaseExpensesRepository implements ExpensesRepository {
       _client.from('settlements').select('id, from_member, to_member, amount_minor').eq('trip_id', tripId),
     ]);
     final uid = _uid;
+    final memberRows = results[1] as List;
+    final userIds = [for (final m in memberRows) ?m['user_id'] as String?];
+    final avatars = <String, String>{};
+    if (userIds.isNotEmpty) {
+      final rows = await _client.from('profiles').select('id, avatar_path').inFilter('id', userIds);
+      for (final r in rows) {
+        final path = r['avatar_path'] as String?;
+        if (path != null) avatars[r['id'] as String] = _client.storage.from('avatars').getPublicUrl(path);
+      }
+    }
     return TripLedger(
       trip: _trip(results[0] as Map<String, dynamic>),
       members: [
-        for (final m in results[1] as List)
+        for (final m in memberRows)
           Member(
             id: m['id'] as String,
             name: m['user_id'] == uid ? 'Ty' : m['display_name'] as String,
             isMe: m['user_id'] != null && m['user_id'] == uid,
+            invitedEmail: m['invite_email'] as String?,
+            avatarUrl: avatars[m['user_id']],
           ),
       ],
       expenses: [
@@ -224,6 +275,39 @@ class SupabaseExpensesRepository implements ExpensesRepository {
   @override
   Future<void> addMember(String tripId, String name) =>
       _client.from('trip_members').insert({'trip_id': tripId, 'display_name': name.trim()});
+
+  @override
+  Future<void> inviteMember(String tripId, {required String email, required String nickname}) async {
+    try {
+      await _client.from('trip_members').insert({
+        'trip_id': tripId,
+        'display_name': nickname.trim(),
+        'invite_email': email.trim().toLowerCase(),
+      });
+    } on PostgrestException catch (e) {
+      if (e.code == '23505') throw StateError('already_invited');
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List<TripInvite>> invites() async {
+    final rows = await _client.rpc('my_trip_invites') as List;
+    return [
+      for (final r in rows)
+        TripInvite(
+          memberId: r['member_id'] as String,
+          tripId: r['trip_id'] as String,
+          tripName: r['trip_name'] as String,
+          nickname: r['nickname'] as String,
+          invitedBy: r['invited_by_name'] as String?,
+        ),
+    ];
+  }
+
+  @override
+  Future<void> answerInvite(String memberId, {required bool accept}) =>
+      _client.rpc('answer_trip_invite', params: {'p_member': memberId, 'p_accept': accept});
 
   @override
   Future<void> addExpense(

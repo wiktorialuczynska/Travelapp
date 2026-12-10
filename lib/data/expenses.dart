@@ -9,16 +9,46 @@ class Trip {
   final String currency;
 }
 
-/// Uczestnik: osoba z kontem albo gość (tylko imię).
+/// Uczestnik: osoba z kontem, gość (tylko imię) albo zaproszona osoba (nick + e-mail).
 class Member {
-  const Member({required this.id, required this.name, this.isMe = false});
+  const Member({required this.id, required this.name, this.isMe = false, this.invitedEmail, this.avatarUrl});
 
   final String id;
   final String name;
 
   /// Zalogowana osoba.
   final bool isMe;
+
+  /// Adres, na który czeka zaproszenie (osoba jeszcze nie dołączyła).
+  final String? invitedEmail;
+
+  /// Zdjęcie profilowe osoby z kontem.
+  final String? avatarUrl;
+
+  bool get isInvited => invitedEmail != null;
 }
+
+/// Zaproszenie na wyjazd czekające na zalogowaną osobę.
+class TripInvite {
+  const TripInvite({
+    required this.memberId,
+    required this.tripId,
+    required this.tripName,
+    required this.nickname,
+    this.invitedBy,
+  });
+
+  final String memberId;
+  final String tripId;
+  final String tripName;
+
+  /// Nick nadany przez osobę zapraszającą.
+  final String nickname;
+  final String? invitedBy;
+}
+
+/// Sprawdza adres e-mail zaproszenia.
+bool isValidEmail(String text) => RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(text.trim());
 
 enum ExpenseCategory {
   food('food', 'Jedzenie'),

@@ -352,5 +352,47 @@
   "intStreetArt": "Sztuka uliczna",
   "styleBackpacker": "Backpacker",
   "styleComfort": "Komfort",
-  "styleLuxury": "Luksus"
+  "styleLuxury": "Luksus",
+  "invEmailOptional": "E-mail (opcjonalnie)",
+  "invEmailHelp": "Podaj adres, jeśli ta osoba ma mieć dostęp do wyjazdu w aplikacji.",
+  "invSent": "Zaproszenie dla {email} czeka. Niech ta osoba zaloguje się w Podróżniczym tym adresem.",
+  "@invSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "invAlready": "Ten adres jest już zaproszony na ten wyjazd.",
+  "invPending": "czeka na dołączenie",
+  "invCardFrom": "{who} zaprasza Cię na „{trip}”",
+  "@invCardFrom": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "trip": {
+        "type": "String"
+      }
+    }
+  },
+  "invCard": "Zaproszenie na „{trip}”",
+  "@invCard": {
+    "placeholders": {
+      "trip": {
+        "type": "String"
+      }
+    }
+  },
+  "invCardNick": "Twój nick na tym wyjeździe: {nick}",
+  "@invCardNick": {
+    "placeholders": {
+      "nick": {
+        "type": "String"
+      }
+    }
+  },
+  "invJoin": "Dołącz",
+  "invDecline": "Odrzuć",
+  "membersTitle": "Uczestnicy"
 }

@@ -186,5 +186,16 @@
   "intStreetArt": "Street art",
   "styleBackpacker": "Backpacker",
   "styleComfort": "Comfort",
-  "styleLuxury": "Luxury"
+  "styleLuxury": "Luxury",
+  "invEmailOptional": "Email (optional)",
+  "invEmailHelp": "Add an email if this person should see the trip in the app.",
+  "invSent": "The invite for {email} is waiting. Ask them to sign in to Podróżniczy with this email.",
+  "invAlready": "This email is already invited to this trip.",
+  "invPending": "invite pending",
+  "invCardFrom": "{who} invited you to “{trip}”",
+  "invCard": "Invitation to “{trip}”",
+  "invCardNick": "Your nickname on this trip: {nick}",
+  "invJoin": "Join",
+  "invDecline": "Decline",
+  "membersTitle": "People"
 }

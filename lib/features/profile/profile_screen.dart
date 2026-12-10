@@ -8,7 +8,27 @@ import '../../theme/app_tokens.dart';
 import 'account_section.dart';
 
 const travelInterests = ['Jedzenie', 'Widoki', 'Historia', 'Muzea', 'Natura', 'Nocne życie', 'Plaże', 'Sztuka uliczna'];
-const tempoLabels = ['bardzo spokojne', 'spokojne', 'zrównoważone', 'intensywne', 'maraton'];
+
+/// Zainteresowania zapisujemy w bazie po polsku (klucz), a pokazujemy w języku aplikacji.
+String interestLabel(L l, String key) => switch (key) {
+  'Jedzenie' => l.intFood,
+  'Widoki' => l.intViews,
+  'Historia' => l.intHistory,
+  'Muzea' => l.intMuseums,
+  'Natura' => l.intNature,
+  'Nocne życie' => l.intNightlife,
+  'Plaże' => l.intBeaches,
+  'Sztuka uliczna' => l.intStreetArt,
+  _ => key,
+};
+
+String tempoLabel(L l, int tempo) => [l.tempo1, l.tempo2, l.tempo3, l.tempo4, l.tempo5][(tempo - 1).clamp(0, 4)];
+
+String styleLabel(L l, TravelStyle s) => switch (s) {
+  TravelStyle.backpacker => l.styleBackpacker,
+  TravelStyle.comfort => l.styleComfort,
+  TravelStyle.luxury => l.styleLuxury,
+};
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key, required this.repository, this.account, this.onLanguage, this.onSignOut});
@@ -41,7 +61,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       final p = await widget.repository.load();
       if (mounted) setState(() => _profile = p);
     } catch (_) {
-      if (mounted) setState(() => _error = 'Nie udało się wczytać profilu.');
+      if (mounted) setState(() => _error = L.of(context).prLoadError);
     }
   }
 
@@ -60,9 +80,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
       await widget.repository.save(_profile!);
       if (!mounted) return;
       setState(() => _dirty = false);
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Zapisano preferencje')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(L.of(context).prSaved)));
     } catch (_) {
-      if (mounted) setState(() => _error = 'Nie udało się zapisać. Spróbuj ponownie.');
+      if (mounted) setState(() => _error = L.of(context).errSave);
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -71,6 +91,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
+    final l = L.of(context);
     final p = _profile;
     if (p == null) {
       return Center(child: _error == null ? const CircularProgressIndicator() : Text(_error!));
@@ -83,10 +104,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
           AccountSection(repository: widget.account!, onLanguage: widget.onLanguage ?? (_) {}),
           const Divider(height: AppSpacing.xl),
         ],
-        Text('Profil podróżnika', style: t.bodySmall),
-        Text('Jak lubisz podróżować?', style: t.headlineMedium),
+        Text(l.prTitleSmall, style: t.bodySmall),
+        Text(l.prTitle, style: t.headlineMedium),
         const SizedBox(height: AppSpacing.l),
-        Text('Zainteresowania', style: t.titleSmall),
+        Text(l.prInterests, style: t.titleSmall),
         const SizedBox(height: AppSpacing.s),
         Wrap(
           spacing: AppSpacing.s,
@@ -94,7 +115,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           children: [
             for (final i in travelInterests)
               FilterChip(
-                label: Text(i),
+                label: Text(interestLabel(l, i)),
                 selected: p.interests.contains(i),
                 onSelected: (on) =>
                     _edit((p) => p.copyWith(interests: on ? {...p.interests, i} : ({...p.interests}..remove(i)))),
@@ -102,21 +123,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ],
         ),
         const SizedBox(height: AppSpacing.l),
-        Text('Styl', style: t.titleSmall),
+        Text(l.prStyle, style: t.titleSmall),
         const SizedBox(height: AppSpacing.s),
         Wrap(
           spacing: AppSpacing.s,
           children: [
             for (final s in TravelStyle.values)
               ChoiceChip(
-                label: Text(s.label),
+                label: Text(styleLabel(l, s)),
                 selected: p.style == s,
                 onSelected: (_) => _edit((p) => p.copyWith(style: s)),
               ),
           ],
         ),
         const SizedBox(height: AppSpacing.l),
-        Text('Tempo: ${tempoLabels[p.tempo - 1]}', style: t.titleSmall),
+        Text(l.prTempo(tempoLabel(l, p.tempo)), style: t.titleSmall),
         Slider(
           value: p.tempo.toDouble(),
           min: 1,
@@ -124,7 +145,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           divisions: 4,
           onChanged: (v) => _edit((p) => p.copyWith(tempo: v.round())),
         ),
-        Text('Budżet na dzień: ${p.dailyBudget} zł', style: t.titleSmall),
+        Text(l.prBudget(p.dailyBudget), style: t.titleSmall),
         Slider(
           value: p.dailyBudget.toDouble().clamp(80, 800),
           min: 80,
@@ -132,16 +153,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
           divisions: 72,
           onChanged: (v) => _edit((p) => p.copyWith(dailyBudget: v.round())),
         ),
-        Text(age == null ? 'Wiek: nie podano' : 'Wiek: $age', style: t.titleSmall),
+        Text(age == null ? l.prAgeUnknown : l.prAge(age), style: t.titleSmall),
         if (_error != null) ...[
           const SizedBox(height: AppSpacing.s),
           Text(_error!, style: t.bodySmall?.copyWith(color: AppColors.coral)),
         ],
         const SizedBox(height: AppSpacing.m),
-        FilledButton(
-          onPressed: _dirty && !_saving ? _save : null,
-          child: Text(_saving ? 'Zapisuję…' : 'Zapisz preferencje'),
-        ),
+        FilledButton(onPressed: _dirty && !_saving ? _save : null, child: Text(_saving ? l.saving : l.prSave)),
         if (widget.onSignOut != null)
           TextButton(onPressed: () => widget.onSignOut!(), child: Text(L.of(context).signOut)),
       ],

@@ -201,4 +201,453 @@ class LPl extends L {
 
   @override
   String get signOut => 'Wyloguj';
+
+  @override
+  String get plNewPlan => 'Nowy plan';
+
+  @override
+  String get plIntro =>
+      'Planer weźmie pod uwagę Twoje zainteresowania, tempo i budżet z profilu.';
+
+  @override
+  String get plDestination => 'Dokąd jedziesz?';
+
+  @override
+  String get plDestinationHint => 'np. Lizbona';
+
+  @override
+  String get plDays => 'Liczba dni';
+
+  @override
+  String get plFewerDays => 'Mniej dni';
+
+  @override
+  String get plMoreDays => 'Więcej dni';
+
+  @override
+  String get plNotes => 'Coś jeszcze? (opcjonalnie)';
+
+  @override
+  String get plNotesHint => 'np. jedziemy z dzieckiem, bez muzeów';
+
+  @override
+  String get plCreate => 'Ułóż plan';
+
+  @override
+  String get plBackToPlan => 'Wróć do planu';
+
+  @override
+  String plVersion(int version) {
+    return 'Plan · wersja $version';
+  }
+
+  @override
+  String plTitle(String title, String days) {
+    return '$title, $days';
+  }
+
+  @override
+  String plCostPerPerson(String amount) {
+    return 'szac. $amount / os.';
+  }
+
+  @override
+  String plDay(int n) {
+    return 'Dzień $n';
+  }
+
+  @override
+  String get plTips => 'Rady na drogę';
+
+  @override
+  String get plCheckHours => 'Godziny otwarcia i ceny sprawdź przed wyjazdem.';
+
+  @override
+  String get plFeedbackHint => 'Co zmienić w planie?';
+
+  @override
+  String get plRefine => 'Popraw plan';
+
+  @override
+  String plFunFact(String fact) {
+    return 'Ciekawostka: $fact';
+  }
+
+  @override
+  String get plWorking => 'Układam plan…';
+
+  @override
+  String get plWorkingHint => 'To zwykle trwa kilkanaście sekund.';
+
+  @override
+  String plDaysCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n dni',
+      one: '1 dzień',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String plOpen(String hours) {
+    return 'Otwarte $hours';
+  }
+
+  @override
+  String get hiddenGem => 'hidden gem';
+
+  @override
+  String get plErrDailyLimit =>
+      'Na dziś wykorzystano limit planów. Spróbuj jutro.';
+
+  @override
+  String get plErrNotConfigured =>
+      'Planer AI nie jest jeszcze włączony na serwerze.';
+
+  @override
+  String get plErrBusy => 'Planer jest teraz zajęty. Spróbuj za chwilę.';
+
+  @override
+  String get plErrRefused =>
+      'Nie udało się ułożyć takiego planu. Zmień prośbę.';
+
+  @override
+  String get plErrUnauthorized => 'Zaloguj się ponownie.';
+
+  @override
+  String get plErrBadRequest => 'Sprawdź cel podróży i liczbę dni (1–14).';
+
+  @override
+  String get plErrOffline => 'Brak połączenia z internetem.';
+
+  @override
+  String get mapMyMap => 'Moja mapa';
+
+  @override
+  String get mapLoadError => 'Nie udało się wczytać mapy.';
+
+  @override
+  String get mapHint =>
+      'Stuknij kraj, żeby go zaznaczyć. Rozsuń palce, żeby przybliżyć.';
+
+  @override
+  String mapWorldShare(int un, int total) {
+    return 'świata · $un z $total państw';
+  }
+
+  @override
+  String get mapVisited => 'Byłam';
+
+  @override
+  String get mapPlanned => 'Planuję';
+
+  @override
+  String get mapNotYet => 'Jeszcze nie';
+
+  @override
+  String get mapFind => 'Znajdź kraj';
+
+  @override
+  String mapPlannedCount(int n) {
+    return 'Planuję ($n)';
+  }
+
+  @override
+  String mapVisitedCount(int n) {
+    return 'Byłam ($n)';
+  }
+
+  @override
+  String mapVisitedTitle(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Byłam w $n krajach',
+      one: 'Byłam w 1 kraju',
+      zero: 'Zaznacz, gdzie byłaś',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get mapBeenHere => 'Byłam tu';
+
+  @override
+  String get mapRemove => 'Usuń z mapy';
+
+  @override
+  String get mapSearch => 'Szukaj kraju';
+
+  @override
+  String get mapVisitedShort => 'byłam';
+
+  @override
+  String get mapPlannedShort => 'planuję';
+
+  @override
+  String get you => 'Ty';
+
+  @override
+  String get dialogCancel => 'Anuluj';
+
+  @override
+  String get exTitle => 'Wydatki';
+
+  @override
+  String get exIntro => 'Wspólne wyjazdy i kto komu ile oddaje.';
+
+  @override
+  String get exNoTrips => 'Nie masz jeszcze wyjazdów do rozliczenia.';
+
+  @override
+  String get exNewTrip => 'Nowy wyjazd';
+
+  @override
+  String get exLoadTripsError => 'Nie udało się wczytać wyjazdów.';
+
+  @override
+  String get exSaveTripError => 'Nie udało się zapisać wyjazdu.';
+
+  @override
+  String get exTripName => 'Nazwa';
+
+  @override
+  String get exTripNameHint => 'np. Lizbona, maj';
+
+  @override
+  String get exWhoGoes => 'Kto jedzie z Tobą?';
+
+  @override
+  String get exWhoGoesHint => 'Imiona po przecinku, np. Ola, Kuba';
+
+  @override
+  String get exCreateTrip => 'Utwórz wyjazd';
+
+  @override
+  String get exNewExpense => 'Nowy wydatek';
+
+  @override
+  String get exSaveExpenseError => 'Nie udało się zapisać wydatku.';
+
+  @override
+  String get exWhat => 'Na co?';
+
+  @override
+  String get exWhatHint => 'np. Kolacja';
+
+  @override
+  String get exAmount => 'Kwota';
+
+  @override
+  String get exWhoPaid => 'Kto płacił?';
+
+  @override
+  String get exEqual => 'Po równo';
+
+  @override
+  String get exParts => 'Na części';
+
+  @override
+  String get exAllSplit => 'Wszystko rozdzielone';
+
+  @override
+  String exLeftToSplit(String amount) {
+    return 'Zostało do rozdzielenia: $amount';
+  }
+
+  @override
+  String exTooMuch(String amount) {
+    return 'Za dużo o $amount';
+  }
+
+  @override
+  String get exSaveExpense => 'Zapisz wydatek';
+
+  @override
+  String get catFood => 'Jedzenie';
+
+  @override
+  String get catLodging => 'Nocleg';
+
+  @override
+  String get catTransport => 'Transport';
+
+  @override
+  String get catTickets => 'Bilety';
+
+  @override
+  String get catShopping => 'Zakupy';
+
+  @override
+  String get catOther => 'Inne';
+
+  @override
+  String get trMarkPaid => 'Oznaczyć jako spłacone?';
+
+  @override
+  String get trPaid => 'Spłacone';
+
+  @override
+  String get trAddPerson => 'Dodaj osobę';
+
+  @override
+  String get trName => 'Imię';
+
+  @override
+  String get trAdd => 'Dodaj';
+
+  @override
+  String get trAddPersonError => 'Nie udało się dodać osoby.';
+
+  @override
+  String get trDeleteError => 'Nie udało się usunąć wydatku.';
+
+  @override
+  String get trAddExpense => 'Dodaj wydatek';
+
+  @override
+  String get trLoadError => 'Nie udało się wczytać. Spróbuj ponownie';
+
+  @override
+  String trSummary(int n, String total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n osoby',
+      many: '$n osób',
+      few: '$n osoby',
+      one: '1 osoba',
+    );
+    return '$_temp0 · razem $total';
+  }
+
+  @override
+  String get trToPay => 'Do oddania';
+
+  @override
+  String get trExpenses => 'Wydatki';
+
+  @override
+  String get trNoExpenses =>
+      'Brak wydatków. Dodaj pierwszy przyciskiem na dole.';
+
+  @override
+  String trDeleteQ(String title) {
+    return 'Usunąć „$title”?';
+  }
+
+  @override
+  String get trDelete => 'Usuń';
+
+  @override
+  String trPaidBy(String name, String split) {
+    return 'Płaci: $name · $split';
+  }
+
+  @override
+  String get trEqualShort => 'po równo';
+
+  @override
+  String get trPartsShort => 'na części';
+
+  @override
+  String get trYouGet => 'Dostaniesz łącznie';
+
+  @override
+  String get trYouOwe => 'Do oddania łącznie';
+
+  @override
+  String get trBalance => 'Twoje saldo';
+
+  @override
+  String get trSettled => 'Wszystko rozliczone';
+
+  @override
+  String get prTitleSmall => 'Profil podróżnika';
+
+  @override
+  String get prTitle => 'Jak lubisz podróżować?';
+
+  @override
+  String get prInterests => 'Zainteresowania';
+
+  @override
+  String get prStyle => 'Styl';
+
+  @override
+  String prTempo(String label) {
+    return 'Tempo: $label';
+  }
+
+  @override
+  String prBudget(int amount) {
+    return 'Budżet na dzień: $amount zł';
+  }
+
+  @override
+  String get prAgeUnknown => 'Wiek: nie podano';
+
+  @override
+  String prAge(int age) {
+    return 'Wiek: $age';
+  }
+
+  @override
+  String get prSave => 'Zapisz preferencje';
+
+  @override
+  String get prSaved => 'Zapisano preferencje';
+
+  @override
+  String get prLoadError => 'Nie udało się wczytać profilu.';
+
+  @override
+  String get tempo1 => 'bardzo spokojne';
+
+  @override
+  String get tempo2 => 'spokojne';
+
+  @override
+  String get tempo3 => 'zrównoważone';
+
+  @override
+  String get tempo4 => 'intensywne';
+
+  @override
+  String get tempo5 => 'maraton';
+
+  @override
+  String get intFood => 'Jedzenie';
+
+  @override
+  String get intViews => 'Widoki';
+
+  @override
+  String get intHistory => 'Historia';
+
+  @override
+  String get intMuseums => 'Muzea';
+
+  @override
+  String get intNature => 'Natura';
+
+  @override
+  String get intNightlife => 'Nocne życie';
+
+  @override
+  String get intBeaches => 'Plaże';
+
+  @override
+  String get intStreetArt => 'Sztuka uliczna';
+
+  @override
+  String get styleBackpacker => 'Backpacker';
+
+  @override
+  String get styleComfort => 'Komfort';
+
+  @override
+  String get styleLuxury => 'Luksus';
 }

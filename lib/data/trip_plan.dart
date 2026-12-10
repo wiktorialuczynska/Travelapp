@@ -88,17 +88,21 @@ class PlanVersion {
 
 /// O co prosi użytkownik przy nowym planie.
 class TripRequest {
-  const TripRequest({required this.destination, required this.days, this.startDate, this.notes});
+  const TripRequest({required this.destination, required this.days, this.startDate, this.notes, this.language = 'pl'});
 
   final String destination;
   final int days;
   final DateTime? startDate;
   final String? notes;
 
+  /// Język planu: „pl” albo „en”.
+  final String language;
+
   Map<String, dynamic> toJson() => {
     'destination': destination.trim(),
     'days': days,
     if (startDate != null) 'startDate': startDate!.toIso8601String().substring(0, 10),
     if (notes != null && notes!.trim().isNotEmpty) 'notes': notes!.trim(),
+    'language': language,
   };
 }

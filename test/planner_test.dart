@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'test_app.dart';
 
+import 'package:podrozniczy/l10n/app_localizations.dart';
+
 import 'package:google_fonts/google_fonts.dart';
 import 'package:podrozniczy/data/planner_repository.dart';
 import 'package:podrozniczy/data/trip_plan.dart';
@@ -78,18 +80,22 @@ void main() {
     });
     expect(plan.days.single.stops.single.name, 'Wawel');
     expect(plan.days.single.stops.single.costPln, 45);
-    expect(stopDetails(plan.days.single.stops.single), 'Otwarte 9:30-17:00 · 45 zł · pieszo, 10 min');
+    expect(
+      stopDetails(plan.days.single.stops.single, lookupL(const Locale('pl'))),
+      'Otwarte 9:30-17:00 · 45 zł · pieszo, 10 min',
+    );
   });
 
   test('kwoty i liczba dni po polsku', () {
     expect(formatPln(1180), '1 180 zł');
     expect(formatPln(99.6), '100 zł');
-    expect(daysLabel(1), '1 dzień');
-    expect(daysLabel(4), '4 dni');
+    expect(lookupL(const Locale('pl')).plDaysCount(1), '1 dzień');
+    expect(lookupL(const Locale('pl')).plDaysCount(4), '4 dni');
+    expect(lookupL(const Locale('en')).plDaysCount(4), '4 days');
   });
 
   test('prośba wysyła tylko wypełnione pola', () {
-    expect(const TripRequest(destination: ' Rzym ', days: 2, notes: ' ').toJson(), {'destination': 'Rzym', 'days': 2});
+    expect(const TripRequest(destination: ' Rzym ', days: 2, notes: ' ').toJson(), {'destination': 'Rzym', 'days': 2, 'language': 'pl'});
     expect(
       TripRequest(destination: 'Rzym', days: 2, startDate: DateTime(2027, 5, 1)).toJson()['startDate'],
       '2027-05-01',

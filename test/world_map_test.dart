@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'test_app.dart';
 
+import 'package:podrozniczy/l10n/app_localizations.dart';
+
 import 'package:google_fonts/google_fonts.dart';
 import 'package:podrozniczy/data/countries.dart';
 import 'package:podrozniczy/data/country_visits_repository.dart';
@@ -57,9 +59,12 @@ void main() {
   });
 
   test('polskie formy i procent', () {
-    expect(visitedTitle(0), 'Zaznacz, gdzie byłaś');
-    expect(visitedTitle(1), 'Byłam w 1 kraju');
-    expect(visitedTitle(23), 'Byłam w 23 krajach');
+    final l = lookupL(const Locale('pl'));
+    expect(l.mapVisitedTitle(0), 'Zaznacz, gdzie byłaś');
+    expect(l.mapVisitedTitle(1), 'Byłam w 1 kraju');
+    expect(l.mapVisitedTitle(23), 'Byłam w 23 krajach');
+    expect(lookupL(const Locale('en')).mapVisitedTitle(23), '23 countries visited');
+    expect(formatPercent(23 / 195, 'en'), '11.8%');
     expect(formatPercent(23 / 195), '11,8%');
   });
 

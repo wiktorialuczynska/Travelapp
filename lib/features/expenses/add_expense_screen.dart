@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../data/expenses.dart';
 import '../../data/expenses_repository.dart';
 import '../../data/money.dart';
+import '../../l10n/app_localizations.dart';
+import 'labels.dart';
 import '../../theme/app_tokens.dart';
 
 /// Nowy wydatek: kwota, kto płacił, podział po równo albo na części.
@@ -88,17 +90,18 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() => _saving = false);
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Nie udało się zapisać wydatku.')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(L.of(context).exSaveExpenseError)));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
+    final l = L.of(context);
     final ledger = widget.ledger;
     void refresh(_) => setState(() {});
     return Scaffold(
-      appBar: AppBar(title: const Text('Nowy wydatek')),
+      appBar: AppBar(title: Text(l.exNewExpense)),
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.m),
         children: [
@@ -106,14 +109,14 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
             controller: _title,
             maxLength: 80,
             textCapitalization: TextCapitalization.sentences,
-            decoration: const InputDecoration(labelText: 'Na co?', hintText: 'np. Kolacja'),
+            decoration: InputDecoration(labelText: l.exWhat, hintText: l.exWhatHint),
             onChanged: refresh,
           ),
           TextField(
             controller: _amount,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             decoration: InputDecoration(
-              labelText: 'Kwota',
+              labelText: l.exAmount,
               suffixText: ledger.trip.currency == 'PLN' ? 'zł' : ledger.trip.currency,
             ),
             onChanged: refresh,
@@ -125,7 +128,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
             children: [
               for (final c in ExpenseCategory.values)
                 ChoiceChip(
-                  label: Text(c.label),
+                  label: Text(categoryLabel(l, c)),
                   selected: c == _category,
                   showCheckmark: false,
                   onSelected: (_) => setState(() => _category = c),
@@ -135,15 +138,15 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
           const SizedBox(height: AppSpacing.m),
           DropdownButtonFormField<String>(
             initialValue: _paidBy,
-            decoration: const InputDecoration(labelText: 'Kto płacił?'),
-            items: [for (final m in ledger.members) DropdownMenuItem(value: m.id, child: Text(m.name))],
+            decoration: InputDecoration(labelText: l.exWhoPaid),
+            items: [for (final m in ledger.members) DropdownMenuItem(value: m.id, child: Text(memberName(l, m)))],
             onChanged: (v) => setState(() => _paidBy = v ?? _paidBy),
           ),
           const SizedBox(height: AppSpacing.m),
           SegmentedButton<bool>(
-            segments: const [
-              ButtonSegment(value: true, label: Text('Po równo')),
-              ButtonSegment(value: false, label: Text('Na części')),
+            segments: [
+              ButtonSegment(value: true, label: Text(l.exEqual)),
+              ButtonSegment(value: false, label: Text(l.exParts)),
             ],
             selected: {_equal},
             showSelectedIcon: false,
@@ -155,7 +158,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
               CheckboxListTile(
                 contentPadding: EdgeInsets.zero,
                 value: _included.contains(m.id),
-                title: Text(m.name),
+                title: Text(memberName(l, m)),
                 subtitle: _included.contains(m.id) && _shares != null
                     ? Text(ledger.format(_shares![m.id] ?? 0), style: t.bodySmall)
                     : null,
@@ -168,21 +171,21 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                 child: TextField(
                   controller: _parts[m.id],
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  decoration: InputDecoration(labelText: m.name, suffixText: 'zł'),
+                  decoration: InputDecoration(labelText: memberName(l, m), suffixText: 'zł'),
                   onChanged: refresh,
                 ),
               ),
             Text(
               _remaining == 0
-                  ? 'Wszystko rozdzielone'
+                  ? l.exAllSplit
                   : _remaining > 0
-                  ? 'Zostało do rozdzielenia: ${ledger.format(_remaining)}'
-                  : 'Za dużo o ${ledger.format(-_remaining)}',
+                  ? l.exLeftToSplit(ledger.format(_remaining))
+                  : l.exTooMuch(ledger.format(-_remaining)),
               style: t.bodySmall?.copyWith(color: _remaining == 0 ? AppColors.primary : AppColors.coral),
             ),
           ],
           const SizedBox(height: AppSpacing.l),
-          FilledButton(onPressed: _saving || !_valid ? null : _save, child: const Text('Zapisz wydatek')),
+          FilledButton(onPressed: _saving || !_valid ? null : _save, child: Text(l.exSaveExpense)),
         ],
       ),
     );

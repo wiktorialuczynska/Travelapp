@@ -65,3 +65,10 @@ Deno.test("schemat przyjmuje przykładowy plan", () => {
   });
   assertEquals(plan.days[0].stops[0].costPln, 8);
 });
+
+Deno.test("plan po angielsku: prośba mówi, w jakim języku pisać", () => {
+  const en = firstRequestText({ destination: "Lisbon", days: 2, language: "en" }, null);
+  assertStringIncludes(en, "angielski");
+  const pl = firstRequestText({ destination: "Lizbona", days: 2, language: "pl" }, null);
+  assertStringIncludes(pl, "Język planu: polski.");
+});

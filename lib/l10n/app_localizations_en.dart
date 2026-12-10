@@ -835,4 +835,36 @@ class LEn extends L {
 
   @override
   String get close => 'Close';
+
+  @override
+  String get exScanReceipt => 'Scan receipt';
+
+  @override
+  String get exScanCamera => 'Take photo';
+
+  @override
+  String get exScanGallery => 'Choose from gallery';
+
+  @override
+  String get exScanning => 'Reading receipt…';
+
+  @override
+  String get exScanCheck => 'Check the details before saving.';
+
+  @override
+  String get exScanNotReceipt =>
+      'No receipt found in the photo. Try a clearer one.';
+
+  @override
+  String get exScanLimit =>
+      'You\'ve reached today\'s scan limit. Enter the expense manually.';
+
+  @override
+  String get exScanError =>
+      'Couldn\'t read the receipt. Enter the details manually.';
+
+  @override
+  String exScanCurrency(String currency) {
+    return 'The receipt currency ($currency) isn\'t supported. Enter the amount manually.';
+  }
 }

@@ -237,5 +237,14 @@
   "invCopied": "Invito copiato.",
   "invResend": "Invia di nuovo l’email",
   "invOptionsTitle": "Invito per {nick}",
-  "close": "Chiudi"
+  "close": "Chiudi",
+  "exScanReceipt": "Scansiona scontrino",
+  "exScanCamera": "Scatta una foto",
+  "exScanGallery": "Scegli dalla galleria",
+  "exScanning": "Lettura dello scontrino…",
+  "exScanCheck": "Controlla i dati prima di salvare.",
+  "exScanNotReceipt": "Nella foto non si vede uno scontrino. Prova con una foto più nitida.",
+  "exScanLimit": "Hai raggiunto il limite di scansioni di oggi. Inserisci la spesa a mano.",
+  "exScanError": "Impossibile leggere lo scontrino. Inserisci i dati a mano.",
+  "exScanCurrency": "La valuta dello scontrino ({currency}) non è supportata. Inserisci l'importo a mano."
 }

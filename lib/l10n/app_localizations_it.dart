@@ -833,4 +833,36 @@ class LIt extends L {
 
   @override
   String get close => 'Chiudi';
+
+  @override
+  String get exScanReceipt => 'Scansiona scontrino';
+
+  @override
+  String get exScanCamera => 'Scatta una foto';
+
+  @override
+  String get exScanGallery => 'Scegli dalla galleria';
+
+  @override
+  String get exScanning => 'Lettura dello scontrino…';
+
+  @override
+  String get exScanCheck => 'Controlla i dati prima di salvare.';
+
+  @override
+  String get exScanNotReceipt =>
+      'Nella foto non si vede uno scontrino. Prova con una foto più nitida.';
+
+  @override
+  String get exScanLimit =>
+      'Hai raggiunto il limite di scansioni di oggi. Inserisci la spesa a mano.';
+
+  @override
+  String get exScanError =>
+      'Impossibile leggere lo scontrino. Inserisci i dati a mano.';
+
+  @override
+  String exScanCurrency(String currency) {
+    return 'La valuta dello scontrino ($currency) non è supportata. Inserisci l\'importo a mano.';
+  }
 }

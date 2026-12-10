@@ -237,5 +237,14 @@
   "invCopied": "Einladung kopiert.",
   "invResend": "E-Mail erneut senden",
   "invOptionsTitle": "Einladung für {nick}",
-  "close": "Schließen"
+  "close": "Schließen",
+  "exScanReceipt": "Beleg scannen",
+  "exScanCamera": "Foto aufnehmen",
+  "exScanGallery": "Aus Galerie wählen",
+  "exScanning": "Beleg wird gelesen…",
+  "exScanCheck": "Prüfe die Angaben vor dem Speichern.",
+  "exScanNotReceipt": "Auf dem Foto ist kein Beleg zu erkennen. Versuche ein schärferes Foto.",
+  "exScanLimit": "Das heutige Scan-Limit ist erreicht. Gib die Ausgabe manuell ein.",
+  "exScanError": "Der Beleg konnte nicht gelesen werden. Gib die Angaben manuell ein.",
+  "exScanCurrency": "Die Währung des Belegs ({currency}) wird nicht unterstützt. Gib den Betrag manuell ein."
 }

@@ -838,4 +838,34 @@ class LUk extends L {
 
   @override
   String get close => 'Закрити';
+
+  @override
+  String get exScanReceipt => 'Сканувати чек';
+
+  @override
+  String get exScanCamera => 'Зробити фото';
+
+  @override
+  String get exScanGallery => 'Вибрати з галереї';
+
+  @override
+  String get exScanning => 'Читаю чек…';
+
+  @override
+  String get exScanCheck => 'Перевір дані перед збереженням.';
+
+  @override
+  String get exScanNotReceipt => 'На фото не видно чека. Спробуй чіткіше фото.';
+
+  @override
+  String get exScanLimit =>
+      'Сьогоднішній ліміт сканувань вичерпано. Введи витрату вручну.';
+
+  @override
+  String get exScanError => 'Не вдалося прочитати чек. Введи дані вручну.';
+
+  @override
+  String exScanCurrency(String currency) {
+    return 'Валюта чека ($currency) не підтримується. Введи суму вручну.';
+  }
 }

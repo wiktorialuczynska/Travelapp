@@ -842,4 +842,36 @@ class LDe extends L {
 
   @override
   String get close => 'Schließen';
+
+  @override
+  String get exScanReceipt => 'Beleg scannen';
+
+  @override
+  String get exScanCamera => 'Foto aufnehmen';
+
+  @override
+  String get exScanGallery => 'Aus Galerie wählen';
+
+  @override
+  String get exScanning => 'Beleg wird gelesen…';
+
+  @override
+  String get exScanCheck => 'Prüfe die Angaben vor dem Speichern.';
+
+  @override
+  String get exScanNotReceipt =>
+      'Auf dem Foto ist kein Beleg zu erkennen. Versuche ein schärferes Foto.';
+
+  @override
+  String get exScanLimit =>
+      'Das heutige Scan-Limit ist erreicht. Gib die Ausgabe manuell ein.';
+
+  @override
+  String get exScanError =>
+      'Der Beleg konnte nicht gelesen werden. Gib die Angaben manuell ein.';
+
+  @override
+  String exScanCurrency(String currency) {
+    return 'Die Währung des Belegs ($currency) wird nicht unterstützt. Gib den Betrag manuell ein.';
+  }
 }

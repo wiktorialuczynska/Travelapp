@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'expenses.dart';
@@ -54,6 +57,9 @@ abstract class ExpensesRepository {
 
   /// Kurs EBC: ile [to] kosztuje 1 [from] w dniu [day] (domyślnie dziś).
   Future<FxQuote> fxRate(String from, String to, {DateTime? day});
+
+  /// Odczyt zdjęcia paragonu przez AI. Rzuca [ReceiptScanException].
+  Future<ReceiptScan> scanReceipt(Uint8List bytes, String mimeType, {String language = 'pl'});
 
   Future<void> addSettlement(String tripId, Transfer transfer);
 }
@@ -214,6 +220,25 @@ class InMemoryExpensesRepository implements ExpensesRepository {
     if (a == null || b == null) throw StateError('fx_unavailable');
     final d = day ?? DateTime.now();
     return FxQuote(a / b, DateTime(d.year, d.month, d.day));
+  }
+
+  /// Co zwróci skan paragonu w trybie demo i testach; null to „nie paragon”.
+  ReceiptScan? demoScan = const ReceiptScan(
+    title: 'Pastéis de Belém',
+    amountMinor: 1260,
+    currency: 'EUR',
+    category: ExpenseCategory.food,
+  );
+
+  /// Ile razy aplikacja prosiła o skan.
+  int scans = 0;
+
+  @override
+  Future<ReceiptScan> scanReceipt(Uint8List bytes, String mimeType, {String language = 'pl'}) async {
+    scans++;
+    final scan = demoScan;
+    if (scan == null) throw const ReceiptScanException(ReceiptScanFailure.notReceipt);
+    return scan;
   }
 
   @override
@@ -462,6 +487,29 @@ class SupabaseExpensesRepository implements ExpensesRepository {
     final res = await _client.functions.invoke('fx-rate', body: {'from': from, 'to': to, 'day': _isoDay(d)});
     final data = res.data as Map<String, dynamic>;
     return FxQuote((data['rate'] as num).toDouble(), DateTime.parse(data['rateDate'] as String));
+  }
+
+  @override
+  Future<ReceiptScan> scanReceipt(Uint8List bytes, String mimeType, {String language = 'pl'}) async {
+    try {
+      final res = await _client.functions.invoke(
+        'scan-receipt',
+        body: {'image': base64Encode(bytes), 'mimeType': mimeType, 'language': language},
+      );
+      return ReceiptScan.fromJson(res.data as Map<String, dynamic>);
+    } on FunctionException catch (e) {
+      final details = e.details;
+      final code = details is Map ? details['error'] : null;
+      throw ReceiptScanException(switch (code) {
+        'not_receipt' => ReceiptScanFailure.notReceipt,
+        'daily_limit' => ReceiptScanFailure.dailyLimit,
+        _ => ReceiptScanFailure.failed,
+      });
+    } on ReceiptScanException {
+      rethrow;
+    } catch (_) {
+      throw const ReceiptScanException(ReceiptScanFailure.failed);
+    }
   }
 
   @override

@@ -841,4 +841,36 @@ class LFr extends L {
 
   @override
   String get close => 'Fermer';
+
+  @override
+  String get exScanReceipt => 'Scanner le ticket';
+
+  @override
+  String get exScanCamera => 'Prendre une photo';
+
+  @override
+  String get exScanGallery => 'Choisir dans la galerie';
+
+  @override
+  String get exScanning => 'Lecture du ticket…';
+
+  @override
+  String get exScanCheck => 'Vérifie les données avant d\'enregistrer.';
+
+  @override
+  String get exScanNotReceipt =>
+      'Aucun ticket visible sur la photo. Essaie une photo plus nette.';
+
+  @override
+  String get exScanLimit =>
+      'Limite de scans du jour atteinte. Saisis la dépense à la main.';
+
+  @override
+  String get exScanError =>
+      'Impossible de lire le ticket. Saisis les données à la main.';
+
+  @override
+  String exScanCurrency(String currency) {
+    return 'La devise du ticket ($currency) n\'est pas prise en charge. Saisis le montant à la main.';
+  }
 }

@@ -835,4 +835,36 @@ class LPl extends L {
 
   @override
   String get close => 'Zamknij';
+
+  @override
+  String get exScanReceipt => 'Skanuj paragon';
+
+  @override
+  String get exScanCamera => 'Zrób zdjęcie';
+
+  @override
+  String get exScanGallery => 'Wybierz z galerii';
+
+  @override
+  String get exScanning => 'Czytam paragon…';
+
+  @override
+  String get exScanCheck => 'Sprawdź odczytane dane przed zapisem.';
+
+  @override
+  String get exScanNotReceipt =>
+      'Na zdjęciu nie widać paragonu. Spróbuj wyraźniejszego zdjęcia.';
+
+  @override
+  String get exScanLimit =>
+      'Dzisiejszy limit skanów się skończył. Wpisz wydatek ręcznie.';
+
+  @override
+  String get exScanError =>
+      'Nie udało się odczytać paragonu. Wpisz dane ręcznie.';
+
+  @override
+  String exScanCurrency(String currency) {
+    return 'Waluta z paragonu ($currency) nie jest obsługiwana. Wpisz kwotę ręcznie.';
+  }
 }

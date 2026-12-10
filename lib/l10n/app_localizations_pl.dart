@@ -650,4 +650,46 @@ class LPl extends L {
 
   @override
   String get styleLuxury => 'Luksus';
+
+  @override
+  String get invEmailOptional => 'E-mail (opcjonalnie)';
+
+  @override
+  String get invEmailHelp =>
+      'Podaj adres, jeśli ta osoba ma mieć dostęp do wyjazdu w aplikacji.';
+
+  @override
+  String invSent(String email) {
+    return 'Zaproszenie dla $email czeka. Niech ta osoba zaloguje się w Podróżniczym tym adresem.';
+  }
+
+  @override
+  String get invAlready => 'Ten adres jest już zaproszony na ten wyjazd.';
+
+  @override
+  String get invPending => 'czeka na dołączenie';
+
+  @override
+  String invCardFrom(String who, String trip) {
+    return '$who zaprasza Cię na „$trip”';
+  }
+
+  @override
+  String invCard(String trip) {
+    return 'Zaproszenie na „$trip”';
+  }
+
+  @override
+  String invCardNick(String nick) {
+    return 'Twój nick na tym wyjeździe: $nick';
+  }
+
+  @override
+  String get invJoin => 'Dołącz';
+
+  @override
+  String get invDecline => 'Odrzuć';
+
+  @override
+  String get membersTitle => 'Uczestnicy';
 }

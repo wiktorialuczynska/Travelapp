@@ -108,6 +108,43 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    testWidgets('zaproszenie po e-mailu z nickiem', (tester) async {
+      final repo = InMemoryExpensesRepository(demo: true);
+      await pumpApp(tester, repo);
+      await tester.tap(find.text('Lizbona'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byTooltip('Dodaj osobę'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('member-name')), 'Basia');
+      await tester.enterText(find.byKey(const Key('member-email')), 'zly-adres');
+      await tester.tap(find.text('Dodaj'));
+      await tester.pump();
+      expect(find.text('Wpisz poprawny adres e-mail.'), findsOneWidget);
+
+      await tester.enterText(find.byKey(const Key('member-email')), 'Basia@Example.com');
+      await tester.tap(find.text('Dodaj'));
+      await tester.pumpAndSettle();
+      expect(find.text('Basia'), findsWidgets);
+      expect(find.text('czeka na dołączenie'), findsOneWidget);
+      final ledger = await repo.ledger('lizbona');
+      expect(ledger.members.last.invitedEmail, 'basia@example.com');
+    });
+
+    testWidgets('przyjęcie zaproszenia dodaje wyjazd', (tester) async {
+      final repo = InMemoryExpensesRepository()
+        ..pendingInvites.add(
+          const TripInvite(memberId: 'm1', tripId: 't1', tripName: 'Kreta', nickname: 'Wika', invitedBy: 'Ola'),
+        );
+      await pumpApp(tester, repo);
+      expect(find.text('Ola zaprasza Cię na „Kreta”'), findsOneWidget);
+      expect(find.text('Twój nick na tym wyjeździe: Wika'), findsOneWidget);
+      await tester.tap(find.text('Dołącz'));
+      await tester.pumpAndSettle();
+      expect(find.text('Kreta'), findsOneWidget);
+      expect(find.text('Dołącz'), findsNothing);
+    });
+
     testWidgets('nowy wyjazd, wydatek po równo i spłata', (tester) async {
       final repo = InMemoryExpensesRepository();
       await pumpApp(tester, repo);

@@ -95,7 +95,11 @@ void main() {
   });
 
   test('prośba wysyła tylko wypełnione pola', () {
-    expect(const TripRequest(destination: ' Rzym ', days: 2, notes: ' ').toJson(), {'destination': 'Rzym', 'days': 2, 'language': 'pl'});
+    expect(const TripRequest(destination: ' Rzym ', days: 2, notes: ' ').toJson(), {
+      'destination': 'Rzym',
+      'days': 2,
+      'language': 'pl',
+    });
     expect(
       TripRequest(destination: 'Rzym', days: 2, startDate: DateTime(2027, 5, 1)).toJson()['startDate'],
       '2027-05-01',

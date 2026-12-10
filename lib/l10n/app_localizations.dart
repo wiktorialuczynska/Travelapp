@@ -1218,6 +1218,72 @@ abstract class L {
   /// In pl, this message translates to:
   /// **'Luksus'**
   String get styleLuxury;
+
+  /// No description provided for @invEmailOptional.
+  ///
+  /// In pl, this message translates to:
+  /// **'E-mail (opcjonalnie)'**
+  String get invEmailOptional;
+
+  /// No description provided for @invEmailHelp.
+  ///
+  /// In pl, this message translates to:
+  /// **'Podaj adres, jeśli ta osoba ma mieć dostęp do wyjazdu w aplikacji.'**
+  String get invEmailHelp;
+
+  /// No description provided for @invSent.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaproszenie dla {email} czeka. Niech ta osoba zaloguje się w Podróżniczym tym adresem.'**
+  String invSent(String email);
+
+  /// No description provided for @invAlready.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ten adres jest już zaproszony na ten wyjazd.'**
+  String get invAlready;
+
+  /// No description provided for @invPending.
+  ///
+  /// In pl, this message translates to:
+  /// **'czeka na dołączenie'**
+  String get invPending;
+
+  /// No description provided for @invCardFrom.
+  ///
+  /// In pl, this message translates to:
+  /// **'{who} zaprasza Cię na „{trip}”'**
+  String invCardFrom(String who, String trip);
+
+  /// No description provided for @invCard.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaproszenie na „{trip}”'**
+  String invCard(String trip);
+
+  /// No description provided for @invCardNick.
+  ///
+  /// In pl, this message translates to:
+  /// **'Twój nick na tym wyjeździe: {nick}'**
+  String invCardNick(String nick);
+
+  /// No description provided for @invJoin.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dołącz'**
+  String get invJoin;
+
+  /// No description provided for @invDecline.
+  ///
+  /// In pl, this message translates to:
+  /// **'Odrzuć'**
+  String get invDecline;
+
+  /// No description provided for @membersTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Uczestnicy'**
+  String get membersTitle;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

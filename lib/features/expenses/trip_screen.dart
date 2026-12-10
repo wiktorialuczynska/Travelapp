@@ -5,6 +5,7 @@ import '../../data/expenses_repository.dart';
 import '../../l10n/app_localizations.dart';
 import 'labels.dart';
 import '../../theme/app_tokens.dart';
+import '../../widgets/avatar.dart';
 import 'add_expense_screen.dart';
 
 /// Jeden wyjazd: saldo, przelewy do zrobienia i lista wydatków.
@@ -78,27 +79,25 @@ class _TripScreenState extends State<TripScreen> {
   }
 
   Future<void> _addMember(TripLedger ledger) async {
-    final controller = TextEditingController();
-    final name = await showDialog<String>(
+    final l = L.of(context);
+    final result = await showDialog<({String name, String email})>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(L.of(context).trAddPerson),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          maxLength: 40,
-          textCapitalization: TextCapitalization.words,
-          decoration: InputDecoration(labelText: L.of(context).trName),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: Text(L.of(context).dialogCancel)),
-          FilledButton(onPressed: () => Navigator.pop(context, controller.text), child: Text(L.of(context).trAdd)),
-        ],
-      ),
+      builder: (_) => const AddMemberDialog(),
     );
-    controller.dispose();
-    if (name == null || name.trim().isEmpty) return;
-    await _guard(() => widget.repository.addMember(ledger.trip.id, name), L.of(context).trAddPersonError);
+    if (result == null || !mounted) return;
+    if (result.email.isEmpty) {
+      await _guard(() => widget.repository.addMember(ledger.trip.id, result.name), l.trAddPersonError);
+      return;
+    }
+    try {
+      await widget.repository.inviteMember(ledger.trip.id, email: result.email, nickname: result.name);
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.invSent(result.email))));
+    } on StateError {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.invAlready)));
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.trAddPersonError)));
+    }
+    await _load();
   }
 
   Future<void> _delete(TripLedger ledger, Expense e) =>
@@ -143,6 +142,8 @@ class _TripScreenState extends State<TripScreen> {
       padding: const EdgeInsets.fromLTRB(AppSpacing.m, AppSpacing.s, AppSpacing.m, 96),
       children: [
         Text(L.of(context).trSummary(ledger.members.length, ledger.format(ledger.totalMinor)), style: t.bodySmall),
+        const SizedBox(height: AppSpacing.s),
+        MembersRow(members: ledger.members),
         const SizedBox(height: AppSpacing.s),
         BalanceCard(ledger: ledger),
         if (transfers.isNotEmpty) ...[
@@ -233,6 +234,125 @@ class BalanceCard extends StatelessWidget {
           Text(amount, style: t.headlineMedium?.copyWith(color: Colors.white)),
         ],
       ),
+    );
+  }
+}
+
+/// Uczestnicy wyjazdu: zdjęcia albo inicjały, zaproszeni z dopiskiem.
+class MembersRow extends StatelessWidget {
+  const MembersRow({super.key, required this.members});
+
+  final List<Member> members;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final t = Theme.of(context).textTheme;
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final m in members)
+            Padding(
+              padding: const EdgeInsets.only(right: AppSpacing.m),
+              child: SizedBox(
+                width: 64,
+                child: Column(
+                  children: [
+                    Opacity(
+                      opacity: m.isInvited ? 0.5 : 1,
+                      child: Avatar(url: m.avatarUrl, name: memberName(l, m), radius: 22),
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      memberName(l, m),
+                      style: t.bodySmall?.copyWith(color: t.bodyMedium?.color),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    if (m.isInvited)
+                      Text(
+                        l.invPending,
+                        style: t.bodySmall?.copyWith(fontSize: 10),
+                        maxLines: 2,
+                        textAlign: TextAlign.center,
+                      ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Dodanie osoby: nick i (opcjonalnie) e-mail do zaproszenia.
+class AddMemberDialog extends StatefulWidget {
+  const AddMemberDialog({super.key});
+
+  @override
+  State<AddMemberDialog> createState() => _AddMemberDialogState();
+}
+
+class _AddMemberDialogState extends State<AddMemberDialog> {
+  final _name = TextEditingController();
+  final _email = TextEditingController();
+  String? _nameError;
+  String? _emailError;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    _email.dispose();
+    super.dispose();
+  }
+
+  void _ok(L l) {
+    final name = _name.text.trim();
+    final email = _email.text.trim();
+    setState(() {
+      _nameError = name.isEmpty || name.length > 40 ? l.errNickname : null;
+      _emailError = email.isNotEmpty && !isValidEmail(email) ? l.errEmail : null;
+    });
+    if (_nameError == null && _emailError == null) Navigator.pop(context, (name: name, email: email));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    return AlertDialog(
+      title: Text(l.trAddPerson),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            key: const Key('member-name'),
+            controller: _name,
+            autofocus: true,
+            maxLength: 40,
+            textCapitalization: TextCapitalization.words,
+            decoration: InputDecoration(labelText: l.nicknameLabel, errorText: _nameError),
+          ),
+          TextField(
+            key: const Key('member-email'),
+            controller: _email,
+            keyboardType: TextInputType.emailAddress,
+            decoration: InputDecoration(
+              labelText: l.invEmailOptional,
+              helperText: l.invEmailHelp,
+              helperMaxLines: 3,
+              errorText: _emailError,
+            ),
+            onSubmitted: (_) => _ok(l),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(l.dialogCancel)),
+        FilledButton(onPressed: () => _ok(l), child: Text(l.trAdd)),
+      ],
     );
   }
 }

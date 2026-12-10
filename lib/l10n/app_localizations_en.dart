@@ -650,4 +650,46 @@ class LEn extends L {
 
   @override
   String get styleLuxury => 'Luxury';
+
+  @override
+  String get invEmailOptional => 'Email (optional)';
+
+  @override
+  String get invEmailHelp =>
+      'Add an email if this person should see the trip in the app.';
+
+  @override
+  String invSent(String email) {
+    return 'The invite for $email is waiting. Ask them to sign in to Podróżniczy with this email.';
+  }
+
+  @override
+  String get invAlready => 'This email is already invited to this trip.';
+
+  @override
+  String get invPending => 'invite pending';
+
+  @override
+  String invCardFrom(String who, String trip) {
+    return '$who invited you to “$trip”';
+  }
+
+  @override
+  String invCard(String trip) {
+    return 'Invitation to “$trip”';
+  }
+
+  @override
+  String invCardNick(String nick) {
+    return 'Your nickname on this trip: $nick';
+  }
+
+  @override
+  String get invJoin => 'Join';
+
+  @override
+  String get invDecline => 'Decline';
+
+  @override
+  String get membersTitle => 'People';
 }

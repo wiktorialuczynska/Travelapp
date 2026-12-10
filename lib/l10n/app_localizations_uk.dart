@@ -1022,4 +1022,47 @@ class LUk extends L {
   @override
   String get locOnlyOpen =>
       'Позиція надсилається лише тоді, коли застосунок відкритий.';
+
+  @override
+  String get navFacts => 'Цікавинки';
+
+  @override
+  String get factsTitle => 'Чи знаєш ти…';
+
+  @override
+  String get factsSubtitle =>
+      'Цікаві факти про країни, які ти відвідуєш і плануєш.';
+
+  @override
+  String get factsPickCountry => 'Обери країну';
+
+  @override
+  String get factsSearch => 'Шукати країну';
+
+  @override
+  String get factsShuffle => 'Випадкова країна';
+
+  @override
+  String get factsOfTheDay => 'Факт дня';
+
+  @override
+  String get factsMore => 'Більше цікавинок';
+
+  @override
+  String get factsLoadError =>
+      'Не вдалося завантажити цікавинки. Спробуй ще раз.';
+
+  @override
+  String get factsDailyLimit =>
+      'На сьогодні ліміт нових країн вичерпано. Повертайся завтра.';
+
+  @override
+  String get factsNotAvailable => 'Цікавинок про цю країну поки немає.';
+
+  @override
+  String get factsBusy => 'Зараз забагато запитів. Спробуй за хвилину.';
+
+  @override
+  String get factsAiNote =>
+      'Цікавинки пише модель ШІ на основі відомих джерел, тож вони можуть містити помилки.';
 }

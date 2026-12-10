@@ -1021,4 +1021,47 @@ class LEn extends L {
 
   @override
   String get locOnlyOpen => 'Your position is only sent while the app is open.';
+
+  @override
+  String get navFacts => 'Facts';
+
+  @override
+  String get factsTitle => 'Did you know…';
+
+  @override
+  String get factsSubtitle =>
+      'Fun facts about the countries you visit and plan to see.';
+
+  @override
+  String get factsPickCountry => 'Choose a country';
+
+  @override
+  String get factsSearch => 'Search for a country';
+
+  @override
+  String get factsShuffle => 'Random country';
+
+  @override
+  String get factsOfTheDay => 'Fact of the day';
+
+  @override
+  String get factsMore => 'More facts';
+
+  @override
+  String get factsLoadError => 'Couldn’t load the facts. Please try again.';
+
+  @override
+  String get factsDailyLimit =>
+      'You’ve reached today’s limit of new countries. Come back tomorrow.';
+
+  @override
+  String get factsNotAvailable =>
+      'Facts about this country aren’t available yet.';
+
+  @override
+  String get factsBusy => 'Too many requests right now. Try again in a moment.';
+
+  @override
+  String get factsAiNote =>
+      'The facts are written by an AI model from well-known sources, so they may contain mistakes.';
 }

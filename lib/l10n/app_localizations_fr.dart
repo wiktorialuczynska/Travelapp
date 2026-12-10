@@ -1030,4 +1030,47 @@ class LFr extends L {
   @override
   String get locOnlyOpen =>
       'Ta position n’est envoyée que lorsque l’app est ouverte.';
+
+  @override
+  String get navFacts => 'Anecdotes';
+
+  @override
+  String get factsTitle => 'Le savais-tu…';
+
+  @override
+  String get factsSubtitle =>
+      'Des anecdotes sur les pays que tu visites et que tu prévois.';
+
+  @override
+  String get factsPickCountry => 'Choisis un pays';
+
+  @override
+  String get factsSearch => 'Rechercher un pays';
+
+  @override
+  String get factsShuffle => 'Pays au hasard';
+
+  @override
+  String get factsOfTheDay => 'Anecdote du jour';
+
+  @override
+  String get factsMore => 'Plus d’anecdotes';
+
+  @override
+  String get factsLoadError => 'Impossible de charger les anecdotes. Réessaie.';
+
+  @override
+  String get factsDailyLimit =>
+      'Tu as atteint la limite de nouveaux pays pour aujourd’hui. Reviens demain.';
+
+  @override
+  String get factsNotAvailable => 'Pas encore d’anecdotes sur ce pays.';
+
+  @override
+  String get factsBusy =>
+      'Trop de demandes en ce moment. Réessaie dans un instant.';
+
+  @override
+  String get factsAiNote =>
+      'Les anecdotes sont rédigées par un modèle d’IA à partir de sources connues : elles peuvent contenir des erreurs.';
 }

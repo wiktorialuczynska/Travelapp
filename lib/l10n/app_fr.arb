@@ -292,5 +292,18 @@
   "locServiceOff": "La localisation est désactivée sur ton téléphone. Active-la et réessaie.",
   "locOpenSettings": "Ouvrir les réglages",
   "locError": "Impossible de modifier le partage. Réessaie.",
-  "locOnlyOpen": "Ta position n’est envoyée que lorsque l’app est ouverte."
+  "locOnlyOpen": "Ta position n’est envoyée que lorsque l’app est ouverte.",
+  "navFacts": "Anecdotes",
+  "factsTitle": "Le savais-tu…",
+  "factsSubtitle": "Des anecdotes sur les pays que tu visites et que tu prévois.",
+  "factsPickCountry": "Choisis un pays",
+  "factsSearch": "Rechercher un pays",
+  "factsShuffle": "Pays au hasard",
+  "factsOfTheDay": "Anecdote du jour",
+  "factsMore": "Plus d’anecdotes",
+  "factsLoadError": "Impossible de charger les anecdotes. Réessaie.",
+  "factsDailyLimit": "Tu as atteint la limite de nouveaux pays pour aujourd’hui. Reviens demain.",
+  "factsNotAvailable": "Pas encore d’anecdotes sur ce pays.",
+  "factsBusy": "Trop de demandes en ce moment. Réessaie dans un instant.",
+  "factsAiNote": "Les anecdotes sont rédigées par un modèle d’IA à partir de sources connues : elles peuvent contenir des erreurs."
 }

@@ -292,5 +292,18 @@
   "locServiceOff": "La ubicación del teléfono está desactivada. Actívala e inténtalo de nuevo.",
   "locOpenSettings": "Abrir ajustes",
   "locError": "No se pudo cambiar el uso compartido. Inténtalo de nuevo.",
-  "locOnlyOpen": "Tu posición solo se envía mientras la app está abierta."
+  "locOnlyOpen": "Tu posición solo se envía mientras la app está abierta.",
+  "navFacts": "Curiosidades",
+  "factsTitle": "¿Sabías que…?",
+  "factsSubtitle": "Curiosidades de los países que visitas y planeas.",
+  "factsPickCountry": "Elige un país",
+  "factsSearch": "Buscar país",
+  "factsShuffle": "País al azar",
+  "factsOfTheDay": "Curiosidad del día",
+  "factsMore": "Más curiosidades",
+  "factsLoadError": "No se pudieron cargar las curiosidades. Inténtalo de nuevo.",
+  "factsDailyLimit": "Has llegado al límite de países nuevos de hoy. Vuelve mañana.",
+  "factsNotAvailable": "Todavía no hay curiosidades de este país.",
+  "factsBusy": "Hay demasiadas solicitudes ahora. Inténtalo en un momento.",
+  "factsAiNote": "Las curiosidades las escribe un modelo de IA a partir de fuentes conocidas, así que pueden tener errores."
 }

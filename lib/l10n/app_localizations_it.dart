@@ -1023,4 +1023,48 @@ class LIt extends L {
   @override
   String get locOnlyOpen =>
       'La posizione viene inviata solo mentre l’app è aperta.';
+
+  @override
+  String get navFacts => 'Curiosità';
+
+  @override
+  String get factsTitle => 'Lo sapevi…';
+
+  @override
+  String get factsSubtitle =>
+      'Curiosità sui paesi che visiti e che hai in programma.';
+
+  @override
+  String get factsPickCountry => 'Scegli un paese';
+
+  @override
+  String get factsSearch => 'Cerca un paese';
+
+  @override
+  String get factsShuffle => 'Paese a caso';
+
+  @override
+  String get factsOfTheDay => 'Curiosità del giorno';
+
+  @override
+  String get factsMore => 'Altre curiosità';
+
+  @override
+  String get factsLoadError => 'Impossibile caricare le curiosità. Riprova.';
+
+  @override
+  String get factsDailyLimit =>
+      'Hai raggiunto il limite di nuovi paesi per oggi. Torna domani.';
+
+  @override
+  String get factsNotAvailable =>
+      'Non ci sono ancora curiosità su questo paese.';
+
+  @override
+  String get factsBusy =>
+      'Troppe richieste in questo momento. Riprova tra poco.';
+
+  @override
+  String get factsAiNote =>
+      'Le curiosità sono scritte da un modello di IA basandosi su fonti note, quindi possono contenere errori.';
 }

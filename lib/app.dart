@@ -7,12 +7,14 @@ import 'data/account_repository.dart';
 import 'data/auth_service.dart';
 import 'data/country_visits_repository.dart';
 import 'data/expenses_repository.dart';
+import 'data/facts.dart';
 import 'data/location.dart';
 import 'data/locator.dart';
 import 'data/planner_repository.dart';
 import 'data/profile_repository.dart';
 import 'features/auth/login_screen.dart';
 import 'features/expenses/expenses_screen.dart';
+import 'features/facts/facts_screen.dart';
 import 'features/location/location_uploader.dart';
 import 'features/map/world_map_screen.dart';
 import 'features/onboarding/onboarding_screen.dart';
@@ -63,6 +65,7 @@ class PodrozniczyApp extends StatelessWidget {
                 planner: DemoPlannerRepository(),
                 expenses: InMemoryExpensesRepository(demo: true),
                 location: InMemoryLocationRepository(demo: true),
+                facts: DemoFactsRepository(),
               ),
       ),
     );
@@ -92,6 +95,7 @@ class AuthGate extends StatelessWidget {
             planner: SupabasePlannerRepository(client),
             expenses: SupabaseExpensesRepository(client),
             location: SupabaseLocationRepository(client),
+            facts: SupabaseFactsRepository(client),
             onSignOut: auth.signOut,
           ),
         );
@@ -157,7 +161,7 @@ class _AccountGateState extends State<AccountGate> {
   }
 }
 
-/// Główny ekran z dolnym paskiem czterech zakładek.
+/// Główny ekran z dolnym paskiem zakładek (plan, mapa, ciekawostki, wydatki, profil).
 class HomeShell extends StatefulWidget {
   const HomeShell({
     super.key,
@@ -169,6 +173,7 @@ class HomeShell extends StatefulWidget {
     this.onSignOut,
     this.location,
     this.locator = const DeviceLocator(),
+    this.facts,
   });
 
   final ProfileRepository profiles;
@@ -185,6 +190,9 @@ class HomeShell extends StatefulWidget {
   /// Udostępnianie lokalizacji na wyjazdach; null = funkcja ukryta.
   final LocationRepository? location;
   final Locator locator;
+
+  /// Ciekawostki o krajach; null = bez zakładki „Czy wiesz, że…”.
+  final FactsRepository? facts;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -231,6 +239,7 @@ class _HomeShellState extends State<HomeShell> {
     final screens = [
       PlannerScreen(repository: widget.planner),
       WorldMapScreen(repository: widget.visits),
+      if (widget.facts case final facts?) FactsScreen(repository: facts, visits: widget.visits),
       ExpensesScreen(repository: widget.expenses, location: widget.location, locator: widget.locator),
       ProfileScreen(
         repository: widget.profiles,
@@ -269,6 +278,12 @@ class _HomeShellState extends State<HomeShell> {
             selectedIcon: const Icon(Icons.public),
             label: l.navMap,
           ),
+          if (widget.facts != null)
+            NavigationDestination(
+              icon: const Icon(Icons.lightbulb_outline),
+              selectedIcon: const Icon(Icons.lightbulb),
+              label: l.navFacts,
+            ),
           NavigationDestination(
             icon: const Icon(Icons.account_balance_wallet_outlined),
             selectedIcon: const Icon(Icons.account_balance_wallet),

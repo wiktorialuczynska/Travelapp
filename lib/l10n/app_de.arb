@@ -292,5 +292,18 @@
   "locServiceOff": "Die Standortdienste sind ausgeschaltet. Schalte sie ein und versuche es erneut.",
   "locOpenSettings": "Einstellungen öffnen",
   "locError": "Das Teilen konnte nicht geändert werden. Versuche es erneut.",
-  "locOnlyOpen": "Deine Position wird nur gesendet, solange die App geöffnet ist."
+  "locOnlyOpen": "Deine Position wird nur gesendet, solange die App geöffnet ist.",
+  "navFacts": "Wissen",
+  "factsTitle": "Wusstest du…",
+  "factsSubtitle": "Wissenswertes über Länder, die du besuchst und planst.",
+  "factsPickCountry": "Land wählen",
+  "factsSearch": "Land suchen",
+  "factsShuffle": "Zufälliges Land",
+  "factsOfTheDay": "Fakt des Tages",
+  "factsMore": "Mehr Wissenswertes",
+  "factsLoadError": "Das Wissenswerte konnte nicht geladen werden. Versuche es erneut.",
+  "factsDailyLimit": "Das heutige Limit für neue Länder ist erreicht. Komm morgen wieder.",
+  "factsNotAvailable": "Zu diesem Land gibt es noch nichts.",
+  "factsBusy": "Gerade gibt es zu viele Anfragen. Versuche es gleich noch einmal.",
+  "factsAiNote": "Das Wissenswerte schreibt ein KI-Modell auf Basis bekannter Quellen, daher kann es Fehler enthalten."
 }

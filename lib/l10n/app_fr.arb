@@ -237,5 +237,14 @@
   "invCopied": "Invitation copiée.",
   "invResend": "Renvoyer l’e-mail",
   "invOptionsTitle": "Invitation pour {nick}",
-  "close": "Fermer"
+  "close": "Fermer",
+  "exScanReceipt": "Scanner le ticket",
+  "exScanCamera": "Prendre une photo",
+  "exScanGallery": "Choisir dans la galerie",
+  "exScanning": "Lecture du ticket…",
+  "exScanCheck": "Vérifie les données avant d'enregistrer.",
+  "exScanNotReceipt": "Aucun ticket visible sur la photo. Essaie une photo plus nette.",
+  "exScanLimit": "Limite de scans du jour atteinte. Saisis la dépense à la main.",
+  "exScanError": "Impossible de lire le ticket. Saisis les données à la main.",
+  "exScanCurrency": "La devise du ticket ({currency}) n'est pas prise en charge. Saisis le montant à la main."
 }

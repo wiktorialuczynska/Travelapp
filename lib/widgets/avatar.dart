@@ -31,12 +31,18 @@ class Avatar extends StatelessWidget {
 typedef PickedPhoto = ({Uint8List bytes, String mimeType});
 
 /// Wybór zdjęcia z galerii, zmniejszonego do 512 px.
-Future<PickedPhoto?> pickPhotoFromGallery() async {
+Future<PickedPhoto?> pickPhotoFromGallery() => _pickPhoto(ImageSource.gallery, 512, 85);
+
+/// Zdjęcie paragonu z aparatu albo galerii, zmniejszone do 1600 px (dość, żeby odczytać drobny druk).
+Future<PickedPhoto?> pickReceiptPhoto({required bool camera}) =>
+    _pickPhoto(camera ? ImageSource.camera : ImageSource.gallery, 1600, 80);
+
+Future<PickedPhoto?> _pickPhoto(ImageSource source, double maxSize, int quality) async {
   final file = await ImagePicker().pickImage(
-    source: ImageSource.gallery,
-    maxWidth: 512,
-    maxHeight: 512,
-    imageQuality: 85,
+    source: source,
+    maxWidth: maxSize,
+    maxHeight: maxSize,
+    imageQuality: quality,
   );
   if (file == null) return null;
   final bytes = await file.readAsBytes();

@@ -237,5 +237,14 @@
   "invCopied": "Invitation copied.",
   "invResend": "Send the e-mail again",
   "invOptionsTitle": "Invitation for {nick}",
-  "close": "Close"
+  "close": "Close",
+  "exScanReceipt": "Scan receipt",
+  "exScanCamera": "Take photo",
+  "exScanGallery": "Choose from gallery",
+  "exScanning": "Reading receipt…",
+  "exScanCheck": "Check the details before saving.",
+  "exScanNotReceipt": "No receipt found in the photo. Try a clearer one.",
+  "exScanLimit": "You've reached today's scan limit. Enter the expense manually.",
+  "exScanError": "Couldn't read the receipt. Enter the details manually.",
+  "exScanCurrency": "The receipt currency ({currency}) isn't supported. Enter the amount manually."
 }

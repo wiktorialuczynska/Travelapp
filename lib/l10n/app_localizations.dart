@@ -1534,6 +1534,60 @@ abstract class L {
   /// In pl, this message translates to:
   /// **'Zamknij'**
   String get close;
+
+  /// No description provided for @exScanReceipt.
+  ///
+  /// In pl, this message translates to:
+  /// **'Skanuj paragon'**
+  String get exScanReceipt;
+
+  /// No description provided for @exScanCamera.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zrób zdjęcie'**
+  String get exScanCamera;
+
+  /// No description provided for @exScanGallery.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wybierz z galerii'**
+  String get exScanGallery;
+
+  /// No description provided for @exScanning.
+  ///
+  /// In pl, this message translates to:
+  /// **'Czytam paragon…'**
+  String get exScanning;
+
+  /// No description provided for @exScanCheck.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sprawdź odczytane dane przed zapisem.'**
+  String get exScanCheck;
+
+  /// No description provided for @exScanNotReceipt.
+  ///
+  /// In pl, this message translates to:
+  /// **'Na zdjęciu nie widać paragonu. Spróbuj wyraźniejszego zdjęcia.'**
+  String get exScanNotReceipt;
+
+  /// No description provided for @exScanLimit.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dzisiejszy limit skanów się skończył. Wpisz wydatek ręcznie.'**
+  String get exScanLimit;
+
+  /// No description provided for @exScanError.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się odczytać paragonu. Wpisz dane ręcznie.'**
+  String get exScanError;
+
+  /// No description provided for @exScanCurrency.
+  ///
+  /// In pl, this message translates to:
+  /// **'Waluta z paragonu ({currency}) nie jest obsługiwana. Wpisz kwotę ręcznie.'**
+  String exScanCurrency(String currency);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -112,6 +112,18 @@ Poczta idzie przez SMTP na porcie 465 (porty 25 i 587 są zablokowane w funkcjac
 
 Bez tych sekretów funkcja odpowiada `not_configured`, a aplikacja pokazuje zaproszenie do skopiowania i wysłania samemu. Przed betą przejdziemy na domenę i Resend.
 
+## 5d. Skan paragonów (funkcja `scan-receipt`)
+
+Przycisk „Skanuj paragon” w nowym wydatku robi zdjęcie (albo bierze je z galerii), a funkcja `scan-receipt`
+odczytuje tytuł, kwotę, walutę i kategorię. Człowiek sprawdza dane przed zapisem.
+
+- Działa na tych samych sekretach co planer: `PLANNER_PROVIDER`, `GEMINI_API_KEY` albo `ANTHROPIC_API_KEY`.
+  Nic nie trzeba dodawać. Model można zmienić sekretem `RECEIPT_MODEL`.
+- Zdjęcie trafia tylko do modelu AI i nie jest nigdzie zapisywane. Tabela `receipt_scans` liczy skany
+  (limit `SCAN_DAILY_LIMIT`, domyślnie 30 na dobę na osobę) i zużycie tokenów.
+- Darmowy Gemini tylko do testów: Google może czytać zdjęcia, a regulamin nie pozwala używać darmowego limitu
+  dla użytkowników z UE. Przed betą przełączyć na płatny model, jak w planerze.
+
 ## 6. Wersja w przeglądarce (testy na iPhonie bez Maca)
 
 Strona stoi na GitHub Pages w osobnym repo `podrozniczy-web` (tylko zbudowane pliki): https://wiktorialuczynska.github.io/podrozniczy-web/

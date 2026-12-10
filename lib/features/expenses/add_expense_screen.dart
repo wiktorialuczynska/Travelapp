@@ -7,14 +7,24 @@ import '../../data/money.dart';
 import '../../l10n/app_localizations.dart';
 import 'labels.dart';
 import '../../theme/app_tokens.dart';
+import '../../widgets/avatar.dart';
 
 /// Nowy wydatek albo poprawka zapisanego ([expense]): kwota (także w obcej walucie, z kursem EBC),
 /// kto płacił, podział po równo albo na części.
 class AddExpenseScreen extends StatefulWidget {
-  const AddExpenseScreen({super.key, required this.repository, required this.ledger, this.expense});
+  const AddExpenseScreen({
+    super.key,
+    required this.repository,
+    required this.ledger,
+    this.expense,
+    this.pickReceipt = pickReceiptPhoto,
+  });
 
   final ExpensesRepository repository;
   final TripLedger ledger;
+
+  /// Zdjęcie paragonu (aparat albo galeria); w testach podmieniane.
+  final Future<PickedPhoto?> Function({required bool camera}) pickReceipt;
 
   /// Wydatek do poprawienia; null przy nowym.
   final Expense? expense;
@@ -40,6 +50,10 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   ExpenseCategory _category = ExpenseCategory.other;
   bool _equal = true;
   bool _saving = false;
+  bool _scanning = false;
+
+  /// Zmienia się, gdy skan ustawi walutę: lista walut odświeża wtedy wybraną pozycję.
+  int _currencyReset = 0;
 
   @override
   void initState() {
@@ -121,6 +135,67 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
         _rateLoading = false;
         _rateFailed = true;
       });
+    }
+  }
+
+  /// Zdjęcie paragonu → AI wypełnia tytuł, kwotę, walutę i kategorię; człowiek sprawdza przed zapisem.
+  Future<void> _scanReceipt() async {
+    final l = L.of(context);
+    final camera = await showModalBottomSheet<bool>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              key: const Key('scan-camera'),
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: Text(l.exScanCamera),
+              onTap: () => Navigator.pop(context, true),
+            ),
+            ListTile(
+              key: const Key('scan-gallery'),
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(l.exScanGallery),
+              onTap: () => Navigator.pop(context, false),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (camera == null || !mounted) return;
+    final photo = await widget.pickReceipt(camera: camera);
+    if (photo == null || !mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    if (!allowedPhotoTypes.contains(photo.mimeType)) {
+      messenger.showSnackBar(SnackBar(content: Text(l.exScanError)));
+      return;
+    }
+    setState(() => _scanning = true);
+    try {
+      final scan = await widget.repository.scanReceipt(photo.bytes, photo.mimeType, language: l.localeName);
+      if (!mounted) return;
+      final supported = scan.currency == _tripCurrency || currencies.contains(scan.currency);
+      setState(() {
+        _scanning = false;
+        if (scan.title.isNotEmpty) _title.text = scan.title;
+        _category = scan.category;
+        if (supported) _amount.text = formatAmountInput(scan.amountMinor, scan.currency);
+      });
+      if (supported && scan.currency != _currency) {
+        _currencyReset++;
+        _pickCurrency(scan.currency);
+      }
+      messenger.showSnackBar(SnackBar(content: Text(supported ? l.exScanCheck : l.exScanCurrency(scan.currency))));
+    } on ReceiptScanException catch (e) {
+      if (!mounted) return;
+      setState(() => _scanning = false);
+      final text = switch (e.reason) {
+        ReceiptScanFailure.notReceipt => l.exScanNotReceipt,
+        ReceiptScanFailure.dailyLimit => l.exScanLimit,
+        ReceiptScanFailure.failed => l.exScanError,
+      };
+      messenger.showSnackBar(SnackBar(content: Text(text)));
     }
   }
 
@@ -206,6 +281,17 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.m),
         children: [
+          if (widget.expense == null) ...[
+            OutlinedButton.icon(
+              key: const Key('scan-receipt'),
+              onPressed: _scanning || _saving ? null : _scanReceipt,
+              icon: _scanning
+                  ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                  : const Icon(Icons.receipt_long_outlined),
+              label: Text(_scanning ? l.exScanning : l.exScanReceipt),
+            ),
+            const SizedBox(height: AppSpacing.m),
+          ],
           TextField(
             controller: _title,
             maxLength: 80,
@@ -227,6 +313,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
               ),
               const SizedBox(width: AppSpacing.s),
               SizedBox(
+                key: ValueKey(_currencyReset),
                 width: 112,
                 child: DropdownButtonFormField<String>(
                   key: const Key('expense-currency'),

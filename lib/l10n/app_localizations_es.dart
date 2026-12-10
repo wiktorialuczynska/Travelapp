@@ -837,4 +837,36 @@ class LEs extends L {
 
   @override
   String get close => 'Cerrar';
+
+  @override
+  String get exScanReceipt => 'Escanear ticket';
+
+  @override
+  String get exScanCamera => 'Hacer foto';
+
+  @override
+  String get exScanGallery => 'Elegir de la galería';
+
+  @override
+  String get exScanning => 'Leyendo el ticket…';
+
+  @override
+  String get exScanCheck => 'Revisa los datos antes de guardar.';
+
+  @override
+  String get exScanNotReceipt =>
+      'No se ve ningún ticket en la foto. Prueba con una más nítida.';
+
+  @override
+  String get exScanLimit =>
+      'Has alcanzado el límite de escaneos de hoy. Introduce el gasto a mano.';
+
+  @override
+  String get exScanError =>
+      'No se pudo leer el ticket. Introduce los datos a mano.';
+
+  @override
+  String exScanCurrency(String currency) {
+    return 'La moneda del ticket ($currency) no es compatible. Introduce el importe a mano.';
+  }
 }

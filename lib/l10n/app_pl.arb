@@ -516,5 +516,21 @@
       }
     }
   },
-  "close": "Zamknij"
+  "close": "Zamknij",
+  "exScanReceipt": "Skanuj paragon",
+  "exScanCamera": "Zrób zdjęcie",
+  "exScanGallery": "Wybierz z galerii",
+  "exScanning": "Czytam paragon…",
+  "exScanCheck": "Sprawdź odczytane dane przed zapisem.",
+  "exScanNotReceipt": "Na zdjęciu nie widać paragonu. Spróbuj wyraźniejszego zdjęcia.",
+  "exScanLimit": "Dzisiejszy limit skanów się skończył. Wpisz wydatek ręcznie.",
+  "exScanError": "Nie udało się odczytać paragonu. Wpisz dane ręcznie.",
+  "exScanCurrency": "Waluta z paragonu ({currency}) nie jest obsługiwana. Wpisz kwotę ręcznie.",
+  "@exScanCurrency": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  }
 }

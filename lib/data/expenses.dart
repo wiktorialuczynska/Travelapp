@@ -118,6 +118,48 @@ class FxQuote {
   final DateTime date;
 }
 
+/// Dane wydatku odczytane z paragonu; człowiek sprawdza je przed zapisem.
+class ReceiptScan {
+  const ReceiptScan({required this.title, required this.amountMinor, required this.currency, required this.category});
+
+  final String title;
+
+  /// Kwota w groszach (albo najmniejszych jednostkach) waluty z paragonu.
+  final int amountMinor;
+  final String currency;
+  final ExpenseCategory category;
+
+  /// Odpowiedź funkcji scan-receipt: kwota jako liczba w walucie paragonu.
+  factory ReceiptScan.fromJson(Map<String, dynamic> j) {
+    final currency = j['currency'] as String;
+    final factor = currencyDecimals(currency) == 0 ? 1 : 100;
+    return ReceiptScan(
+      title: (j['title'] as String?) ?? '',
+      amountMinor: ((j['total'] as num) * factor).round(),
+      currency: currency,
+      category: ExpenseCategory.fromDb(j['category'] as String?),
+    );
+  }
+}
+
+/// Dlaczego paragonu nie udało się odczytać.
+enum ReceiptScanFailure {
+  /// Na zdjęciu nie ma paragonu albo nie widać sumy.
+  notReceipt,
+
+  /// Wyczerpany dzienny limit skanów.
+  dailyLimit,
+
+  /// Inny błąd (sieć, AI, brak klucza).
+  failed,
+}
+
+class ReceiptScanException implements Exception {
+  const ReceiptScanException(this.reason);
+
+  final ReceiptScanFailure reason;
+}
+
 /// Wynik wysyłki maila z zaproszeniem.
 enum InviteDelivery {
   /// Mail wysłany.

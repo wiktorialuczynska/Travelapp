@@ -9,7 +9,10 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:podrozniczy/data/expenses.dart';
 import 'package:podrozniczy/data/expenses_repository.dart';
 import 'package:podrozniczy/data/money.dart';
+import 'package:podrozniczy/features/expenses/add_expense_screen.dart';
 import 'package:podrozniczy/features/expenses/expenses_screen.dart';
+
+import 'dart:typed_data';
 
 Expense expense(String paidBy, int amount, Map<String, int> shares) =>
     Expense(id: 'x', title: 'x', paidBy: paidBy, amountMinor: amount, shares: shares);
@@ -420,6 +423,86 @@ void main() {
       await tester.tap(find.text('Wyślij ponownie maila'));
       await tester.pumpAndSettle();
       expect(repo.sentInvites, hasLength(2));
+    });
+
+    group('skan paragonu', () {
+      Future<(InMemoryExpensesRepository, String)> openForm(WidgetTester tester, {String mime = 'image/jpeg'}) async {
+        final repo = InMemoryExpensesRepository();
+        final trip = await repo.createTrip('Lizbona', ['Ola']);
+        final ledger = await repo.ledger(trip.id);
+        bool? usedCamera;
+        await tester.pumpWidget(
+          testApp(
+            home: AddExpenseScreen(
+              repository: repo,
+              ledger: ledger,
+              pickReceipt: ({required bool camera}) async {
+                usedCamera = camera;
+                return (bytes: Uint8List.fromList([1, 2, 3]), mimeType: mime);
+              },
+            ),
+          ),
+        );
+        await tester.tap(find.byKey(const Key('scan-receipt')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('scan-camera')));
+        await tester.pumpAndSettle();
+        expect(usedCamera, isTrue);
+        return (repo, trip.id);
+      }
+
+      testWidgets('wypełnia tytuł, kwotę w euro z kursem i kategorię', (tester) async {
+        final (repo, tripId) = await openForm(tester);
+        expect(repo.scans, 1);
+        expect(find.text('Sprawdź odczytane dane przed zapisem.'), findsOneWidget);
+        expect(find.text('Pastéis de Belém'), findsOneWidget);
+        expect(tester.widget<TextField>(find.byKey(const Key('expense-amount'))).controller!.text, '12,60');
+        expect(find.text('Razem w walucie wyjazdu: 53,30\u00A0zł'), findsOneWidget);
+        expect(tester.widget<ChoiceChip>(find.widgetWithText(ChoiceChip, 'Jedzenie')).selected, isTrue);
+
+        await tester.pump(const Duration(seconds: 6)); // komunikat znika i nie zasłania przycisku
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(find.text('Zapisz wydatek'), 200, scrollable: find.byType(Scrollable).first);
+        await tester.tap(find.text('Zapisz wydatek'));
+        await tester.pumpAndSettle();
+        final e = (await repo.ledger(tripId)).expenses.single;
+        expect(e.original?.currency, 'EUR');
+        expect(e.original?.amountMinor, 1260);
+        expect(e.category, ExpenseCategory.food);
+      });
+
+      testWidgets('zdjęcie bez paragonu daje jasny komunikat', (tester) async {
+        final repo = InMemoryExpensesRepository()..demoScan = null;
+        final trip = await repo.createTrip('Lizbona', ['Ola']);
+        await tester.pumpWidget(
+          testApp(
+            home: AddExpenseScreen(
+              repository: repo,
+              ledger: await repo.ledger(trip.id),
+              pickReceipt: ({required bool camera}) async => (bytes: Uint8List(3), mimeType: 'image/png'),
+            ),
+          ),
+        );
+        await tester.tap(find.byKey(const Key('scan-receipt')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('scan-gallery')));
+        await tester.pumpAndSettle();
+        expect(find.text('Na zdjęciu nie widać paragonu. Spróbuj wyraźniejszego zdjęcia.'), findsOneWidget);
+        expect(tester.widget<TextField>(find.byKey(const Key('expense-amount'))).controller!.text, isEmpty);
+      });
+
+      testWidgets('nieobsługiwany plik nie idzie do AI', (tester) async {
+        final (repo, _) = await openForm(tester, mime: 'image/heic');
+        expect(repo.scans, 0);
+        expect(find.text('Nie udało się odczytać paragonu. Wpisz dane ręcznie.'), findsOneWidget);
+      });
+
+      test('odpowiedź funkcji: kwota w groszach, waluty bez groszy', () {
+        final eur = ReceiptScan.fromJson({'title': 'Bar', 'total': 12.6, 'currency': 'EUR', 'category': 'food'});
+        expect(eur.amountMinor, 1260);
+        final jpy = ReceiptScan.fromJson({'title': 'Ramen', 'total': 1200, 'currency': 'JPY', 'category': 'x'});
+        expect([jpy.amountMinor, jpy.category], [1200, ExpenseCategory.other]);
+      });
     });
   });
 }

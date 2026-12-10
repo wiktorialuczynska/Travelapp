@@ -873,4 +873,16 @@ class LFr extends L {
   String exScanCurrency(String currency) {
     return 'La devise du ticket ($currency) n\'est pas prise en charge. Saisis le montant à la main.';
   }
+
+  @override
+  String get loginOr => 'ou';
+
+  @override
+  String get continueApple => 'Continuer avec Apple';
+
+  @override
+  String get continueGoogle => 'Continuer avec Google';
+
+  @override
+  String get errSocial => 'Impossible d\'ouvrir la connexion. Réessaie.';
 }

@@ -865,4 +865,16 @@ class LIt extends L {
   String exScanCurrency(String currency) {
     return 'La valuta dello scontrino ($currency) non è supportata. Inserisci l\'importo a mano.';
   }
+
+  @override
+  String get loginOr => 'oppure';
+
+  @override
+  String get continueApple => 'Continua con Apple';
+
+  @override
+  String get continueGoogle => 'Continua con Google';
+
+  @override
+  String get errSocial => 'Impossibile aprire l\'accesso. Riprova.';
 }

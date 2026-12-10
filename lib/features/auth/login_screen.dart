@@ -30,6 +30,17 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _busy = false;
   String? _error;
 
+  /// Logowania Apple/Google włączone w Supabase (puste, dopóki nie są skonfigurowane).
+  Set<SocialProvider> _social = {};
+
+  @override
+  void initState() {
+    super.initState();
+    widget.auth.socialProviders().then((p) {
+      if (mounted) setState(() => _social = p);
+    });
+  }
+
   static final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
   static final _codePattern = RegExp(r'^\d{6,8}$');
 
@@ -133,6 +144,40 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!_checkCode(l) || !_checkPassword(l)) return;
     await _run(() => widget.auth.resetPassword(_email.text, _code.text, _password.text), l.errCode);
   }
+
+  Future<void> _signInWith(L l, SocialProvider p) => _run(() => widget.auth.signInWith(p), l.errSocial);
+
+  List<Widget> _socialButtons(L l, TextTheme t) => [
+    const SizedBox(height: AppSpacing.l),
+    Row(
+      children: [
+        const Expanded(child: Divider()),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s),
+          child: Text(l.loginOr, style: t.bodySmall),
+        ),
+        const Expanded(child: Divider()),
+      ],
+    ),
+    const SizedBox(height: AppSpacing.m),
+    if (_social.contains(SocialProvider.apple)) ...[
+      // Wygląd zgodny z zasadami Apple: czarny przycisk z logo.
+      FilledButton.icon(
+        key: const Key('login-apple'),
+        style: FilledButton.styleFrom(backgroundColor: Colors.black, foregroundColor: Colors.white),
+        onPressed: _busy ? null : () => _signInWith(l, SocialProvider.apple),
+        icon: const Icon(Icons.apple),
+        label: Text(l.continueApple),
+      ),
+      const SizedBox(height: AppSpacing.s),
+    ],
+    if (_social.contains(SocialProvider.google))
+      OutlinedButton(
+        key: const Key('login-google'),
+        onPressed: _busy ? null : () => _signInWith(l, SocialProvider.google),
+        child: Text(l.continueGoogle),
+      ),
+  ];
 
   void _askForCode(CodePurpose purpose) => setState(() {
     _step = _Step.enterCode;
@@ -255,6 +300,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ],
                 const SizedBox(height: AppSpacing.m),
                 ...actions,
+                if (_step == _Step.form && _social.isNotEmpty) ..._socialButtons(l, t),
                 const SizedBox(height: AppSpacing.l),
                 Center(
                   child: TextButton(

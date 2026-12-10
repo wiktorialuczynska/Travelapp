@@ -867,4 +867,16 @@ class LEn extends L {
   String exScanCurrency(String currency) {
     return 'The receipt currency ($currency) isn\'t supported. Enter the amount manually.';
   }
+
+  @override
+  String get loginOr => 'or';
+
+  @override
+  String get continueApple => 'Continue with Apple';
+
+  @override
+  String get continueGoogle => 'Continue with Google';
+
+  @override
+  String get errSocial => 'Couldn\'t open sign-in. Please try again.';
 }

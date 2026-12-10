@@ -532,5 +532,9 @@
         "type": "String"
       }
     }
-  }
+  },
+  "loginOr": "albo",
+  "continueApple": "Kontynuuj z Apple",
+  "continueGoogle": "Kontynuuj z Google",
+  "errSocial": "Nie udało się otworzyć logowania. Spróbuj ponownie."
 }

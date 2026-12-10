@@ -869,4 +869,17 @@ class LEs extends L {
   String exScanCurrency(String currency) {
     return 'La moneda del ticket ($currency) no es compatible. Introduce el importe a mano.';
   }
+
+  @override
+  String get loginOr => 'o';
+
+  @override
+  String get continueApple => 'Continuar con Apple';
+
+  @override
+  String get continueGoogle => 'Continuar con Google';
+
+  @override
+  String get errSocial =>
+      'No se pudo abrir el inicio de sesión. Inténtalo de nuevo.';
 }

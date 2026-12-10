@@ -874,4 +874,17 @@ class LDe extends L {
   String exScanCurrency(String currency) {
     return 'Die Währung des Belegs ($currency) wird nicht unterstützt. Gib den Betrag manuell ein.';
   }
+
+  @override
+  String get loginOr => 'oder';
+
+  @override
+  String get continueApple => 'Weiter mit Apple';
+
+  @override
+  String get continueGoogle => 'Weiter mit Google';
+
+  @override
+  String get errSocial =>
+      'Die Anmeldung konnte nicht geöffnet werden. Versuche es erneut.';
 }

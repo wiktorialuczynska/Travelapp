@@ -246,5 +246,9 @@
   "exScanNotReceipt": "Auf dem Foto ist kein Beleg zu erkennen. Versuche ein schärferes Foto.",
   "exScanLimit": "Das heutige Scan-Limit ist erreicht. Gib die Ausgabe manuell ein.",
   "exScanError": "Der Beleg konnte nicht gelesen werden. Gib die Angaben manuell ein.",
-  "exScanCurrency": "Die Währung des Belegs ({currency}) wird nicht unterstützt. Gib den Betrag manuell ein."
+  "exScanCurrency": "Die Währung des Belegs ({currency}) wird nicht unterstützt. Gib den Betrag manuell ein.",
+  "loginOr": "oder",
+  "continueApple": "Weiter mit Apple",
+  "continueGoogle": "Weiter mit Google",
+  "errSocial": "Die Anmeldung konnte nicht geöffnet werden. Versuche es erneut."
 }

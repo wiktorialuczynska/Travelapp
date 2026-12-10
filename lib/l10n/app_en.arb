@@ -246,5 +246,9 @@
   "exScanNotReceipt": "No receipt found in the photo. Try a clearer one.",
   "exScanLimit": "You've reached today's scan limit. Enter the expense manually.",
   "exScanError": "Couldn't read the receipt. Enter the details manually.",
-  "exScanCurrency": "The receipt currency ({currency}) isn't supported. Enter the amount manually."
+  "exScanCurrency": "The receipt currency ({currency}) isn't supported. Enter the amount manually.",
+  "loginOr": "or",
+  "continueApple": "Continue with Apple",
+  "continueGoogle": "Continue with Google",
+  "errSocial": "Couldn't open sign-in. Please try again."
 }

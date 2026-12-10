@@ -33,6 +33,24 @@ void main() {
       expect(parseAmount('abc'), isNull);
       expect(parseAmount(''), isNull);
     });
+
+    test('waluty bez groszy i przeliczanie kursem', () {
+      expect(formatMinor(150000, 'JPY'), '150 000 JPY');
+      expect(parseAmount('1500', 'JPY'), 1500);
+      expect(parseAmount('1500,5', 'JPY'), isNull);
+      expect(parseAmount('19,2', 'EUR'), 1920);
+      // 19,20 EUR po 4,2311 = 81,24 zł; 1500 JPY po 0,0252 = 37,80 zł; 100 zł po 39,6825 = 3968 JPY.
+      expect(convertMinor(1920, from: 'EUR', to: 'PLN', rate: 4.2311), 8124);
+      expect(convertMinor(1500, from: 'JPY', to: 'PLN', rate: 0.0252), 3780);
+      expect(convertMinor(10000, from: 'PLN', to: 'JPY', rate: 39.6825), 3968);
+      expect(convertMinor(500, from: 'PLN', to: 'PLN', rate: 2), 500);
+      expect(parseRate('4,2311'), 4.2311);
+      expect(parseRate('0'), isNull);
+      expect(parseRate('abc'), isNull);
+      expect(formatRate(4.2311), '4,2311');
+      expect(formatRate(4.5), '4,5');
+      expect(formatRate(0.025212), '0,02521');
+    });
   });
 
   group('rozliczenia', () {
@@ -210,6 +228,78 @@ void main() {
       expect(ledger.expenses.single.shares.values.toList(), [3000, 7000]);
       expect(find.text('Do oddania łącznie'), findsNothing);
       expect(find.text('Dostaniesz łącznie'), findsOneWidget);
+    });
+
+    testWidgets('wydatek w euro przeliczony kursem EBC', (tester) async {
+      final repo = InMemoryExpensesRepository();
+      final trip = await repo.createTrip('Rzym', ['Ola']);
+      await pumpApp(tester, repo);
+      await tester.tap(find.text(trip.name));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Dodaj wydatek'));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.widgetWithText(TextField, 'Na co?'), 'Muzeum');
+      await tester.enterText(find.byKey(const Key('expense-amount')), '20');
+      await tester.tap(find.byKey(const Key('expense-currency')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('EUR').last);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Kurs EBC z'), findsOneWidget);
+      expect(find.text('Razem w walucie wyjazdu: 84,60 zł'), findsOneWidget);
+
+      // Kurs z karty zamiast EBC.
+      await tester.enterText(find.byKey(const Key('expense-rate')), '4,3');
+      await tester.pump();
+      expect(find.text('Razem w walucie wyjazdu: 86,00 zł'), findsOneWidget);
+      await tester.tap(find.text('Zapisz wydatek'));
+      await tester.pumpAndSettle();
+
+      final e = (await repo.ledger(trip.id)).expenses.single;
+      expect(e.amountMinor, 8600);
+      expect(e.original?.amountMinor, 2000);
+      expect(e.original?.currency, 'EUR');
+      expect(e.original?.rate, 4.3);
+      expect(find.text('86,00 zł'), findsOneWidget);
+      expect(find.text('20,00 EUR'), findsOneWidget);
+    });
+
+    testWidgets('bez kursu z sieci można go wpisać ręcznie', (tester) async {
+      final repo = InMemoryExpensesRepository();
+      final trip = await repo.createTrip('Oslo', ['Ola']);
+      await pumpApp(tester, repo);
+      await tester.tap(find.text(trip.name));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Dodaj wydatek'));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.widgetWithText(TextField, 'Na co?'), 'Prom');
+      await tester.enterText(find.byKey(const Key('expense-amount')), '100');
+      await tester.tap(find.byKey(const Key('expense-currency')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('NOK').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Nie udało się pobrać kursu. Wpisz go ręcznie.'), findsOneWidget);
+      expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Zapisz wydatek')).onPressed, isNull);
+
+      await tester.enterText(find.byKey(const Key('expense-rate')), '0,36');
+      await tester.pump();
+      expect(find.text('Razem w walucie wyjazdu: 36,00 zł'), findsOneWidget);
+    });
+
+    testWidgets('wyjazd w euro', (tester) async {
+      final repo = InMemoryExpensesRepository();
+      await pumpApp(tester, repo);
+      await tester.tap(find.text('Nowy wyjazd'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.widgetWithText(TextField, 'Nazwa'), 'Paryż');
+      await tester.tap(find.byKey(const Key('trip-currency')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('EUR').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Utwórz wyjazd'));
+      await tester.pumpAndSettle();
+      expect((await repo.trips()).single.currency, 'EUR');
     });
   });
 }

@@ -1284,6 +1284,48 @@ abstract class L {
   /// In pl, this message translates to:
   /// **'Uczestnicy'**
   String get membersTitle;
+
+  /// No description provided for @exCurrency.
+  ///
+  /// In pl, this message translates to:
+  /// **'Waluta'**
+  String get exCurrency;
+
+  /// No description provided for @exTripCurrency.
+  ///
+  /// In pl, this message translates to:
+  /// **'Waluta wyjazdu'**
+  String get exTripCurrency;
+
+  /// No description provided for @exTripCurrencyHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'W niej liczymy, kto komu ile oddaje.'**
+  String get exTripCurrencyHint;
+
+  /// No description provided for @exRateLoading.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pobieram kurs…'**
+  String get exRateLoading;
+
+  /// No description provided for @exRateSource.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kurs EBC z {date}. Możesz go zmienić, np. na kurs z karty.'**
+  String exRateSource(String date);
+
+  /// No description provided for @exRateError.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się pobrać kursu. Wpisz go ręcznie.'**
+  String get exRateError;
+
+  /// No description provided for @exConverted.
+  ///
+  /// In pl, this message translates to:
+  /// **'Razem w walucie wyjazdu: {amount}'**
+  String exConverted(String amount);
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

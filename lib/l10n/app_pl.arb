@@ -394,5 +394,26 @@
   },
   "invJoin": "Dołącz",
   "invDecline": "Odrzuć",
-  "membersTitle": "Uczestnicy"
+  "membersTitle": "Uczestnicy",
+  "exCurrency": "Waluta",
+  "exTripCurrency": "Waluta wyjazdu",
+  "exTripCurrencyHint": "W niej liczymy, kto komu ile oddaje.",
+  "exRateLoading": "Pobieram kurs…",
+  "exRateSource": "Kurs EBC z {date}. Możesz go zmienić, np. na kurs z karty.",
+  "@exRateSource": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "exRateError": "Nie udało się pobrać kursu. Wpisz go ręcznie.",
+  "exConverted": "Razem w walucie wyjazdu: {amount}",
+  "@exConverted": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

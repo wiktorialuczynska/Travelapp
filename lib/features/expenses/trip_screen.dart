@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/expenses.dart';
 import '../../data/expenses_repository.dart';
+import '../../data/money.dart';
 import '../../l10n/app_localizations.dart';
 import 'labels.dart';
 import '../../theme/app_tokens.dart';
@@ -199,7 +200,15 @@ class _TripScreenState extends State<TripScreen> {
                     ),
                 style: t.bodySmall,
               ),
-              trailing: Text(ledger.format(e.amountMinor), style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w700)),
+              trailing: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(ledger.format(e.amountMinor), style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w700)),
+                  if (e.original case final o?)
+                    Text(formatMinor(o.amountMinor, o.currency), style: t.bodySmall?.copyWith(color: AppColors.muted)),
+                ],
+              ),
             ),
           ),
       ],

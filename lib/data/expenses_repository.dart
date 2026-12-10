@@ -29,9 +29,13 @@ abstract class ExpensesRepository {
     required int amountMinor,
     required Map<String, int> shares,
     ExpenseCategory category = ExpenseCategory.other,
+    ForeignAmount? original,
   });
 
   Future<void> deleteExpense(String tripId, String expenseId);
+
+  /// Kurs EBC: ile [to] kosztuje 1 [from] w dniu [day] (domyślnie dziś).
+  Future<FxQuote> fxRate(String from, String to, {DateTime? day});
 
   Future<void> addSettlement(String tripId, Transfer transfer);
 }
@@ -149,6 +153,7 @@ class InMemoryExpensesRepository implements ExpensesRepository {
     required int amountMinor,
     required Map<String, int> shares,
     ExpenseCategory category = ExpenseCategory.other,
+    ForeignAmount? original,
   }) async {
     checkShares(amountMinor, shares);
     _expenses[tripId]!.add(
@@ -160,8 +165,23 @@ class InMemoryExpensesRepository implements ExpensesRepository {
         shares: shares,
         category: category,
         equalSplit: looksEqual(shares),
+        original: original,
       ),
     );
+  }
+
+  /// Przykładowe kursy do trybu demo (ile złotych za jednostkę).
+  static const demoRatesPln = {
+    'PLN': 1.0, 'EUR': 4.23, 'USD': 3.87, 'GBP': 4.98, 'CHF': 4.52, 'CZK': 0.171, 'HUF': 0.0108, //
+    'JPY': 0.0252, 'THB': 0.113, 'TRY': 0.094,
+  };
+
+  @override
+  Future<FxQuote> fxRate(String from, String to, {DateTime? day}) async {
+    final a = demoRatesPln[from], b = demoRatesPln[to];
+    if (a == null || b == null) throw StateError('fx_unavailable');
+    final d = day ?? DateTime.now();
+    return FxQuote(a / b, DateTime(d.year, d.month, d.day));
   }
 
   @override
@@ -214,7 +234,10 @@ class SupabaseExpensesRepository implements ExpensesRepository {
           .order('created_at'),
       _client
           .from('expenses')
-          .select('id, title, paid_by, amount_minor, category, expense_shares(member_id, amount_minor)')
+          .select(
+            'id, title, paid_by, amount_minor, category, original_amount_minor, original_currency, fx_rate, '
+            'expense_shares(member_id, amount_minor)',
+          )
           .eq('trip_id', tripId)
           .order('spent_on', ascending: false)
           .order('created_at', ascending: false),
@@ -257,6 +280,13 @@ class SupabaseExpensesRepository implements ExpensesRepository {
               shares: shares,
               category: ExpenseCategory.fromDb(e['category'] as String?),
               equalSplit: looksEqual(shares),
+              original: e['original_currency'] == null
+                  ? null
+                  : ForeignAmount(
+                      amountMinor: (e['original_amount_minor'] as num).toInt(),
+                      currency: e['original_currency'] as String,
+                      rate: (e['fx_rate'] as num).toDouble(),
+                    ),
             );
           }(),
       ],
@@ -317,10 +347,11 @@ class SupabaseExpensesRepository implements ExpensesRepository {
     required int amountMinor,
     required Map<String, int> shares,
     ExpenseCategory category = ExpenseCategory.other,
+    ForeignAmount? original,
   }) async {
     checkShares(amountMinor, shares);
     await _client.rpc(
-      'add_expense',
+      'add_trip_expense',
       params: {
         'p_trip': tripId,
         'p_title': title.trim(),
@@ -331,8 +362,21 @@ class SupabaseExpensesRepository implements ExpensesRepository {
         'p_shares': [
           for (final e in shares.entries) {'member_id': e.key, 'amount_minor': e.value},
         ],
+        if (original != null) ...{
+          'p_original_amount_minor': original.amountMinor,
+          'p_original_currency': original.currency,
+          'p_fx_rate': original.rate,
+        },
       },
     );
+  }
+
+  @override
+  Future<FxQuote> fxRate(String from, String to, {DateTime? day}) async {
+    final d = day ?? DateTime.now();
+    final res = await _client.functions.invoke('fx-rate', body: {'from': from, 'to': to, 'day': _isoDay(d)});
+    final data = res.data as Map<String, dynamic>;
+    return FxQuote((data['rate'] as num).toDouble(), DateTime.parse(data['rateDate'] as String));
   }
 
   @override
@@ -351,6 +395,9 @@ class SupabaseExpensesRepository implements ExpensesRepository {
 }
 
 /// Suma części musi równać się kwocie.
+String _isoDay(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
 void checkShares(int amountMinor, Map<String, int> shares) {
   if (amountMinor <= 0) throw ArgumentError('Kwota musi być większa od zera');
   if (shares.isEmpty) throw ArgumentError('Wybierz, między kogo dzielimy');

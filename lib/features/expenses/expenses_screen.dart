@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/expenses.dart';
 import '../../data/expenses_repository.dart';
+import '../../data/money.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_tokens.dart';
 import 'trip_screen.dart';
@@ -141,6 +142,7 @@ class NewTripSheet extends StatefulWidget {
 class _NewTripSheetState extends State<NewTripSheet> {
   final _name = TextEditingController();
   final _guests = TextEditingController();
+  String _currency = 'PLN';
   bool _saving = false;
 
   @override
@@ -154,7 +156,7 @@ class _NewTripSheetState extends State<NewTripSheet> {
     setState(() => _saving = true);
     try {
       final guests = parseNames(_guests.text);
-      final trip = await widget.repository.createTrip(_name.text, guests);
+      final trip = await widget.repository.createTrip(_name.text, guests, currency: _currency);
       if (mounted) Navigator.of(context).pop(trip);
     } catch (_) {
       if (!mounted) return;
@@ -191,6 +193,17 @@ class _NewTripSheetState extends State<NewTripSheet> {
             controller: _guests,
             textCapitalization: TextCapitalization.words,
             decoration: InputDecoration(labelText: L.of(context).exWhoGoes, hintText: L.of(context).exWhoGoesHint),
+          ),
+          const SizedBox(height: AppSpacing.m),
+          DropdownButtonFormField<String>(
+            key: const Key('trip-currency'),
+            initialValue: _currency,
+            decoration: InputDecoration(
+              labelText: L.of(context).exTripCurrency,
+              helperText: L.of(context).exTripCurrencyHint,
+            ),
+            items: [for (final c in currencies) DropdownMenuItem(value: c, child: Text(c))],
+            onChanged: (c) => setState(() => _currency = c ?? _currency),
           ),
           const SizedBox(height: AppSpacing.m),
           FilledButton(

@@ -692,4 +692,29 @@ class LPl extends L {
 
   @override
   String get membersTitle => 'Uczestnicy';
+
+  @override
+  String get exCurrency => 'Waluta';
+
+  @override
+  String get exTripCurrency => 'Waluta wyjazdu';
+
+  @override
+  String get exTripCurrencyHint => 'W niej liczymy, kto komu ile oddaje.';
+
+  @override
+  String get exRateLoading => 'Pobieram kurs…';
+
+  @override
+  String exRateSource(String date) {
+    return 'Kurs EBC z $date. Możesz go zmienić, np. na kurs z karty.';
+  }
+
+  @override
+  String get exRateError => 'Nie udało się pobrać kursu. Wpisz go ręcznie.';
+
+  @override
+  String exConverted(String amount) {
+    return 'Razem w walucie wyjazdu: $amount';
+  }
 }

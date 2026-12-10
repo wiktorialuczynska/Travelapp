@@ -82,6 +82,14 @@ Bez klucza aplikacja pokazuje komunikat „Planer AI nie jest jeszcze włączony
 
 Wdrożenie po zmianach w kodzie funkcji: `supabase functions deploy plan-trip`. Testy funkcji: `deno test --allow-env` w katalogu funkcji.
 
+## 5a. Kursy walut (funkcja `fx-rate`)
+
+Wydatki można wpisać w innej walucie niż waluta wyjazdu. Aplikacja pyta funkcję `supabase/functions/fx-rate` o kurs Europejskiego Banku Centralnego (przez darmowe frankfurter.dev, bez klucza i bez sekretów). Kursy z poprzednich dni zapisujemy w tabeli `fx_rates`, żeby nie pytać drugi raz. Przy wydatku zapisujemy kwotę oryginalną, walutę i kurs (`expenses.original_amount_minor`, `original_currency`, `fx_rate`), a salda liczymy w walucie wyjazdu. Kurs można poprawić ręcznie, np. na kurs z wyciągu karty.
+
+Wydatek zapisuje RPC `add_trip_expense`. Stara `add_expense` zostaje na razie dla wcześniejszej wersji aplikacji; usuniemy ją, gdy wszyscy będą na nowej.
+
+Wdrożenie: `supabase functions deploy fx-rate`.
+
 ## 6. Wersja w przeglądarce (testy na iPhonie bez Maca)
 
 Strona stoi na GitHub Pages w osobnym repo `podrozniczy-web` (tylko zbudowane pliki): https://wiktorialuczynska.github.io/podrozniczy-web/

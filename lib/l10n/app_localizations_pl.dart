@@ -796,4 +796,43 @@ class LPl extends L {
 
   @override
   String get deleteDone => 'Konto zostało usunięte.';
+
+  @override
+  String invMailed(String email) {
+    return 'Wysłaliśmy zaproszenie na $email.';
+  }
+
+  @override
+  String get invTooSoon =>
+      'Zaproszenie do tej osoby wyszło przed chwilą. Spróbuj za kilka minut.';
+
+  @override
+  String get invShareTitle => 'Wyślij zaproszenie sam';
+
+  @override
+  String invShareBody(String email) {
+    return 'Nie udało się wysłać maila automatycznie. Skopiuj zaproszenie i wyślij je $email, np. SMS-em albo na Messengerze.';
+  }
+
+  @override
+  String invShareText(String trip, String nick, String email, String url) {
+    return 'Zapraszam Cię na wyjazd „$trip” w Podróżniczym! Twój nick: $nick. Zaloguj się adresem $email tutaj: $url i dołącz jednym kliknięciem.';
+  }
+
+  @override
+  String get invCopy => 'Kopiuj zaproszenie';
+
+  @override
+  String get invCopied => 'Skopiowano zaproszenie.';
+
+  @override
+  String get invResend => 'Wyślij ponownie maila';
+
+  @override
+  String invOptionsTitle(String nick) {
+    return 'Zaproszenie dla $nick';
+  }
+
+  @override
+  String get close => 'Zamknij';
 }

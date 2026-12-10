@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../config/links.dart';
 
 import '../../data/expenses.dart';
 import '../../data/expenses_repository.dart';
@@ -100,14 +103,72 @@ class _TripScreenState extends State<TripScreen> {
       return;
     }
     try {
-      await widget.repository.inviteMember(ledger.trip.id, email: result.email, nickname: result.name);
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.invSent(result.email))));
+      final memberId = await widget.repository.inviteMember(ledger.trip.id, email: result.email, nickname: result.name);
+      await _load();
+      if (!mounted) return;
+      await _sendInvite(ledger.trip, memberId, nickname: result.name.trim(), email: result.email.trim().toLowerCase());
+      return;
     } on StateError {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.invAlready)));
     } catch (_) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.trAddPersonError)));
     }
     await _load();
+  }
+
+  void _toast(String text) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+
+  /// Wysyła maila z zaproszeniem; gdy się nie da, pokazuje zaproszenie do skopiowania.
+  Future<void> _sendInvite(Trip trip, String memberId, {required String nickname, required String email}) async {
+    final l = L.of(context);
+    final language = Localizations.localeOf(context).languageCode;
+    final result = await widget.repository.sendInvite(trip.id, memberId, language: language);
+    if (!mounted) return;
+    switch (result) {
+      case InviteDelivery.sent:
+        _toast(l.invMailed(email));
+      case InviteDelivery.tooSoon:
+        _toast(l.invTooSoon);
+      case InviteDelivery.notConfigured || InviteDelivery.failed:
+        await showDialog<void>(
+          context: context,
+          builder: (_) => InviteShareDialog(trip: trip, nickname: nickname, email: email),
+        );
+    }
+  }
+
+  /// Opcje dla osoby, która jeszcze nie dołączyła: ponowny mail albo zaproszenie do skopiowania.
+  Future<void> _invitedOptions(TripLedger ledger, Member m) async {
+    final l = L.of(context);
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      builder: (context) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(title: Text(l.invOptionsTitle(m.name)), subtitle: Text(m.invitedEmail ?? '')),
+            ListTile(
+              leading: const Icon(Icons.mail_outline),
+              title: Text(l.invResend),
+              onTap: () => Navigator.pop(context, 'resend'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.copy),
+              title: Text(l.invCopy),
+              onTap: () => Navigator.pop(context, 'copy'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || choice == null) return;
+    final email = m.invitedEmail ?? '';
+    if (choice == 'resend') {
+      await _sendInvite(ledger.trip, m.id, nickname: m.name, email: email);
+    } else {
+      await Clipboard.setData(ClipboardData(text: inviteShareText(l, ledger.trip, m.name, email)));
+      if (mounted) _toast(l.invCopied);
+    }
   }
 
   Future<void> _delete(TripLedger ledger, Expense e) =>
@@ -153,7 +214,7 @@ class _TripScreenState extends State<TripScreen> {
       children: [
         Text(L.of(context).trSummary(ledger.members.length, ledger.format(ledger.totalMinor)), style: t.bodySmall),
         const SizedBox(height: AppSpacing.s),
-        MembersRow(members: ledger.members),
+        MembersRow(members: ledger.members, onInvitedTap: (m) => _invitedOptions(ledger, m)),
         const SizedBox(height: AppSpacing.s),
         BalanceCard(ledger: ledger),
         const SizedBox(height: AppSpacing.s),
@@ -261,9 +322,12 @@ class BalanceCard extends StatelessWidget {
 
 /// Uczestnicy wyjazdu: zdjęcia albo inicjały, zaproszeni z dopiskiem.
 class MembersRow extends StatelessWidget {
-  const MembersRow({super.key, required this.members});
+  const MembersRow({super.key, required this.members, this.onInvitedTap});
 
   final List<Member> members;
+
+  /// Stuknięcie w osobę, która jeszcze nie dołączyła.
+  final ValueChanged<Member>? onInvitedTap;
 
   @override
   Widget build(BuildContext context) {
@@ -277,29 +341,34 @@ class MembersRow extends StatelessWidget {
           for (final m in members)
             Padding(
               padding: const EdgeInsets.only(right: AppSpacing.m),
-              child: SizedBox(
-                width: 64,
-                child: Column(
-                  children: [
-                    Opacity(
-                      opacity: m.isInvited ? 0.5 : 1,
-                      child: Avatar(url: m.avatarUrl, name: memberName(l, m), radius: 22),
-                    ),
-                    const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      memberName(l, m),
-                      style: t.bodySmall?.copyWith(color: t.bodyMedium?.color),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    if (m.isInvited)
-                      Text(
-                        l.invPending,
-                        style: t.bodySmall?.copyWith(fontSize: 10),
-                        maxLines: 2,
-                        textAlign: TextAlign.center,
+              child: InkWell(
+                key: ValueKey('member-${m.id}'),
+                borderRadius: BorderRadius.circular(AppRadius.field),
+                onTap: m.isInvited && onInvitedTap != null ? () => onInvitedTap!(m) : null,
+                child: SizedBox(
+                  width: 64,
+                  child: Column(
+                    children: [
+                      Opacity(
+                        opacity: m.isInvited ? 0.5 : 1,
+                        child: Avatar(url: m.avatarUrl, name: memberName(l, m), radius: 22),
                       ),
-                  ],
+                      const SizedBox(height: AppSpacing.xs),
+                      Text(
+                        memberName(l, m),
+                        style: t.bodySmall?.copyWith(color: t.bodyMedium?.color),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      if (m.isInvited)
+                        Text(
+                          l.invPending,
+                          style: t.bodySmall?.copyWith(fontSize: 10),
+                          maxLines: 2,
+                          textAlign: TextAlign.center,
+                        ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -488,6 +557,54 @@ class _BudgetDialogState extends State<BudgetDialog> {
         FilledButton(
           onPressed: value == null || value <= 0 ? null : () => Navigator.pop(context, (budget: value)),
           child: Text(l.budSave),
+        ),
+      ],
+    );
+  }
+}
+
+/// Tekst zaproszenia do wysłania samemu (SMS, komunikator).
+String inviteShareText(L l, Trip trip, String nickname, String email) =>
+    l.invShareText(trip.name, nickname, email, appUrl);
+
+/// Okno z zaproszeniem do skopiowania, gdy mail nie wyszedł automatycznie.
+class InviteShareDialog extends StatelessWidget {
+  const InviteShareDialog({super.key, required this.trip, required this.nickname, required this.email});
+
+  final Trip trip;
+  final String nickname;
+  final String email;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final text = inviteShareText(l, trip, nickname, email);
+    return AlertDialog(
+      title: Text(l.invShareTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l.invShareBody(email)),
+          const SizedBox(height: AppSpacing.m),
+          Container(
+            padding: const EdgeInsets.all(AppSpacing.s),
+            decoration: BoxDecoration(color: AppColors.line, borderRadius: BorderRadius.circular(AppRadius.field)),
+            child: SelectableText(text),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(l.close)),
+        FilledButton.icon(
+          onPressed: () async {
+            await Clipboard.setData(ClipboardData(text: text));
+            if (!context.mounted) return;
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.invCopied)));
+            Navigator.pop(context);
+          },
+          icon: const Icon(Icons.copy),
+          label: Text(l.invCopy),
         ),
       ],
     );

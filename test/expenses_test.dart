@@ -143,6 +143,11 @@ void main() {
       await tester.enterText(find.byKey(const Key('member-email')), 'Basia@Example.com');
       await tester.tap(find.text('Dodaj'));
       await tester.pumpAndSettle();
+      // W demo poczty nie ma: aplikacja proponuje wysłać zaproszenie samemu.
+      expect(find.text('Wyślij zaproszenie sam'), findsOneWidget);
+      expect(find.textContaining('Twój nick: Basia. Zaloguj się adresem basia@example.com'), findsOneWidget);
+      await tester.tap(find.text('Zamknij'));
+      await tester.pumpAndSettle();
       expect(find.text('Basia'), findsWidgets);
       expect(find.text('czeka na dołączenie'), findsOneWidget);
       final ledger = await repo.ledger('lizbona');
@@ -393,6 +398,28 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('budget-set')), findsOneWidget);
       expect((await repo.trips()).single.budgetMinor, isNull);
+    });
+
+    testWidgets('mail z zaproszeniem: wysłany, a potem ponownie z listy osób', (tester) async {
+      final repo = InMemoryExpensesRepository(demo: true)..inviteDelivery = InviteDelivery.sent;
+      await pumpApp(tester, repo);
+      await tester.tap(find.text('Lizbona'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Dodaj osobę'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('member-name')), 'Basia');
+      await tester.enterText(find.byKey(const Key('member-email')), 'basia@example.com');
+      await tester.tap(find.text('Dodaj'));
+      await tester.pumpAndSettle();
+      expect(find.text('Wysłaliśmy zaproszenie na basia@example.com.'), findsOneWidget);
+      expect(repo.sentInvites, hasLength(1));
+
+      await tester.tap(find.text('czeka na dołączenie'));
+      await tester.pumpAndSettle();
+      expect(find.text('Zaproszenie dla Basia'), findsOneWidget);
+      await tester.tap(find.text('Wyślij ponownie maila'));
+      await tester.pumpAndSettle();
+      expect(repo.sentInvites, hasLength(2));
     });
   });
 }

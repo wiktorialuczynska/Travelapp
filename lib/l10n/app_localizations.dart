@@ -1464,6 +1464,66 @@ abstract class L {
   /// In pl, this message translates to:
   /// **'Konto zostało usunięte.'**
   String get deleteDone;
+
+  /// No description provided for @invMailed.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wysłaliśmy zaproszenie na {email}.'**
+  String invMailed(String email);
+
+  /// No description provided for @invTooSoon.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaproszenie do tej osoby wyszło przed chwilą. Spróbuj za kilka minut.'**
+  String get invTooSoon;
+
+  /// No description provided for @invShareTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyślij zaproszenie sam'**
+  String get invShareTitle;
+
+  /// No description provided for @invShareBody.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się wysłać maila automatycznie. Skopiuj zaproszenie i wyślij je {email}, np. SMS-em albo na Messengerze.'**
+  String invShareBody(String email);
+
+  /// No description provided for @invShareText.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapraszam Cię na wyjazd „{trip}” w Podróżniczym! Twój nick: {nick}. Zaloguj się adresem {email} tutaj: {url} i dołącz jednym kliknięciem.'**
+  String invShareText(String trip, String nick, String email, String url);
+
+  /// No description provided for @invCopy.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kopiuj zaproszenie'**
+  String get invCopy;
+
+  /// No description provided for @invCopied.
+  ///
+  /// In pl, this message translates to:
+  /// **'Skopiowano zaproszenie.'**
+  String get invCopied;
+
+  /// No description provided for @invResend.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wyślij ponownie maila'**
+  String get invResend;
+
+  /// No description provided for @invOptionsTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaproszenie dla {nick}'**
+  String invOptionsTitle(String nick);
+
+  /// No description provided for @close.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zamknij'**
+  String get close;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

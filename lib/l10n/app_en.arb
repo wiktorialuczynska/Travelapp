@@ -227,5 +227,15 @@
   "deleteTypeHint": "Type {word} to confirm",
   "deleteConfirm": "Delete for good",
   "deleteError": "Could not delete the account. Try again.",
-  "deleteDone": "Your account has been deleted."
+  "deleteDone": "Your account has been deleted.",
+  "invMailed": "We sent an invitation to {email}.",
+  "invTooSoon": "An invitation to this person went out a moment ago. Try again in a few minutes.",
+  "invShareTitle": "Send the invitation yourself",
+  "invShareBody": "We couldn't send the e-mail automatically. Copy the invitation and send it to {email}, e.g. by text message.",
+  "invShareText": "Join my trip “{trip}” on Podróżniczy! Your nickname: {nick}. Sign in with {email} here: {url} and join with one tap.",
+  "invCopy": "Copy invitation",
+  "invCopied": "Invitation copied.",
+  "invResend": "Send the e-mail again",
+  "invOptionsTitle": "Invitation for {nick}",
+  "close": "Close"
 }

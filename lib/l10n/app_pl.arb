@@ -469,5 +469,52 @@
   },
   "deleteConfirm": "Usuń na zawsze",
   "deleteError": "Nie udało się usunąć konta. Spróbuj ponownie.",
-  "deleteDone": "Konto zostało usunięte."
+  "deleteDone": "Konto zostało usunięte.",
+  "invMailed": "Wysłaliśmy zaproszenie na {email}.",
+  "@invMailed": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "invTooSoon": "Zaproszenie do tej osoby wyszło przed chwilą. Spróbuj za kilka minut.",
+  "invShareTitle": "Wyślij zaproszenie sam",
+  "invShareBody": "Nie udało się wysłać maila automatycznie. Skopiuj zaproszenie i wyślij je {email}, np. SMS-em albo na Messengerze.",
+  "@invShareBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "invShareText": "Zapraszam Cię na wyjazd „{trip}” w Podróżniczym! Twój nick: {nick}. Zaloguj się adresem {email} tutaj: {url} i dołącz jednym kliknięciem.",
+  "@invShareText": {
+    "placeholders": {
+      "trip": {
+        "type": "String"
+      },
+      "nick": {
+        "type": "String"
+      },
+      "email": {
+        "type": "String"
+      },
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "invCopy": "Kopiuj zaproszenie",
+  "invCopied": "Skopiowano zaproszenie.",
+  "invResend": "Wyślij ponownie maila",
+  "invOptionsTitle": "Zaproszenie dla {nick}",
+  "@invOptionsTitle": {
+    "placeholders": {
+      "nick": {
+        "type": "String"
+      }
+    }
+  },
+  "close": "Zamknij"
 }

@@ -1118,4 +1118,123 @@ class LIt extends L {
   @override
   String get locNoTrips =>
       'Non hai ancora viaggi. Aggiungine uno nella scheda «Spese».';
+
+  @override
+  String get navTravel => 'Voli e trasporti';
+
+  @override
+  String get trvFlights => 'Voli';
+
+  @override
+  String get trvGround => 'Treni e bus';
+
+  @override
+  String get trvFrom => 'Da';
+
+  @override
+  String get trvTo => 'A';
+
+  @override
+  String get trvSwap => 'Inverti direzione';
+
+  @override
+  String get trvDepart => 'Andata';
+
+  @override
+  String get trvReturn => 'Ritorno';
+
+  @override
+  String get trvAddReturn => 'Aggiungi ritorno';
+
+  @override
+  String get trvNoReturn => 'Senza ritorno';
+
+  @override
+  String trvPeople(int n) {
+    return 'Viaggiatori: $n';
+  }
+
+  @override
+  String get trvLess => 'Meno viaggiatori';
+
+  @override
+  String get trvMore => 'Più viaggiatori';
+
+  @override
+  String get trvDirect => 'Solo diretti';
+
+  @override
+  String get trvSearch => 'Cerca';
+
+  @override
+  String get trvPickFirst => 'Scegli partenza e destinazione.';
+
+  @override
+  String get trvPlaceHint => 'Città o aeroporto';
+
+  @override
+  String get trvTypeMore => 'Scrivi almeno 2 lettere.';
+
+  @override
+  String get trvNoPlaces => 'Nessun risultato.';
+
+  @override
+  String get trvPricesNote =>
+      'Sono le tariffe più basse trovate dai viaggiatori negli ultimi giorni. Prezzo attuale e disponibilità li vedrai nella pagina successiva.';
+
+  @override
+  String get trvCheck => 'Vedi';
+
+  @override
+  String get trvNonStop => 'diretto';
+
+  @override
+  String trvStops(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n scali',
+      one: '1 scalo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trvDuration(int h, int m) {
+    return '$h h $m min';
+  }
+
+  @override
+  String get trvNoOffers =>
+      'Non abbiamo ancora tariffe per questa tratta e date. Controlla su Aviasales.';
+
+  @override
+  String get trvNotConfigured =>
+      'I prezzi dei voli arriveranno presto nell’app. Per ora cerca su Aviasales.';
+
+  @override
+  String get trvError => 'Impossibile caricare le tariffe. Riprova.';
+
+  @override
+  String get trvOpenAviasales => 'Tutti i voli su Aviasales';
+
+  @override
+  String get trvPartnerNote =>
+      'Compri i biglietti dal venditore. Se acquisti dal nostro link, l’app può ricevere una commissione senza costi in più per te.';
+
+  @override
+  String get trvGroundText =>
+      'Controlla gli orari di treni e bus su Google Maps e compra i biglietti in Europa su Omio.';
+
+  @override
+  String get trvCity => 'Città';
+
+  @override
+  String get trvMaps => 'Orari su Google Maps';
+
+  @override
+  String get trvOmio => 'Biglietti su Omio';
+
+  @override
+  String get trvPickCities => 'Scrivi partenza e destinazione.';
 }

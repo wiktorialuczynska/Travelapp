@@ -1115,4 +1115,125 @@ class LUk extends L {
   @override
   String get locNoTrips =>
       'У тебе ще немає подорожей. Додай подорож у вкладці «Витрати».';
+
+  @override
+  String get navTravel => 'Перельоти й поїздки';
+
+  @override
+  String get trvFlights => 'Перельоти';
+
+  @override
+  String get trvGround => 'Потяги й автобуси';
+
+  @override
+  String get trvFrom => 'Звідки';
+
+  @override
+  String get trvTo => 'Куди';
+
+  @override
+  String get trvSwap => 'Поміняти напрямок';
+
+  @override
+  String get trvDepart => 'Виліт';
+
+  @override
+  String get trvReturn => 'Повернення';
+
+  @override
+  String get trvAddReturn => 'Додати повернення';
+
+  @override
+  String get trvNoReturn => 'Без повернення';
+
+  @override
+  String trvPeople(int n) {
+    return 'Пасажири: $n';
+  }
+
+  @override
+  String get trvLess => 'Менше пасажирів';
+
+  @override
+  String get trvMore => 'Більше пасажирів';
+
+  @override
+  String get trvDirect => 'Лише прямі';
+
+  @override
+  String get trvSearch => 'Шукати';
+
+  @override
+  String get trvPickFirst => 'Обери, звідки й куди летиш.';
+
+  @override
+  String get trvPlaceHint => 'Місто або аеропорт';
+
+  @override
+  String get trvTypeMore => 'Введи щонайменше 2 літери.';
+
+  @override
+  String get trvNoPlaces => 'Нічого не знайдено.';
+
+  @override
+  String get trvPricesNote =>
+      'Це найдешевші квитки, які мандрівники знайшли за останні дні. Актуальну ціну й наявність місць побачиш на наступній сторінці.';
+
+  @override
+  String get trvCheck => 'Переглянути';
+
+  @override
+  String get trvNonStop => 'без пересадок';
+
+  @override
+  String trvStops(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n пересадки',
+      many: '$n пересадок',
+      few: '$n пересадки',
+      one: '1 пересадка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trvDuration(int h, int m) {
+    return '$h год $m хв';
+  }
+
+  @override
+  String get trvNoOffers =>
+      'Для цього маршруту й дат цін ще немає. Переглянь їх на Aviasales.';
+
+  @override
+  String get trvNotConfigured =>
+      'Ціни на перельоти скоро з’являться в застосунку. Поки що шукай на Aviasales.';
+
+  @override
+  String get trvError => 'Не вдалося завантажити ціни. Спробуй ще раз.';
+
+  @override
+  String get trvOpenAviasales => 'Усі рейси на Aviasales';
+
+  @override
+  String get trvPartnerNote =>
+      'Квитки купуєш у продавця. Якщо купиш через наше посилання, застосунок може отримати комісію, а ціна не зміниться.';
+
+  @override
+  String get trvGroundText =>
+      'Розклад потягів і автобусів переглянеш у Google Maps, а квитки в Європі купиш на Omio.';
+
+  @override
+  String get trvCity => 'Місто';
+
+  @override
+  String get trvMaps => 'Розклад у Google Maps';
+
+  @override
+  String get trvOmio => 'Квитки на Omio';
+
+  @override
+  String get trvPickCities => 'Введи, звідки й куди їдеш.';
 }

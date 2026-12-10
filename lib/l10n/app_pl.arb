@@ -658,5 +658,63 @@
   "barMax": "Na dole zmieści się najwyżej 5 zakładek.",
   "barDrag": "Przeciągnij, żeby zmienić kolejność",
   "locPickTrip": "Wybierz wyjazd, żeby zobaczyć, gdzie są współtowarzysze.",
-  "locNoTrips": "Nie masz jeszcze wyjazdów. Dodaj wyjazd w zakładce „Wydatki”."
+  "locNoTrips": "Nie masz jeszcze wyjazdów. Dodaj wyjazd w zakładce „Wydatki”.",
+  "navTravel": "Loty i przejazdy",
+  "trvFlights": "Loty",
+  "trvGround": "Pociągi i busy",
+  "trvFrom": "Skąd",
+  "trvTo": "Dokąd",
+  "trvSwap": "Zamień kierunek",
+  "trvDepart": "Wylot",
+  "trvReturn": "Powrót",
+  "trvAddReturn": "Dodaj powrót",
+  "trvNoReturn": "Bez powrotu",
+  "trvPeople": "Osoby: {n}",
+  "@trvPeople": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trvLess": "Mniej osób",
+  "trvMore": "Więcej osób",
+  "trvDirect": "Bez przesiadek",
+  "trvSearch": "Szukaj",
+  "trvPickFirst": "Wybierz, skąd i dokąd lecisz.",
+  "trvPlaceHint": "Miasto albo lotnisko",
+  "trvTypeMore": "Wpisz co najmniej 2 litery.",
+  "trvNoPlaces": "Nic nie znaleziono.",
+  "trvPricesNote": "To najtańsze bilety, które podróżni znaleźli w ostatnich dniach. Aktualną cenę i wolne miejsca zobaczysz po przejściu dalej.",
+  "trvCheck": "Sprawdź",
+  "trvNonStop": "bez przesiadek",
+  "trvStops": "{n, plural, =1{1 przesiadka} few{{n} przesiadki} many{{n} przesiadek} other{{n} przesiadki}}",
+  "@trvStops": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trvDuration": "{h} godz. {m} min",
+  "@trvDuration": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "trvNoOffers": "Nie mamy jeszcze cen dla tej trasy i dat. Sprawdź je na Aviasales.",
+  "trvNotConfigured": "Ceny lotów pojawią się w aplikacji wkrótce. Na razie wyszukasz loty na Aviasales.",
+  "trvError": "Nie udało się pobrać cen. Spróbuj jeszcze raz.",
+  "trvOpenAviasales": "Wszystkie loty na Aviasales",
+  "trvPartnerNote": "Bilety kupujesz u sprzedawcy. Gdy kupisz przez nasz link, aplikacja może dostać prowizję, a cena się nie zmienia.",
+  "trvGroundText": "Rozkład pociągów i autobusów sprawdzisz w Mapach Google, a bilety w Europie kupisz w Omio.",
+  "trvCity": "Miasto",
+  "trvMaps": "Rozkład w Mapach Google",
+  "trvOmio": "Bilety w Omio",
+  "trvPickCities": "Wpisz, skąd i dokąd jedziesz."
 }

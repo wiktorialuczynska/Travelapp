@@ -177,6 +177,25 @@ Migracja `20261211140000_ciekawostki.sql` (wgrana) tworzy tabelę `country_facts
 
 Złą ciekawostkę poprawisz w panelu Supabase: Table Editor → `country_facts`, kolumna `facts`.
 
+## 5g. Loty i przejazdy (funkcja `travel-search`, Travelpayouts)
+
+Funkcja (wdrożona) podpowiada miasta i lotniska, pokazuje ceny lotów z ostatnich dni (Aviasales Data API, `prices_for_dates`) i zamienia linki do Aviasales i Omio na linki partnerskie, od których aplikacja dostaje prowizję. Pociągi i autobusy: rozkład w Mapach Google i bilety w Omio (Omio nie ma darmowego API z cenami). Do Travelpayouts idzie tylko trasa, daty i waluta.
+
+Bez sekretów wyszukiwarka działa, ale bez cen: pokazuje przycisk „Wszystkie loty na Aviasales”, a linki są zwykłe (bez prowizji).
+
+Żeby włączyć ceny i prowizję:
+
+1. Załóż darmowe konto na https://www.travelpayouts.com i dodaj projekt (typ: aplikacja mobilna, opis: aplikacja do planowania podróży).
+2. W **Brands** (programach) dołącz do **Aviasales** i **Omio**. Omio może wymagać akceptacji.
+3. Odczytaj:
+   - **API token**: Profile → API token,
+   - **marker** (Twój numer partnera): Profile, pole Partner ID / marker,
+   - **trs** (numer projektu): Projects, kolumna ID.
+4. W Supabase: **Edge Functions → Secrets** dodaj `TRAVELPAYOUTS_TOKEN`, `TRAVELPAYOUTS_MARKER`, `TRAVELPAYOUTS_TRS`. Nie wklejaj ich do czatu ani do repo.
+5. Opcjonalnie `TRAVELPAYOUTS_MARKET` (rynek danych Aviasales, np. `pl`), jeśli ceny dla tras z Polski będą ubogie.
+
+Pełne wyszukiwanie na żywo (Aviasales Search API) Travelpayouts udostępnia dopiero od 50 tys. aktywnych użytkowników miesięcznie; do tego czasu ceny to najtańsze bilety znalezione przez innych w ostatnich 48 godzinach, a aktualną cenę widać na stronie sprzedawcy.
+
 ## 6. Wersja w przeglądarce (testy na iPhonie bez Maca)
 
 Strona stoi na GitHub Pages w osobnym repo `podrozniczy-web` (tylko zbudowane pliki): https://wiktorialuczynska.github.io/podrozniczy-web/

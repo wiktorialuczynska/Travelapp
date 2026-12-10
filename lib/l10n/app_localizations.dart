@@ -2032,6 +2032,210 @@ abstract class L {
   /// In pl, this message translates to:
   /// **'Nie masz jeszcze wyjazdów. Dodaj wyjazd w zakładce „Wydatki”.'**
   String get locNoTrips;
+
+  /// No description provided for @navTravel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Loty i przejazdy'**
+  String get navTravel;
+
+  /// No description provided for @trvFlights.
+  ///
+  /// In pl, this message translates to:
+  /// **'Loty'**
+  String get trvFlights;
+
+  /// No description provided for @trvGround.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pociągi i busy'**
+  String get trvGround;
+
+  /// No description provided for @trvFrom.
+  ///
+  /// In pl, this message translates to:
+  /// **'Skąd'**
+  String get trvFrom;
+
+  /// No description provided for @trvTo.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dokąd'**
+  String get trvTo;
+
+  /// No description provided for @trvSwap.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zamień kierunek'**
+  String get trvSwap;
+
+  /// No description provided for @trvDepart.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wylot'**
+  String get trvDepart;
+
+  /// No description provided for @trvReturn.
+  ///
+  /// In pl, this message translates to:
+  /// **'Powrót'**
+  String get trvReturn;
+
+  /// No description provided for @trvAddReturn.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodaj powrót'**
+  String get trvAddReturn;
+
+  /// No description provided for @trvNoReturn.
+  ///
+  /// In pl, this message translates to:
+  /// **'Bez powrotu'**
+  String get trvNoReturn;
+
+  /// No description provided for @trvPeople.
+  ///
+  /// In pl, this message translates to:
+  /// **'Osoby: {n}'**
+  String trvPeople(int n);
+
+  /// No description provided for @trvLess.
+  ///
+  /// In pl, this message translates to:
+  /// **'Mniej osób'**
+  String get trvLess;
+
+  /// No description provided for @trvMore.
+  ///
+  /// In pl, this message translates to:
+  /// **'Więcej osób'**
+  String get trvMore;
+
+  /// No description provided for @trvDirect.
+  ///
+  /// In pl, this message translates to:
+  /// **'Bez przesiadek'**
+  String get trvDirect;
+
+  /// No description provided for @trvSearch.
+  ///
+  /// In pl, this message translates to:
+  /// **'Szukaj'**
+  String get trvSearch;
+
+  /// No description provided for @trvPickFirst.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wybierz, skąd i dokąd lecisz.'**
+  String get trvPickFirst;
+
+  /// No description provided for @trvPlaceHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Miasto albo lotnisko'**
+  String get trvPlaceHint;
+
+  /// No description provided for @trvTypeMore.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wpisz co najmniej 2 litery.'**
+  String get trvTypeMore;
+
+  /// No description provided for @trvNoPlaces.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nic nie znaleziono.'**
+  String get trvNoPlaces;
+
+  /// No description provided for @trvPricesNote.
+  ///
+  /// In pl, this message translates to:
+  /// **'To najtańsze bilety, które podróżni znaleźli w ostatnich dniach. Aktualną cenę i wolne miejsca zobaczysz po przejściu dalej.'**
+  String get trvPricesNote;
+
+  /// No description provided for @trvCheck.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sprawdź'**
+  String get trvCheck;
+
+  /// No description provided for @trvNonStop.
+  ///
+  /// In pl, this message translates to:
+  /// **'bez przesiadek'**
+  String get trvNonStop;
+
+  /// No description provided for @trvStops.
+  ///
+  /// In pl, this message translates to:
+  /// **'{n, plural, =1{1 przesiadka} few{{n} przesiadki} many{{n} przesiadek} other{{n} przesiadki}}'**
+  String trvStops(int n);
+
+  /// No description provided for @trvDuration.
+  ///
+  /// In pl, this message translates to:
+  /// **'{h} godz. {m} min'**
+  String trvDuration(int h, int m);
+
+  /// No description provided for @trvNoOffers.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie mamy jeszcze cen dla tej trasy i dat. Sprawdź je na Aviasales.'**
+  String get trvNoOffers;
+
+  /// No description provided for @trvNotConfigured.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ceny lotów pojawią się w aplikacji wkrótce. Na razie wyszukasz loty na Aviasales.'**
+  String get trvNotConfigured;
+
+  /// No description provided for @trvError.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się pobrać cen. Spróbuj jeszcze raz.'**
+  String get trvError;
+
+  /// No description provided for @trvOpenAviasales.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wszystkie loty na Aviasales'**
+  String get trvOpenAviasales;
+
+  /// No description provided for @trvPartnerNote.
+  ///
+  /// In pl, this message translates to:
+  /// **'Bilety kupujesz u sprzedawcy. Gdy kupisz przez nasz link, aplikacja może dostać prowizję, a cena się nie zmienia.'**
+  String get trvPartnerNote;
+
+  /// No description provided for @trvGroundText.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rozkład pociągów i autobusów sprawdzisz w Mapach Google, a bilety w Europie kupisz w Omio.'**
+  String get trvGroundText;
+
+  /// No description provided for @trvCity.
+  ///
+  /// In pl, this message translates to:
+  /// **'Miasto'**
+  String get trvCity;
+
+  /// No description provided for @trvMaps.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rozkład w Mapach Google'**
+  String get trvMaps;
+
+  /// No description provided for @trvOmio.
+  ///
+  /// In pl, this message translates to:
+  /// **'Bilety w Omio'**
+  String get trvOmio;
+
+  /// No description provided for @trvPickCities.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wpisz, skąd i dokąd jedziesz.'**
+  String get trvPickCities;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

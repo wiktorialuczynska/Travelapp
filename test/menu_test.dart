@@ -9,6 +9,7 @@ import 'package:podrozniczy/data/location.dart';
 import 'package:podrozniczy/data/locator.dart';
 import 'package:podrozniczy/data/planner_repository.dart';
 import 'package:podrozniczy/data/profile_repository.dart';
+import 'package:podrozniczy/data/travel.dart';
 import 'package:podrozniczy/features/home/sections.dart';
 import 'package:podrozniczy/features/location/location_trips_screen.dart';
 import 'package:podrozniczy/features/location/trip_location_screen.dart';
@@ -45,6 +46,7 @@ Widget _shell() => testApp(
     location: InMemoryLocationRepository(demo: true),
     locator: _NoLocator(),
     facts: DemoFactsRepository(),
+    travel: DemoTravelRepository(),
   ),
 );
 
@@ -104,6 +106,7 @@ void main() {
     expect(find.text('Więcej'), findsOneWidget);
     expect(find.byKey(const Key('menu-facts')), findsOneWidget);
     expect(find.byKey(const Key('menu-location')), findsOneWidget);
+    expect(find.byKey(const Key('menu-travel')), findsOneWidget);
     expect(find.text('Ustawienia'), findsOneWidget);
 
     // Sekcja z paska: skok do zakładki.
@@ -130,6 +133,8 @@ void main() {
     await tester.pumpWidget(_shell());
     await tester.pump();
     await _openMenu(tester);
+    await tester.ensureVisible(find.byKey(const Key('menu-settings')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('menu-settings')));
     await tester.pumpAndSettle();
     expect(find.text('Dolny pasek'), findsOneWidget);
@@ -164,6 +169,8 @@ void main() {
     expect(_barLabels(tester), ['Plan', 'Ciekawostki']);
 
     await _openMenu(tester);
+    await tester.ensureVisible(find.byKey(const Key('menu-settings')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('menu-settings')));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(

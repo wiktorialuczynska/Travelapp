@@ -75,17 +75,42 @@ class Expense {
     required this.shares,
     this.category = ExpenseCategory.other,
     this.equalSplit = true,
+    this.original,
   });
 
   final String id;
   final String title;
   final String paidBy;
+
+  /// Kwota w walucie wyjazdu; z niej liczymy salda.
   final int amountMinor;
+
+  /// Kwota w walucie, w której naprawdę płacono, gdy inna niż waluta wyjazdu.
+  final ForeignAmount? original;
 
   /// member id → ile grosze winien z tego wydatku. Suma = amountMinor.
   final Map<String, int> shares;
   final ExpenseCategory category;
   final bool equalSplit;
+}
+
+/// Kwota w obcej walucie i kurs, po którym przeliczyliśmy ją na walutę wyjazdu.
+class ForeignAmount {
+  const ForeignAmount({required this.amountMinor, required this.currency, required this.rate});
+
+  final int amountMinor;
+  final String currency;
+
+  /// 1 [currency] = [rate] w walucie wyjazdu.
+  final double rate;
+}
+
+/// Kurs z Europejskiego Banku Centralnego; [date] to dzień publikacji (w weekend: ostatni dzień roboczy).
+class FxQuote {
+  const FxQuote(this.rate, this.date);
+
+  final double rate;
+  final DateTime date;
 }
 
 /// Spłata: [from] oddał [to] pieniądze.

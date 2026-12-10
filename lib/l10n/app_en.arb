@@ -197,5 +197,12 @@
   "invCardNick": "Your nickname on this trip: {nick}",
   "invJoin": "Join",
   "invDecline": "Decline",
-  "membersTitle": "People"
+  "membersTitle": "People",
+  "exCurrency": "Currency",
+  "exTripCurrency": "Trip currency",
+  "exTripCurrencyHint": "Balances are kept in this currency.",
+  "exRateLoading": "Getting the rate…",
+  "exRateSource": "ECB rate from {date}. You can change it, e.g. to your card's rate.",
+  "exRateError": "Could not get the rate. Enter it yourself.",
+  "exConverted": "In the trip currency: {amount}"
 }

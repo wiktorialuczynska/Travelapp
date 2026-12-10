@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 
 import '../../data/expenses.dart';
 import '../../data/expenses_repository.dart';
@@ -7,7 +8,7 @@ import '../../l10n/app_localizations.dart';
 import 'labels.dart';
 import '../../theme/app_tokens.dart';
 
-/// Nowy wydatek: kwota, kto płacił, podział po równo albo na części.
+/// Nowy wydatek: kwota (także w obcej walucie, z kursem EBC), kto płacił, podział po równo albo na części.
 class AddExpenseScreen extends StatefulWidget {
   const AddExpenseScreen({super.key, required this.repository, required this.ledger});
 
@@ -21,6 +22,12 @@ class AddExpenseScreen extends StatefulWidget {
 class _AddExpenseScreenState extends State<AddExpenseScreen> {
   final _title = TextEditingController();
   final _amount = TextEditingController();
+  final _rate = TextEditingController();
+  late String _currency = widget.ledger.trip.currency;
+  DateTime? _rateDate;
+  bool _rateLoading = false;
+  bool _rateFailed = false;
+  int _rateRequest = 0;
   late final Map<String, TextEditingController> _parts = {
     for (final m in widget.ledger.members) m.id: TextEditingController(),
   };
@@ -34,13 +41,55 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   void dispose() {
     _title.dispose();
     _amount.dispose();
+    _rate.dispose();
     for (final c in _parts.values) {
       c.dispose();
     }
     super.dispose();
   }
 
-  int? get _amountMinor => parseAmount(_amount.text);
+  String get _tripCurrency => widget.ledger.trip.currency;
+
+  bool get _foreign => _currency != _tripCurrency;
+
+  /// Kwota wpisana przez człowieka, w wybranej walucie.
+  int? get _enteredMinor => parseAmount(_amount.text, _currency);
+
+  /// Kwota w walucie wyjazdu (po przeliczeniu, gdy płacono w innej).
+  int? get _amountMinor {
+    final entered = _enteredMinor;
+    if (entered == null || !_foreign) return entered;
+    final rate = parseRate(_rate.text);
+    if (rate == null) return null;
+    return convertMinor(entered, from: _currency, to: _tripCurrency, rate: rate);
+  }
+
+  Future<void> _pickCurrency(String currency) async {
+    setState(() {
+      _currency = currency;
+      _rate.clear();
+      _rateDate = null;
+      _rateFailed = false;
+      _rateLoading = _foreign;
+    });
+    if (!_foreign) return;
+    final request = ++_rateRequest;
+    try {
+      final quote = await widget.repository.fxRate(currency, _tripCurrency);
+      if (!mounted || request != _rateRequest) return;
+      setState(() {
+        _rate.text = formatRate(quote.rate);
+        _rateDate = quote.date;
+        _rateLoading = false;
+      });
+    } catch (_) {
+      if (!mounted || request != _rateRequest) return;
+      setState(() {
+        _rateLoading = false;
+        _rateFailed = true;
+      });
+    }
+  }
 
   /// Podział albo null, gdy dane są niepełne.
   Map<String, int>? get _shares {
@@ -56,7 +105,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     final shares = <String, int>{};
     for (final e in _parts.entries) {
       if (e.value.text.trim().isEmpty) continue;
-      final v = parseAmount(e.value.text);
+      final v = parseAmount(e.value.text, _tripCurrency);
       if (v == null) return null;
       if (v > 0) shares[e.key] = v;
     }
@@ -85,6 +134,9 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
         amountMinor: _amountMinor!,
         shares: _shares!,
         category: _category,
+        original: _foreign
+            ? ForeignAmount(amountMinor: _enteredMinor!, currency: _currency, rate: parseRate(_rate.text)!)
+            : null,
       );
       if (mounted) Navigator.of(context).pop(true);
     } catch (_) {
@@ -112,15 +164,66 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
             decoration: InputDecoration(labelText: l.exWhat, hintText: l.exWhatHint),
             onChanged: refresh,
           ),
-          TextField(
-            controller: _amount,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: InputDecoration(
-              labelText: l.exAmount,
-              suffixText: ledger.trip.currency == 'PLN' ? 'zł' : ledger.trip.currency,
-            ),
-            onChanged: refresh,
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: TextField(
+                  key: const Key('expense-amount'),
+                  controller: _amount,
+                  keyboardType: TextInputType.numberWithOptions(decimal: currencyDecimals(_currency) > 0),
+                  decoration: InputDecoration(labelText: l.exAmount),
+                  onChanged: refresh,
+                ),
+              ),
+              const SizedBox(width: AppSpacing.s),
+              SizedBox(
+                width: 112,
+                child: DropdownButtonFormField<String>(
+                  key: const Key('expense-currency'),
+                  initialValue: _currency,
+                  isExpanded: true,
+                  decoration: InputDecoration(labelText: l.exCurrency),
+                  items: [
+                    for (final c in {ledger.trip.currency, ...currencies})
+                      DropdownMenuItem(value: c, child: Text(currencyUnit(c))),
+                  ],
+                  onChanged: (c) => c == null ? null : _pickCurrency(c),
+                ),
+              ),
+            ],
           ),
+          if (_foreign) ...[
+            const SizedBox(height: AppSpacing.m),
+            TextField(
+              key: const Key('expense-rate'),
+              controller: _rate,
+              enabled: !_rateLoading,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              decoration: InputDecoration(
+                labelText: '1 $_currency =',
+                suffixText: currencyUnit(_tripCurrency),
+                helperText: _rateLoading
+                    ? l.exRateLoading
+                    : _rateFailed
+                    ? l.exRateError
+                    : _rateDate == null
+                    ? null
+                    : l.exRateSource(
+                        DateFormat.MMMd(Localizations.localeOf(context).toLanguageTag()).format(_rateDate!),
+                      ),
+                helperMaxLines: 2,
+              ),
+              onChanged: refresh,
+            ),
+            if (_amountMinor != null) ...[
+              const SizedBox(height: AppSpacing.s),
+              Text(
+                l.exConverted(ledger.format(_amountMinor!)),
+                style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
+              ),
+            ],
+          ],
           const SizedBox(height: AppSpacing.m),
           Wrap(
             spacing: AppSpacing.s,
@@ -171,7 +274,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
                 child: TextField(
                   controller: _parts[m.id],
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  decoration: InputDecoration(labelText: memberName(l, m), suffixText: 'zł'),
+                  decoration: InputDecoration(labelText: memberName(l, m), suffixText: currencyUnit(_tripCurrency)),
                   onChanged: refresh,
                 ),
               ),

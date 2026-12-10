@@ -692,4 +692,29 @@ class LEn extends L {
 
   @override
   String get membersTitle => 'People';
+
+  @override
+  String get exCurrency => 'Currency';
+
+  @override
+  String get exTripCurrency => 'Trip currency';
+
+  @override
+  String get exTripCurrencyHint => 'Balances are kept in this currency.';
+
+  @override
+  String get exRateLoading => 'Getting the rate…';
+
+  @override
+  String exRateSource(String date) {
+    return 'ECB rate from $date. You can change it, e.g. to your card\'s rate.';
+  }
+
+  @override
+  String get exRateError => 'Could not get the rate. Enter it yourself.';
+
+  @override
+  String exConverted(String amount) {
+    return 'In the trip currency: $amount';
+  }
 }

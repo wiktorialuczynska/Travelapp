@@ -160,8 +160,12 @@ class InMemoryExpensesRepository implements ExpensesRepository {
   /// Do kogo „wysłaliśmy” maila (do testów).
   final sentInvites = <String>[];
 
+  /// Język ostatniego maila z zaproszeniem (do testów).
+  String? lastInviteLanguage;
+
   @override
   Future<InviteDelivery> sendInvite(String tripId, String memberId, {String language = 'pl'}) async {
+    lastInviteLanguage = language;
     if (inviteDelivery == InviteDelivery.sent) sentInvites.add(memberId);
     return inviteDelivery;
   }

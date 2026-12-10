@@ -416,6 +416,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Wysłaliśmy zaproszenie na basia@example.com.'), findsOneWidget);
       expect(repo.sentInvites, hasLength(1));
+      expect(repo.lastInviteLanguage, 'pl');
 
       await tester.tap(find.text('czeka na dołączenie'));
       await tester.pumpAndSettle();

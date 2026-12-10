@@ -1319,4 +1319,75 @@ class LUk extends L {
 
   @override
   String get bestTitle => 'Коли найкраще їхати?';
+
+  @override
+  String get navBestTime => 'Коли їхати';
+
+  @override
+  String get bestIntro =>
+      'Обери місце, і ми підкажемо найкращі місяці: погода, натовпи, ціни й розваги.';
+
+  @override
+  String get bestPick => 'Обрати місце';
+
+  @override
+  String get bestChange => 'Змінити місце';
+
+  @override
+  String get bestPrefWarm => 'Люблю спеку';
+
+  @override
+  String get bestPrefCrowds => 'Без натовпів';
+
+  @override
+  String get bestPrefBudget => 'Дешевше';
+
+  @override
+  String bestTop(String months) {
+    return 'Найкраще: $months';
+  }
+
+  @override
+  String bestWeather(int tmax, int tmin, int rain) {
+    return '$tmax° / $tmin°, опади $rain мм';
+  }
+
+  @override
+  String get bestCrowds1 => 'мало туристів';
+
+  @override
+  String get bestCrowds2 => 'середньо туристів';
+
+  @override
+  String get bestCrowds3 => 'натовпи';
+
+  @override
+  String get bestPrices1 => 'дешево';
+
+  @override
+  String get bestPrices2 => 'середні ціни';
+
+  @override
+  String get bestPrices3 => 'дорого';
+
+  @override
+  String get bestAttr1 => 'спокійно';
+
+  @override
+  String get bestAttr2 => 'дещо відбувається';
+
+  @override
+  String get bestAttr3 => 'багато подій';
+
+  @override
+  String get bestNoAi =>
+      'Оцінки натовпів, цін і подій зараз недоступні, тож рахуємо лише погоду.';
+
+  @override
+  String get bestLimit =>
+      'Сьогодні ти вже перевірив багато нових місць. Натовпи й ціни повернуться завтра, зараз рахуємо лише погоду.';
+
+  @override
+  String get bestSources =>
+      'Погода: середні за багато років (NASA POWER, CC BY 4.0). Натовпи, ціни й події — оцінки ШІ: перевір перед бронюванням.';
 }

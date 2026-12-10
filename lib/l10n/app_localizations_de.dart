@@ -1333,4 +1333,75 @@ class LDe extends L {
 
   @override
   String get bestTitle => 'Wann reist man am besten?';
+
+  @override
+  String get navBestTime => 'Beste Reisezeit';
+
+  @override
+  String get bestIntro =>
+      'Wähle einen Ort und wir zeigen die besten Monate: Wetter, Andrang, Preise und Erlebnisse.';
+
+  @override
+  String get bestPick => 'Ort wählen';
+
+  @override
+  String get bestChange => 'Ort ändern';
+
+  @override
+  String get bestPrefWarm => 'Ich mag es heiß';
+
+  @override
+  String get bestPrefCrowds => 'Wenig Andrang';
+
+  @override
+  String get bestPrefBudget => 'Günstiger';
+
+  @override
+  String bestTop(String months) {
+    return 'Am besten: $months';
+  }
+
+  @override
+  String bestWeather(int tmax, int tmin, int rain) {
+    return '$tmax° / $tmin°, Niederschlag $rain mm';
+  }
+
+  @override
+  String get bestCrowds1 => 'wenig Touristen';
+
+  @override
+  String get bestCrowds2 => 'mittlerer Andrang';
+
+  @override
+  String get bestCrowds3 => 'sehr voll';
+
+  @override
+  String get bestPrices1 => 'günstig';
+
+  @override
+  String get bestPrices2 => 'mittlere Preise';
+
+  @override
+  String get bestPrices3 => 'teuer';
+
+  @override
+  String get bestAttr1 => 'ruhig';
+
+  @override
+  String get bestAttr2 => 'einiges los';
+
+  @override
+  String get bestAttr3 => 'viel los';
+
+  @override
+  String get bestNoAi =>
+      'Bewertungen für Andrang, Preise und Erlebnisse sind gerade nicht verfügbar, daher zählt nur das Wetter.';
+
+  @override
+  String get bestLimit =>
+      'Du hast heute schon viele neue Orte geprüft. Andrang und Preise gibt es morgen wieder, jetzt zählt nur das Wetter.';
+
+  @override
+  String get bestSources =>
+      'Wetter: langjährige Mittelwerte (NASA POWER, CC BY 4.0). Andrang, Preise und Erlebnisse sind KI-Schätzungen: vor der Buchung prüfen.';
 }

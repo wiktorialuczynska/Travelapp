@@ -1326,4 +1326,75 @@ class LEs extends L {
 
   @override
   String get bestTitle => '¿Cuándo es mejor ir?';
+
+  @override
+  String get navBestTime => 'Cuándo ir';
+
+  @override
+  String get bestIntro =>
+      'Elige un lugar y te sugerimos los mejores meses: tiempo, gente, precios y qué hacer.';
+
+  @override
+  String get bestPick => 'Elegir lugar';
+
+  @override
+  String get bestChange => 'Cambiar lugar';
+
+  @override
+  String get bestPrefWarm => 'Me gusta el calor';
+
+  @override
+  String get bestPrefCrowds => 'Sin multitudes';
+
+  @override
+  String get bestPrefBudget => 'Más barato';
+
+  @override
+  String bestTop(String months) {
+    return 'Mejor: $months';
+  }
+
+  @override
+  String bestWeather(int tmax, int tmin, int rain) {
+    return '$tmax° / $tmin°, lluvia $rain mm';
+  }
+
+  @override
+  String get bestCrowds1 => 'pocos turistas';
+
+  @override
+  String get bestCrowds2 => 'bastantes turistas';
+
+  @override
+  String get bestCrowds3 => 'mucha gente';
+
+  @override
+  String get bestPrices1 => 'precios bajos';
+
+  @override
+  String get bestPrices2 => 'precios medios';
+
+  @override
+  String get bestPrices3 => 'precios altos';
+
+  @override
+  String get bestAttr1 => 'tranquilo';
+
+  @override
+  String get bestAttr2 => 'algo de ambiente';
+
+  @override
+  String get bestAttr3 => 'mucho ambiente';
+
+  @override
+  String get bestNoAi =>
+      'Las valoraciones de gente, precios y ambiente no están disponibles ahora; solo usamos el tiempo.';
+
+  @override
+  String get bestLimit =>
+      'Hoy ya has consultado muchos lugares nuevos. Gente y precios vuelven mañana; ahora solo usamos el tiempo.';
+
+  @override
+  String get bestSources =>
+      'Tiempo: medias de muchos años (NASA POWER, CC BY 4.0). Gente, precios y ambiente son estimaciones de IA: compruébalo antes de reservar.';
 }

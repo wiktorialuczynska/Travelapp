@@ -208,6 +208,16 @@ Obie usługi są darmowe i wolno ich używać komercyjnie (licencja CC BY 4.0, �
 
 MET Norway wymaga, żeby zapytania podpisywać nazwą aplikacji i kontaktem. Ustaw sekret `WEATHER_CONTACT` (np. adres strony aplikacji albo e-mail do spraw technicznych); bez niego funkcja wysyła samą nazwę „Podrozniczy/1.0”, co działa, ale MET może takie zapytania ograniczyć.
 
+## 5i. Kiedy najlepiej jechać? (funkcja `best-time`)
+
+Migracja `20261211180000_najlepszy_termin.sql` (wgrana) tworzy tabelę `season_notes` (oceny miesięcy, wspólne dla wszystkich, siatka ok. 10 km i język) oraz `season_requests` (zużycie modelu, limit nowych miejsc). Obie czyta tylko funkcja.
+
+Funkcja `best-time` (wdrożona) przy pierwszym zapytaniu o miejsce prosi model AI o ocenę każdego miesiąca: tłok turystów, poziom cen i atrakcje (festiwale, sezonowa przyroda), plus krótką notkę. Do modelu idzie tylko nazwa miejsca i kraju. Używa tych samych sekretów co planer (`PLANNER_PROVIDER`, `GEMINI_API_KEY` albo `ANTHROPIC_API_KEY`); inny model można ustawić sekretem `BEST_TIME_MODEL`, limit nowych miejsc na osobę na dobę sekretem `BEST_TIME_DAILY_LIMIT` (domyślnie 20).
+
+Pogodę aplikacja bierze ze średnich NASA POWER (funkcja `weather`) i sama liczy wynik miesiąca (0–10) z pogody, tłoku, cen i atrakcji; przełączniki „Lubię upał”, „Bez tłumów” i „Taniej” zmieniają wagi. Bez klucza AI ekran działa dalej i liczy tylko pogodę.
+
+Złą ocenę poprawisz w **Table Editor → season_notes** (kolumna `notes`) albo usuniesz wiersz, wtedy funkcja napisze ją od nowa.
+
 ## 6. Wersja w przeglądarce (testy na iPhonie bez Maca)
 
 Strona stoi na GitHub Pages w osobnym repo `podrozniczy-web` (tylko zbudowane pliki): https://wiktorialuczynska.github.io/podrozniczy-web/

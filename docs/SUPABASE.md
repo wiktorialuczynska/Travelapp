@@ -92,6 +92,14 @@ Wdrożenie: `supabase functions deploy fx-rate`.
 
 Zapisany wydatek poprawia RPC `update_trip_expense` (zastępuje też podział). Budżet wyjazdu to `trips.budget_minor` w walucie wyjazdu; ustawia go każdy uczestnik przez RPC `set_trip_budget` (zwykła zmiana wyjazdu jest tylko dla właściciela).
 
+## 5b. Usuwanie konta i polityka prywatności
+
+Przycisk „Usuń konto” w Profilu woła funkcję `supabase/functions/delete-account`. Ona przekazuje wspólne wyjazdy innej osobie z kontem (RPC `prepare_account_deletion`, tylko dla klucza serwera), czyści adres e-mail w wierszach uczestnika, usuwa zdjęcia z `avatars/{uid}/` i usuwa użytkownika; resztę usuwa kaskada. Wiersz uczestnika zostaje z nickiem, żeby salda innych się zgadzały.
+
+„Pobierz moje dane” kopiuje do schowka JSON z profilem, mapą, planami i wyjazdami.
+
+Polityka prywatności to `web/privacy.html` (po polsku i angielsku), wdrażana razem z wersją web. **Przed publikacją uzupełnij dane administratora i adres kontaktowy** (pola w nawiasach kwadratowych) i daj ją do sprawdzenia prawnikowi. Adres strony jest w `lib/config/links.dart`; po zakupie domeny zmień go tam.
+
 ## 6. Wersja w przeglądarce (testy na iPhonie bez Maca)
 
 Strona stoi na GitHub Pages w osobnym repo `podrozniczy-web` (tylko zbudowane pliki): https://wiktorialuczynska.github.io/podrozniczy-web/

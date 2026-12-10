@@ -1,5 +1,9 @@
-import 'package:flutter/material.dart';
+import 'dart:convert';
 
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../../config/links.dart';
 import '../../data/account_repository.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_tokens.dart';
@@ -12,11 +16,15 @@ class AccountSection extends StatefulWidget {
     required this.repository,
     required this.onLanguage,
     this.pickPhoto = pickPhotoFromGallery,
+    this.onDeleted,
   });
 
   final AccountRepository repository;
   final ValueChanged<String> onLanguage;
   final Future<PickedPhoto?> Function() pickPhoto;
+
+  /// Po usunięciu konta (np. powrót do logowania w trybie demo).
+  final VoidCallback? onDeleted;
 
   @override
   State<AccountSection> createState() => _AccountSectionState();
@@ -103,6 +111,31 @@ class _AccountSectionState extends State<AccountSection> {
     }, l.errSave);
   }
 
+  Future<void> _export(L l) async {
+    await _guard(() async {
+      final data = await widget.repository.exportData();
+      await Clipboard.setData(ClipboardData(text: const JsonEncoder.withIndent('  ').convert(data)));
+      if (mounted) _toast(l.exportCopied);
+    }, l.exportError);
+  }
+
+  Future<void> _delete(L l) async {
+    final ok = await showDialog<bool>(context: context, builder: (_) => const DeleteAccountDialog());
+    if (ok != true || !mounted) return;
+    setState(() => _busy = true);
+    try {
+      await widget.repository.deleteAccount();
+      if (!mounted) return;
+      _toast(l.deleteDone);
+      widget.onDeleted?.call();
+    } catch (_) {
+      if (mounted) {
+        setState(() => _busy = false);
+        _toast(l.deleteError);
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = L.of(context);
@@ -176,6 +209,73 @@ class _AccountSectionState extends State<AccountSection> {
             icon: const Icon(Icons.lock_outline),
             label: Text(l.setPassword),
           ),
+        ),
+        const SizedBox(height: AppSpacing.m),
+        Wrap(
+          spacing: AppSpacing.s,
+          children: [
+            TextButton(
+              key: const Key('export-data'),
+              onPressed: _busy ? null : () => _export(l),
+              child: Text(l.exportData),
+            ),
+            TextButton(onPressed: () => openPrivacyPolicy(a.language), child: Text(l.privacyPolicy)),
+            TextButton(
+              key: const Key('delete-account'),
+              onPressed: _busy ? null : () => _delete(l),
+              style: TextButton.styleFrom(foregroundColor: AppColors.coral),
+              child: Text(l.deleteAccount),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+/// Potwierdzenie usunięcia konta: opis skutków i wpisanie słowa „USUŃ”.
+class DeleteAccountDialog extends StatefulWidget {
+  const DeleteAccountDialog({super.key});
+
+  @override
+  State<DeleteAccountDialog> createState() => _DeleteAccountDialogState();
+}
+
+class _DeleteAccountDialogState extends State<DeleteAccountDialog> {
+  final _word = TextEditingController();
+
+  @override
+  void dispose() {
+    _word.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = L.of(context);
+    final ok = _word.text.trim().toUpperCase() == l.deleteWord;
+    return AlertDialog(
+      title: Text(l.deleteTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l.deleteBody),
+          const SizedBox(height: AppSpacing.m),
+          TextField(
+            key: const Key('delete-word'),
+            controller: _word,
+            decoration: InputDecoration(labelText: l.deleteTypeHint(l.deleteWord)),
+            onChanged: (_) => setState(() {}),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l.dialogCancel)),
+        FilledButton(
+          onPressed: ok ? () => Navigator.pop(context, true) : null,
+          style: FilledButton.styleFrom(backgroundColor: AppColors.coral),
+          child: Text(l.deleteConfirm),
         ),
       ],
     );

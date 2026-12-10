@@ -101,7 +101,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
       padding: const EdgeInsets.all(AppSpacing.m),
       children: [
         if (widget.account != null) ...[
-          AccountSection(repository: widget.account!, onLanguage: widget.onLanguage ?? (_) {}),
+          AccountSection(
+            repository: widget.account!,
+            onLanguage: widget.onLanguage ?? (_) {},
+            onDeleted: widget.onSignOut,
+          ),
           const Divider(height: AppSpacing.xl),
         ],
         Text(l.prTitleSmall, style: t.bodySmall),

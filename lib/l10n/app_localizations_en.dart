@@ -1064,4 +1064,54 @@ class LEn extends L {
   @override
   String get factsAiNote =>
       'The facts are written by an AI model from well-known sources, so they may contain mistakes.';
+
+  @override
+  String get menuOpen => 'Open menu';
+
+  @override
+  String get menuOnBar => 'On the bottom bar';
+
+  @override
+  String get menuMore => 'More';
+
+  @override
+  String get menuSettings => 'Settings';
+
+  @override
+  String get menuChangeBar => 'Change bar';
+
+  @override
+  String get barTitle => 'Bottom bar';
+
+  @override
+  String get barText =>
+      'Pick 2 to 5 tabs to keep within reach. Drag the handle to change the order. The rest will be in the side menu.';
+
+  @override
+  String barCount(int n, int max) {
+    return 'On the bar ($n of $max)';
+  }
+
+  @override
+  String get barSettingsNote =>
+      '“Settings” always stay in the side menu so you can’t lose them.';
+
+  @override
+  String get barReset => 'Restore defaults';
+
+  @override
+  String get barMin => 'Keep at least 2 tabs on the bar.';
+
+  @override
+  String get barMax => 'The bar fits at most 5 tabs.';
+
+  @override
+  String get barDrag => 'Drag to reorder';
+
+  @override
+  String get locPickTrip => 'Pick a trip to see where your companions are.';
+
+  @override
+  String get locNoTrips =>
+      'You have no trips yet. Add one in the “Expenses” tab.';
 }

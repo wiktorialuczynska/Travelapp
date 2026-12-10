@@ -1074,4 +1074,55 @@ class LDe extends L {
   @override
   String get factsAiNote =>
       'Das Wissenswerte schreibt ein KI-Modell auf Basis bekannter Quellen, daher kann es Fehler enthalten.';
+
+  @override
+  String get menuOpen => 'Menü öffnen';
+
+  @override
+  String get menuOnBar => 'In der unteren Leiste';
+
+  @override
+  String get menuMore => 'Mehr';
+
+  @override
+  String get menuSettings => 'Einstellungen';
+
+  @override
+  String get menuChangeBar => 'Leiste ändern';
+
+  @override
+  String get barTitle => 'Untere Leiste';
+
+  @override
+  String get barText =>
+      'Wähle 2 bis 5 Tabs, die immer griffbereit sein sollen. Die Reihenfolge änderst du am Griff. Der Rest kommt ins Seitenmenü.';
+
+  @override
+  String barCount(int n, int max) {
+    return 'In der Leiste ($n von $max)';
+  }
+
+  @override
+  String get barSettingsNote =>
+      '„Einstellungen“ bleiben immer im Seitenmenü, damit du sie nicht verlierst.';
+
+  @override
+  String get barReset => 'Standard wiederherstellen';
+
+  @override
+  String get barMin => 'Mindestens 2 Tabs müssen in der Leiste bleiben.';
+
+  @override
+  String get barMax => 'In die Leiste passen höchstens 5 Tabs.';
+
+  @override
+  String get barDrag => 'Ziehen zum Sortieren';
+
+  @override
+  String get locPickTrip =>
+      'Wähle eine Reise, um zu sehen, wo deine Mitreisenden sind.';
+
+  @override
+  String get locNoTrips =>
+      'Du hast noch keine Reisen. Lege eine im Tab „Ausgaben“ an.';
 }

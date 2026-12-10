@@ -1071,4 +1071,55 @@ class LEs extends L {
   @override
   String get factsAiNote =>
       'Las curiosidades las escribe un modelo de IA a partir de fuentes conocidas, así que pueden tener errores.';
+
+  @override
+  String get menuOpen => 'Abrir menú';
+
+  @override
+  String get menuOnBar => 'En la barra inferior';
+
+  @override
+  String get menuMore => 'Más';
+
+  @override
+  String get menuSettings => 'Ajustes';
+
+  @override
+  String get menuChangeBar => 'Cambiar barra';
+
+  @override
+  String get barTitle => 'Barra inferior';
+
+  @override
+  String get barText =>
+      'Elige de 2 a 5 pestañas para tener siempre a mano. Cambia el orden arrastrando el asa. El resto estará en el menú lateral.';
+
+  @override
+  String barCount(int n, int max) {
+    return 'En la barra ($n de $max)';
+  }
+
+  @override
+  String get barSettingsNote =>
+      '«Ajustes» está siempre en el menú lateral para que no lo pierdas.';
+
+  @override
+  String get barReset => 'Restaurar predeterminados';
+
+  @override
+  String get barMin => 'Deja al menos 2 pestañas en la barra.';
+
+  @override
+  String get barMax => 'En la barra caben como máximo 5 pestañas.';
+
+  @override
+  String get barDrag => 'Arrastra para reordenar';
+
+  @override
+  String get locPickTrip =>
+      'Elige un viaje para ver dónde están tus compañeros.';
+
+  @override
+  String get locNoTrips =>
+      'Aún no tienes viajes. Añade uno en la pestaña «Gastos».';
 }

@@ -305,5 +305,20 @@
   "factsDailyLimit": "Has llegado al límite de países nuevos de hoy. Vuelve mañana.",
   "factsNotAvailable": "Todavía no hay curiosidades de este país.",
   "factsBusy": "Hay demasiadas solicitudes ahora. Inténtalo en un momento.",
-  "factsAiNote": "Las curiosidades las escribe un modelo de IA a partir de fuentes conocidas, así que pueden tener errores."
+  "factsAiNote": "Las curiosidades las escribe un modelo de IA a partir de fuentes conocidas, así que pueden tener errores.",
+  "menuOpen": "Abrir menú",
+  "menuOnBar": "En la barra inferior",
+  "menuMore": "Más",
+  "menuSettings": "Ajustes",
+  "menuChangeBar": "Cambiar barra",
+  "barTitle": "Barra inferior",
+  "barText": "Elige de 2 a 5 pestañas para tener siempre a mano. Cambia el orden arrastrando el asa. El resto estará en el menú lateral.",
+  "barCount": "En la barra ({n} de {max})",
+  "barSettingsNote": "«Ajustes» está siempre en el menú lateral para que no lo pierdas.",
+  "barReset": "Restaurar predeterminados",
+  "barMin": "Deja al menos 2 pestañas en la barra.",
+  "barMax": "En la barra caben como máximo 5 pestañas.",
+  "barDrag": "Arrastra para reordenar",
+  "locPickTrip": "Elige un viaje para ver dónde están tus compañeros.",
+  "locNoTrips": "Aún no tienes viajes. Añade uno en la pestaña «Gastos»."
 }

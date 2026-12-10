@@ -1068,4 +1068,55 @@ class LPl extends L {
   @override
   String get factsAiNote =>
       'Ciekawostki pisze model AI na podstawie znanych źródeł, więc mogą zawierać błędy.';
+
+  @override
+  String get menuOpen => 'Otwórz menu';
+
+  @override
+  String get menuOnBar => 'Na dolnym pasku';
+
+  @override
+  String get menuMore => 'Więcej';
+
+  @override
+  String get menuSettings => 'Ustawienia';
+
+  @override
+  String get menuChangeBar => 'Zmień pasek';
+
+  @override
+  String get barTitle => 'Dolny pasek';
+
+  @override
+  String get barText =>
+      'Wybierz od 2 do 5 zakładek, które mają być zawsze pod ręką. Kolejność zmienisz, przeciągając za uchwyt. Reszta będzie w menu bocznym.';
+
+  @override
+  String barCount(int n, int max) {
+    return 'Na dole ($n z $max)';
+  }
+
+  @override
+  String get barSettingsNote =>
+      '„Ustawienia” są zawsze w menu bocznym, żeby nie dało się ich zgubić.';
+
+  @override
+  String get barReset => 'Przywróć domyślne';
+
+  @override
+  String get barMin => 'Na dole muszą zostać co najmniej 2 zakładki.';
+
+  @override
+  String get barMax => 'Na dole zmieści się najwyżej 5 zakładek.';
+
+  @override
+  String get barDrag => 'Przeciągnij, żeby zmienić kolejność';
+
+  @override
+  String get locPickTrip =>
+      'Wybierz wyjazd, żeby zobaczyć, gdzie są współtowarzysze.';
+
+  @override
+  String get locNoTrips =>
+      'Nie masz jeszcze wyjazdów. Dodaj wyjazd w zakładce „Wydatki”.';
 }

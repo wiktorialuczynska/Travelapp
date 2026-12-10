@@ -1073,4 +1073,55 @@ class LFr extends L {
   @override
   String get factsAiNote =>
       'Les anecdotes sont rédigées par un modèle d’IA à partir de sources connues : elles peuvent contenir des erreurs.';
+
+  @override
+  String get menuOpen => 'Ouvrir le menu';
+
+  @override
+  String get menuOnBar => 'Dans la barre du bas';
+
+  @override
+  String get menuMore => 'Plus';
+
+  @override
+  String get menuSettings => 'Réglages';
+
+  @override
+  String get menuChangeBar => 'Modifier la barre';
+
+  @override
+  String get barTitle => 'Barre du bas';
+
+  @override
+  String get barText =>
+      'Choisis de 2 à 5 onglets à garder sous la main. Fais glisser la poignée pour changer l’ordre. Le reste sera dans le menu latéral.';
+
+  @override
+  String barCount(int n, int max) {
+    return 'Dans la barre ($n sur $max)';
+  }
+
+  @override
+  String get barSettingsNote =>
+      '« Réglages » reste toujours dans le menu latéral pour ne pas le perdre.';
+
+  @override
+  String get barReset => 'Rétablir par défaut';
+
+  @override
+  String get barMin => 'Garde au moins 2 onglets dans la barre.';
+
+  @override
+  String get barMax => 'La barre contient au plus 5 onglets.';
+
+  @override
+  String get barDrag => 'Fais glisser pour réordonner';
+
+  @override
+  String get locPickTrip =>
+      'Choisis un voyage pour voir où sont tes compagnons.';
+
+  @override
+  String get locNoTrips =>
+      'Tu n’as pas encore de voyage. Ajoute-en un dans l’onglet « Dépenses ».';
 }

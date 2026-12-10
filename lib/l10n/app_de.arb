@@ -305,5 +305,20 @@
   "factsDailyLimit": "Das heutige Limit für neue Länder ist erreicht. Komm morgen wieder.",
   "factsNotAvailable": "Zu diesem Land gibt es noch nichts.",
   "factsBusy": "Gerade gibt es zu viele Anfragen. Versuche es gleich noch einmal.",
-  "factsAiNote": "Das Wissenswerte schreibt ein KI-Modell auf Basis bekannter Quellen, daher kann es Fehler enthalten."
+  "factsAiNote": "Das Wissenswerte schreibt ein KI-Modell auf Basis bekannter Quellen, daher kann es Fehler enthalten.",
+  "menuOpen": "Menü öffnen",
+  "menuOnBar": "In der unteren Leiste",
+  "menuMore": "Mehr",
+  "menuSettings": "Einstellungen",
+  "menuChangeBar": "Leiste ändern",
+  "barTitle": "Untere Leiste",
+  "barText": "Wähle 2 bis 5 Tabs, die immer griffbereit sein sollen. Die Reihenfolge änderst du am Griff. Der Rest kommt ins Seitenmenü.",
+  "barCount": "In der Leiste ({n} von {max})",
+  "barSettingsNote": "„Einstellungen“ bleiben immer im Seitenmenü, damit du sie nicht verlierst.",
+  "barReset": "Standard wiederherstellen",
+  "barMin": "Mindestens 2 Tabs müssen in der Leiste bleiben.",
+  "barMax": "In die Leiste passen höchstens 5 Tabs.",
+  "barDrag": "Ziehen zum Sortieren",
+  "locPickTrip": "Wähle eine Reise, um zu sehen, wo deine Mitreisenden sind.",
+  "locNoTrips": "Du hast noch keine Reisen. Lege eine im Tab „Ausgaben“ an."
 }

@@ -633,5 +633,30 @@
   "factsDailyLimit": "Na dziś wyczerpał się limit nowych krajów. Wróć jutro.",
   "factsNotAvailable": "Ciekawostki o tym kraju są jeszcze niedostępne.",
   "factsBusy": "Teraz jest za dużo zapytań. Spróbuj za chwilę.",
-  "factsAiNote": "Ciekawostki pisze model AI na podstawie znanych źródeł, więc mogą zawierać błędy."
+  "factsAiNote": "Ciekawostki pisze model AI na podstawie znanych źródeł, więc mogą zawierać błędy.",
+  "menuOpen": "Otwórz menu",
+  "menuOnBar": "Na dolnym pasku",
+  "menuMore": "Więcej",
+  "menuSettings": "Ustawienia",
+  "menuChangeBar": "Zmień pasek",
+  "barTitle": "Dolny pasek",
+  "barText": "Wybierz od 2 do 5 zakładek, które mają być zawsze pod ręką. Kolejność zmienisz, przeciągając za uchwyt. Reszta będzie w menu bocznym.",
+  "barCount": "Na dole ({n} z {max})",
+  "@barCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "barSettingsNote": "„Ustawienia” są zawsze w menu bocznym, żeby nie dało się ich zgubić.",
+  "barReset": "Przywróć domyślne",
+  "barMin": "Na dole muszą zostać co najmniej 2 zakładki.",
+  "barMax": "Na dole zmieści się najwyżej 5 zakładek.",
+  "barDrag": "Przeciągnij, żeby zmienić kolejność",
+  "locPickTrip": "Wybierz wyjazd, żeby zobaczyć, gdzie są współtowarzysze.",
+  "locNoTrips": "Nie masz jeszcze wyjazdów. Dodaj wyjazd w zakładce „Wydatki”."
 }

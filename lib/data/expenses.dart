@@ -2,11 +2,16 @@ import 'money.dart';
 
 /// Wspólny wyjazd do rozliczeń.
 class Trip {
-  const Trip({required this.id, required this.name, this.currency = 'PLN'});
+  const Trip({required this.id, required this.name, this.currency = 'PLN', this.budgetMinor});
 
   final String id;
   final String name;
   final String currency;
+
+  /// Budżet całego wyjazdu w walucie wyjazdu; null, gdy nie ustawiony.
+  final int? budgetMinor;
+
+  Trip withBudget(int? budgetMinor) => Trip(id: id, name: name, currency: currency, budgetMinor: budgetMinor);
 }
 
 /// Uczestnik: osoba z kontem, gość (tylko imię) albo zaproszona osoba (nick + e-mail).

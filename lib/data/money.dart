@@ -71,3 +71,11 @@ int convertMinor(int minor, {required String from, required String to, required 
 }
 
 int _pow10(int n) => n == 0 ? 1 : (n == 1 ? 10 : 100);
+
+/// Kwota do pola tekstowego, bez waluty i odstępów: „20,00”, „1500” (jeny).
+String formatAmountInput(int minor, String currency) {
+  final decimals = currencyDecimals(currency);
+  if (decimals == 0) return '$minor';
+  final scale = _pow10(decimals);
+  return '${minor ~/ scale},${(minor % scale).toString().padLeft(decimals, '0')}';
+}

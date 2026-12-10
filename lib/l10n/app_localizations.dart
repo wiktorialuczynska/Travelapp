@@ -1326,6 +1326,72 @@ abstract class L {
   /// In pl, this message translates to:
   /// **'Razem w walucie wyjazdu: {amount}'**
   String exConverted(String amount);
+
+  /// No description provided for @exEditExpense.
+  ///
+  /// In pl, this message translates to:
+  /// **'Popraw wydatek'**
+  String get exEditExpense;
+
+  /// No description provided for @exSaveChanges.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisz zmiany'**
+  String get exSaveChanges;
+
+  /// No description provided for @budTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Budżet'**
+  String get budTitle;
+
+  /// No description provided for @budSet.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ustaw budżet wyjazdu'**
+  String get budSet;
+
+  /// No description provided for @budSpent.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wydane {spent} z {budget}'**
+  String budSpent(String spent, String budget);
+
+  /// No description provided for @budLeft.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zostało {amount}'**
+  String budLeft(String amount);
+
+  /// No description provided for @budOver.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ponad budżet o {amount}'**
+  String budOver(String amount);
+
+  /// No description provided for @budHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Na cały wyjazd, w walucie wyjazdu.'**
+  String get budHint;
+
+  /// No description provided for @budRemove.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń budżet'**
+  String get budRemove;
+
+  /// No description provided for @budSave.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisz'**
+  String get budSave;
+
+  /// No description provided for @budError.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się zapisać budżetu.'**
+  String get budError;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

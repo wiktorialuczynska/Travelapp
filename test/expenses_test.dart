@@ -301,5 +301,98 @@ void main() {
       await tester.pumpAndSettle();
       expect((await repo.trips()).single.currency, 'EUR');
     });
+
+    testWidgets('poprawienie wydatku: kwota, waluta i podział', (tester) async {
+      final repo = InMemoryExpensesRepository();
+      final trip = await repo.createTrip('Rzym', ['Ola']);
+      final ids = (await repo.ledger(trip.id)).members.map((m) => m.id).toList();
+      await repo.addExpense(
+        trip.id,
+        title: 'Pizza',
+        paidBy: ids[0],
+        amountMinor: 8000,
+        shares: splitEqually(8000, ids),
+      );
+      await pumpApp(tester, repo);
+      await tester.tap(find.text(trip.name));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Pizza'));
+      await tester.pumpAndSettle();
+      expect(find.text('Popraw wydatek'), findsOneWidget);
+      expect(find.widgetWithText(TextField, 'Pizza'), findsOneWidget);
+      expect(find.widgetWithText(TextField, '80,00'), findsOneWidget);
+
+      await tester.enterText(find.widgetWithText(TextField, 'Na co?'), 'Pizza i wino');
+      await tester.enterText(find.byKey(const Key('expense-amount')), '20');
+      await tester.tap(find.byKey(const Key('expense-currency')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('EUR').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Na części'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.widgetWithText(TextField, 'Ty'), '50,76');
+      await tester.enterText(find.widgetWithText(TextField, 'Ola'), '33,84');
+      await tester.pump();
+      expect(find.text('Wszystko rozdzielone'), findsOneWidget);
+      await tester.tap(find.text('Zapisz zmiany'));
+      await tester.pumpAndSettle();
+
+      final e = (await repo.ledger(trip.id)).expenses.single;
+      expect(e.title, 'Pizza i wino');
+      expect(e.amountMinor, 8460);
+      expect(e.original?.currency, 'EUR');
+      expect(e.equalSplit, isFalse);
+      expect(e.shares.values.toList(), [5076, 3384]);
+      expect(find.text('Pizza i wino'), findsOneWidget);
+      expect(find.text('20,00 EUR'), findsOneWidget);
+
+      // Ponowne otwarcie pokazuje kwotę w euro i kurs.
+      await tester.tap(find.text('Pizza i wino'));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(TextField, '20,00'), findsOneWidget);
+      expect(find.widgetWithText(TextField, '4,23'), findsOneWidget);
+      expect(find.widgetWithText(TextField, '50,76'), findsOneWidget);
+    });
+
+    testWidgets('budżet wyjazdu: ustawienie, przekroczenie i usunięcie', (tester) async {
+      final repo = InMemoryExpensesRepository();
+      final trip = await repo.createTrip('Rzym', ['Ola']);
+      final ids = (await repo.ledger(trip.id)).members.map((m) => m.id).toList();
+      await repo.addExpense(
+        trip.id,
+        title: 'Hotel',
+        paidBy: ids[0],
+        amountMinor: 120000,
+        shares: splitEqually(120000, ids),
+      );
+      await pumpApp(tester, repo);
+      await tester.tap(find.text(trip.name));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const Key('budget-set')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('budget-amount')), '2000');
+      await tester.pump();
+      await tester.tap(find.text('Zapisz'));
+      await tester.pumpAndSettle();
+      expect(find.text('Zostało 800,00 zł'), findsOneWidget);
+      expect(find.text('Wydane 1 200,00 zł z 2 000,00 zł'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('budget-card')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('budget-amount')), '1000');
+      await tester.pump();
+      await tester.tap(find.text('Zapisz'));
+      await tester.pumpAndSettle();
+      expect(find.text('Ponad budżet o 200,00 zł'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('budget-card')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Usuń budżet'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('budget-set')), findsOneWidget);
+      expect((await repo.trips()).single.budgetMinor, isNull);
+    });
   });
 }

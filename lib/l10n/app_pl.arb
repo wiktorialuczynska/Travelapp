@@ -415,5 +415,40 @@
         "type": "String"
       }
     }
-  }
+  },
+  "exEditExpense": "Popraw wydatek",
+  "exSaveChanges": "Zapisz zmiany",
+  "budTitle": "Budżet",
+  "budSet": "Ustaw budżet wyjazdu",
+  "budSpent": "Wydane {spent} z {budget}",
+  "@budSpent": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "budLeft": "Zostało {amount}",
+  "@budLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budOver": "Ponad budżet o {amount}",
+  "@budOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budHint": "Na cały wyjazd, w walucie wyjazdu.",
+  "budRemove": "Usuń budżet",
+  "budSave": "Zapisz",
+  "budError": "Nie udało się zapisać budżetu."
 }

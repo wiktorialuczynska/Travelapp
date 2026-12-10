@@ -204,5 +204,16 @@
   "exRateLoading": "Getting the rate…",
   "exRateSource": "ECB rate from {date}. You can change it, e.g. to your card's rate.",
   "exRateError": "Could not get the rate. Enter it yourself.",
-  "exConverted": "In the trip currency: {amount}"
+  "exConverted": "In the trip currency: {amount}",
+  "exEditExpense": "Edit expense",
+  "exSaveChanges": "Save changes",
+  "budTitle": "Budget",
+  "budSet": "Set a trip budget",
+  "budSpent": "Spent {spent} of {budget}",
+  "budLeft": "{amount} left",
+  "budOver": "Over budget by {amount}",
+  "budHint": "For the whole trip, in the trip currency.",
+  "budRemove": "Remove budget",
+  "budSave": "Save",
+  "budError": "Could not save the budget."
 }

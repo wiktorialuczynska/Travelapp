@@ -8,12 +8,16 @@ import '../../l10n/app_localizations.dart';
 import 'labels.dart';
 import '../../theme/app_tokens.dart';
 
-/// Nowy wydatek: kwota (także w obcej walucie, z kursem EBC), kto płacił, podział po równo albo na części.
+/// Nowy wydatek albo poprawka zapisanego ([expense]): kwota (także w obcej walucie, z kursem EBC),
+/// kto płacił, podział po równo albo na części.
 class AddExpenseScreen extends StatefulWidget {
-  const AddExpenseScreen({super.key, required this.repository, required this.ledger});
+  const AddExpenseScreen({super.key, required this.repository, required this.ledger, this.expense});
 
   final ExpensesRepository repository;
   final TripLedger ledger;
+
+  /// Wydatek do poprawienia; null przy nowym.
+  final Expense? expense;
 
   @override
   State<AddExpenseScreen> createState() => _AddExpenseScreenState();
@@ -36,6 +40,35 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   ExpenseCategory _category = ExpenseCategory.other;
   bool _equal = true;
   bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final e = widget.expense;
+    if (e == null) return;
+    final trip = widget.ledger.trip.currency;
+    _title.text = e.title;
+    _paidBy = e.paidBy;
+    _category = e.category;
+    _equal = e.equalSplit;
+    final o = e.original;
+    if (o != null) {
+      _currency = o.currency;
+      _amount.text = formatAmountInput(o.amountMinor, o.currency);
+      _rate.text = formatRate(o.rate);
+    } else {
+      _amount.text = formatAmountInput(e.amountMinor, trip);
+    }
+    if (_equal) {
+      _included
+        ..clear()
+        ..addAll(e.shares.keys);
+    } else {
+      for (final s in e.shares.entries) {
+        _parts[s.key]?.text = formatAmountInput(s.value, trip);
+      }
+    }
+  }
 
   @override
   void dispose() {
@@ -126,18 +159,34 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
 
   Future<void> _save() async {
     setState(() => _saving = true);
+    final original = _foreign
+        ? ForeignAmount(amountMinor: _enteredMinor!, currency: _currency, rate: parseRate(_rate.text)!)
+        : null;
+    final tripId = widget.ledger.trip.id;
     try {
-      await widget.repository.addExpense(
-        widget.ledger.trip.id,
-        title: _title.text,
-        paidBy: _paidBy,
-        amountMinor: _amountMinor!,
-        shares: _shares!,
-        category: _category,
-        original: _foreign
-            ? ForeignAmount(amountMinor: _enteredMinor!, currency: _currency, rate: parseRate(_rate.text)!)
-            : null,
-      );
+      final edited = widget.expense;
+      if (edited == null) {
+        await widget.repository.addExpense(
+          tripId,
+          title: _title.text,
+          paidBy: _paidBy,
+          amountMinor: _amountMinor!,
+          shares: _shares!,
+          category: _category,
+          original: original,
+        );
+      } else {
+        await widget.repository.updateExpense(
+          tripId,
+          edited.id,
+          title: _title.text,
+          paidBy: _paidBy,
+          amountMinor: _amountMinor!,
+          shares: _shares!,
+          category: _category,
+          original: original,
+        );
+      }
       if (mounted) Navigator.of(context).pop(true);
     } catch (_) {
       if (!mounted) return;
@@ -153,7 +202,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
     final ledger = widget.ledger;
     void refresh(_) => setState(() {});
     return Scaffold(
-      appBar: AppBar(title: Text(l.exNewExpense)),
+      appBar: AppBar(title: Text(widget.expense == null ? l.exNewExpense : l.exEditExpense)),
       body: ListView(
         padding: const EdgeInsets.all(AppSpacing.m),
         children: [
@@ -288,7 +337,10 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
             ),
           ],
           const SizedBox(height: AppSpacing.l),
-          FilledButton(onPressed: _saving || !_valid ? null : _save, child: Text(l.exSaveExpense)),
+          FilledButton(
+            onPressed: _saving || !_valid ? null : _save,
+            child: Text(widget.expense == null ? l.exSaveExpense : l.exSaveChanges),
+          ),
         ],
       ),
     );

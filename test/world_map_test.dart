@@ -3,6 +3,9 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'test_app.dart';
+
 import 'package:google_fonts/google_fonts.dart';
 import 'package:podrozniczy/data/countries.dart';
 import 'package:podrozniczy/data/country_visits_repository.dart';
@@ -63,7 +66,7 @@ void main() {
   testWidgets('dotknięcie kraju i oznaczenie go jako odwiedzony zapisuje się', (tester) async {
     final repo = InMemoryCountryVisitsRepository();
     await tester.pumpWidget(
-      MaterialApp(
+      testApp(
         home: Scaffold(
           body: WorldMapScreen(repository: repo, countriesLoader: () async => fakeCountries()),
         ),
@@ -90,7 +93,7 @@ void main() {
     addTearDown(tester.view.reset);
     final repo = InMemoryCountryVisitsRepository({'AA': VisitStatus.planned});
     await tester.pumpWidget(
-      MaterialApp(
+      testApp(
         home: Scaffold(
           body: WorldMapScreen(repository: repo, countriesLoader: () async => fakeCountries()),
         ),

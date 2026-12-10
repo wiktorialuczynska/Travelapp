@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'test_app.dart';
+
 import 'package:google_fonts/google_fonts.dart';
 import 'package:podrozniczy/data/expenses_repository.dart';
 import 'package:podrozniczy/data/planner_repository.dart';
@@ -8,12 +11,21 @@ import 'package:podrozniczy/data/auth_service.dart';
 import 'package:podrozniczy/data/country_visits_repository.dart';
 import 'package:podrozniczy/data/profile_repository.dart';
 import 'package:podrozniczy/data/traveler_profile.dart';
+import 'package:podrozniczy/data/account_repository.dart';
 import 'package:podrozniczy/features/auth/login_screen.dart';
+import 'package:podrozniczy/features/onboarding/onboarding_screen.dart';
+import 'package:podrozniczy/features/profile/account_section.dart';
+import 'package:podrozniczy/widgets/avatar.dart';
 
 class FakeAuth implements AuthService {
   String? sentTo;
   String? verified;
+  CodePurpose? verifiedFor;
+  String? signedIn;
+  String? newPassword;
   bool limitReached = false;
+  final accounts = <String, String>{'ola@example.com': 'tajnehaslo'};
+
   @override
   Future<void> sendCode(String email) async {
     if (limitReached) throw const TooManyEmails();
@@ -21,9 +33,32 @@ class FakeAuth implements AuthService {
   }
 
   @override
-  Future<void> verifyCode(String email, String code) async {
-    if (code != '123456') throw Exception('zły kod');
+  Future<void> verifyCode(String email, String code, {CodePurpose purpose = CodePurpose.login}) async {
+    if (code != '123456') throw const AuthFailure(AuthProblem.badCode);
     verified = email;
+    verifiedFor = purpose;
+  }
+
+  @override
+  Future<void> signInWithPassword(String email, String password) async {
+    if (accounts[email] != password) throw const AuthFailure(AuthProblem.wrongPassword);
+    signedIn = email;
+  }
+
+  @override
+  Future<bool> signUp(String email, String password) async {
+    if (accounts.containsKey(email)) throw const AuthFailure(AuthProblem.accountExists);
+    accounts[email] = password;
+    return true;
+  }
+
+  @override
+  Future<void> sendPasswordReset(String email) async => sentTo = email;
+
+  @override
+  Future<void> resetPassword(String email, String code, String newPassword) async {
+    if (code != '123456') throw const AuthFailure(AuthProblem.badCode);
+    this.newPassword = newPassword;
   }
 
   @override
@@ -35,7 +70,7 @@ void main() {
 
   testWidgets('Dolny pasek przełącza cztery zakładki', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(
+      testApp(
         home: HomeShell(
           profiles: InMemoryProfileRepository(),
           visits: InMemoryCountryVisitsRepository.demo(),
@@ -67,7 +102,7 @@ void main() {
   testWidgets('Profil zapisuje zmienione preferencje', (tester) async {
     final repo = InMemoryProfileRepository(const TravelerProfile(interests: {'Jedzenie'}));
     await tester.pumpWidget(
-      MaterialApp(
+      testApp(
         home: HomeShell(
           profiles: repo,
           visits: InMemoryCountryVisitsRepository(),
@@ -93,7 +128,7 @@ void main() {
 
   testWidgets('Logowanie: e-mail, potem kod', (tester) async {
     final auth = FakeAuth();
-    await tester.pumpWidget(MaterialApp(home: LoginScreen(auth: auth)));
+    await tester.pumpWidget(testApp(home: LoginScreen(auth: auth)));
 
     await tester.enterText(find.byKey(const Key('login-email')), 'zly-adres');
     await tester.tap(find.text('Wyślij kod'));
@@ -118,12 +153,127 @@ void main() {
 
   testWidgets('Logowanie: limit maili pokazuje jasny komunikat', (tester) async {
     final auth = FakeAuth()..limitReached = true;
-    await tester.pumpWidget(MaterialApp(home: LoginScreen(auth: auth)));
+    await tester.pumpWidget(testApp(home: LoginScreen(auth: auth)));
     await tester.enterText(find.byKey(const Key('login-email')), 'ola@example.com');
     await tester.tap(find.text('Wyślij kod'));
     await tester.pumpAndSettle();
     expect(find.textContaining('za godzinę'), findsOneWidget);
     expect(find.byKey(const Key('login-code')), findsNothing);
+  });
+
+  testWidgets('Logowanie hasłem: złe hasło, nowe konto z kodem, reset hasła', (tester) async {
+    final auth = FakeAuth();
+    await tester.pumpWidget(testApp(home: LoginScreen(auth: auth)));
+    await tester.tap(find.text('Hasło'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byKey(const Key('login-email')), 'ola@example.com');
+    await tester.enterText(find.byKey(const Key('login-password')), 'krotkie');
+    await tester.tap(find.text('Zaloguj'));
+    await tester.pump();
+    expect(find.text('Hasło musi mieć co najmniej 8 znaków.'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('login-password')), 'zlehaslo1');
+    await tester.tap(find.text('Zaloguj'));
+    await tester.pumpAndSettle();
+    expect(find.text('Zły e-mail albo hasło.'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('login-password')), 'tajnehaslo');
+    await tester.tap(find.text('Zaloguj'));
+    await tester.pumpAndSettle();
+    expect(auth.signedIn, 'ola@example.com');
+
+    await tester.enterText(find.byKey(const Key('login-email')), 'kuba@example.com');
+    await tester.enterText(find.byKey(const Key('login-password')), 'nowehaslo1');
+    await tester.tap(find.text('Załóż konto'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Konto prawie gotowe'), findsOneWidget);
+    await tester.enterText(find.byKey(const Key('login-code')), '123456');
+    await tester.tap(find.text('Zaloguj'));
+    await tester.pumpAndSettle();
+    expect(auth.verifiedFor, CodePurpose.signup);
+
+    await tester.tap(find.text('Zmień e-mail'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Nie pamiętam hasła'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('login-code')), '123456');
+    await tester.enterText(find.byKey(const Key('login-new-password')), 'calkiemnowe1');
+    await tester.tap(find.text('Ustaw nowe hasło'));
+    await tester.pumpAndSettle();
+    expect(auth.newPassword, 'calkiemnowe1');
+  });
+
+  testWidgets('Logowanie po angielsku', (tester) async {
+    await tester.pumpWidget(
+      testApp(
+        home: LoginScreen(auth: FakeAuth()),
+        locale: const Locale('en'),
+      ),
+    );
+    expect(find.text('Send code'), findsOneWidget);
+    expect(find.text('Email code'), findsOneWidget);
+  });
+
+  testWidgets('Powitanie: język, nick i zapis konta', (tester) async {
+    final repo = InMemoryAccountRepository(const Account(email: 'ola.nowak@example.com'));
+    String? language;
+    Account? done;
+    await tester.pumpWidget(
+      testApp(
+        home: OnboardingScreen(
+          account: const Account(email: 'ola.nowak@example.com'),
+          repository: repo,
+          onLanguage: (l) => language = l,
+          onDone: (a) => done = a,
+          pickPhoto: noPhoto,
+        ),
+      ),
+    );
+    await tester.tap(find.byKey(const Key('lang-en')));
+    await tester.pump();
+    expect(language, 'en');
+    await tester.tap(find.text('Dalej'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ola'), findsWidgets);
+
+    await tester.enterText(find.byKey(const Key('onb-nick')), '  ');
+    await tester.tap(find.text('Zaczynamy'));
+    await tester.pump();
+    expect(find.text('Nick musi mieć od 1 do 40 znaków.'), findsOneWidget);
+
+    await tester.enterText(find.byKey(const Key('onb-nick')), 'Olka');
+    await tester.tap(find.text('Zaczynamy'));
+    await tester.pumpAndSettle();
+    expect(done?.nickname, 'Olka');
+    expect(done?.language, 'en');
+    expect(done?.onboarded, isTrue);
+  });
+
+  testWidgets('Profil: zmiana nicku i ustawienie hasła', (tester) async {
+    final repo = InMemoryAccountRepository();
+    await tester.pumpWidget(
+      testApp(
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: AccountSection(repository: repo, onLanguage: (_) {}, pickPhoto: noPhoto),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('account-nick')), 'Wiktoria');
+    await tester.pump();
+    await tester.tap(find.byIcon(Icons.check));
+    await tester.pumpAndSettle();
+    expect((await repo.load()).nickname, 'Wiktoria');
+
+    await tester.tap(find.text('Ustaw hasło'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('set-password')), 'mojehaslo1');
+    await tester.tap(find.text('Zapisz'));
+    await tester.pumpAndSettle();
+    expect(repo.password, 'mojehaslo1');
   });
 
   test('Profil podróżnika: zapis i odczyt wiersza bazy', () {

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'test_app.dart';
+
 import 'package:google_fonts/google_fonts.dart';
 import 'package:podrozniczy/data/planner_repository.dart';
 import 'package:podrozniczy/data/trip_plan.dart';
@@ -36,7 +39,7 @@ Future<void> pumpPlanner(WidgetTester tester, PlannerRepository repo) async {
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
-    MaterialApp(
+    testApp(
       home: Scaffold(body: PlannerScreen(repository: repo)),
     ),
   );

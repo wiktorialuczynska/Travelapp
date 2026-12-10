@@ -668,7 +668,7 @@ abstract class L {
   /// No description provided for @mapHint.
   ///
   /// In pl, this message translates to:
-  /// **'Stuknij kraj, żeby go zaznaczyć. Rozsuń palce, żeby przybliżyć.'**
+  /// **'Przeciągnij, żeby obrócić świat, rozsuń palce, żeby przybliżyć. Stuknij kraj, żeby go zaznaczyć.'**
   String get mapHint;
 
   /// No description provided for @mapWorldShare.
@@ -1612,6 +1612,36 @@ abstract class L {
   /// In pl, this message translates to:
   /// **'Nie udało się otworzyć logowania. Spróbuj ponownie.'**
   String get errSocial;
+
+  /// No description provided for @mapGlobe.
+  ///
+  /// In pl, this message translates to:
+  /// **'Globus'**
+  String get mapGlobe;
+
+  /// No description provided for @mapFlat.
+  ///
+  /// In pl, this message translates to:
+  /// **'Mapa'**
+  String get mapFlat;
+
+  /// No description provided for @mapScratch.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zdrapka'**
+  String get mapScratch;
+
+  /// No description provided for @mapZoomIn.
+  ///
+  /// In pl, this message translates to:
+  /// **'Przybliż'**
+  String get mapZoomIn;
+
+  /// No description provided for @mapZoomOut.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oddal'**
+  String get mapZoomOut;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'test_app.dart';
 
@@ -79,6 +80,11 @@ class FakeAuth implements AuthService {
 
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    // Granice krajów wczytane w poprzednim teście należą do jego (udawanego) czasu: wczytujemy je od nowa.
+    rootBundle.evict('assets/geo/countries.json');
+  });
 
   testWidgets('Dolny pasek przełącza cztery zakładki', (tester) async {
     await tester.pumpWidget(
@@ -95,6 +101,8 @@ void main() {
     expect(find.text('Lizbona, 2 dni'), findsOneWidget);
 
     await tester.tap(find.text('Mapa'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     // Granice krajów wczytują się z pliku: czekamy na prawdziwe I/O.
     for (var i = 0; i < 50 && find.text('Byłam w 13 krajach').evaluate().isEmpty; i++) {
       await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
@@ -109,6 +117,46 @@ void main() {
     await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();
     expect(find.text('Jak lubisz podróżować?'), findsOneWidget);
+  });
+
+  testWidgets('Przesunięcie palcem zmienia zakładkę, a przeciąganie globusa nie', (tester) async {
+    await tester.pumpWidget(
+      testApp(
+        home: HomeShell(
+          profiles: InMemoryProfileRepository(),
+          visits: InMemoryCountryVisitsRepository.demo(),
+          planner: DemoPlannerRepository(delay: Duration.zero),
+          expenses: InMemoryExpensesRepository(demo: true),
+        ),
+      ),
+    );
+    await tester.pump();
+    int selected() => tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex;
+    expect(selected(), 0);
+
+    await tester.fling(find.byKey(const Key('home-pages')), const Offset(-400, 0), 1500);
+    // Mapa jeszcze się wczytuje (kręci się wskaźnik), więc zamiast pumpAndSettle kilka klatek.
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(selected(), 1);
+    for (var i = 0; i < 200 && find.byKey(const Key('world-map')).evaluate().isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await tester.pump();
+    }
+    await tester.drag(find.byKey(const Key('world-map')), const Offset(-300, 0));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(selected(), 1, reason: 'globus się obraca, zakładka zostaje');
+
+    await tester.tap(find.text('Profil'));
+    await tester.pumpAndSettle();
+    expect(selected(), 3);
+    expect(find.text('Jak lubisz podróżować?'), findsOneWidget);
+    await tester.fling(find.byKey(const Key('home-pages')), const Offset(400, 0), 1500);
+    await tester.pumpAndSettle();
+    expect(selected(), 2);
   });
 
   testWidgets('Profil zapisuje zmienione preferencje', (tester) async {
@@ -129,7 +177,12 @@ void main() {
     await tester.tap(find.text('Muzea'));
     await tester.tap(find.text('Luksus'));
     await tester.pump();
-    await tester.scrollUntilVisible(find.text('Zapisz preferencje'), 200, scrollable: find.byType(Scrollable).first);
+    await tester.scrollUntilVisible(
+      find.text('Zapisz preferencje'),
+      200,
+      // Pionowa lista na zakładce Profil (ostatnia z zachowanych zakładek).
+      scrollable: find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).last,
+    );
     await tester.tap(find.text('Zapisz preferencje'));
     await tester.pumpAndSettle();
 

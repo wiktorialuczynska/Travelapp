@@ -93,7 +93,7 @@
   "plErrOffline": "Pas de connexion internet.",
   "mapMyMap": "Ma carte",
   "mapLoadError": "Impossible de charger la carte.",
-  "mapHint": "Touche un pays pour le marquer. Pince pour zoomer.",
+  "mapHint": "Fais glisser pour tourner le monde, pince pour zoomer. Touche un pays pour le marquer.",
   "mapWorldShare": "du monde · {un} sur {total} pays",
   "mapVisited": "Visité",
   "mapPlanned": "Prévu",
@@ -250,5 +250,10 @@
   "loginOr": "ou",
   "continueApple": "Continuer avec Apple",
   "continueGoogle": "Continuer avec Google",
-  "errSocial": "Impossible d'ouvrir la connexion. Réessaie."
+  "errSocial": "Impossible d'ouvrir la connexion. Réessaie.",
+  "mapGlobe": "Globe",
+  "mapFlat": "Carte",
+  "mapScratch": "Carte à gratter",
+  "mapZoomIn": "Zoomer",
+  "mapZoomOut": "Dézoomer"
 }

@@ -166,7 +166,7 @@
   "plErrOffline": "Brak połączenia z internetem.",
   "mapMyMap": "Moja mapa",
   "mapLoadError": "Nie udało się wczytać mapy.",
-  "mapHint": "Stuknij kraj, żeby go zaznaczyć. Rozsuń palce, żeby przybliżyć.",
+  "mapHint": "Przeciągnij, żeby obrócić świat, rozsuń palce, żeby przybliżyć. Stuknij kraj, żeby go zaznaczyć.",
   "mapWorldShare": "świata · {un} z {total} państw",
   "@mapWorldShare": {
     "placeholders": {
@@ -536,5 +536,10 @@
   "loginOr": "albo",
   "continueApple": "Kontynuuj z Apple",
   "continueGoogle": "Kontynuuj z Google",
-  "errSocial": "Nie udało się otworzyć logowania. Spróbuj ponownie."
+  "errSocial": "Nie udało się otworzyć logowania. Spróbuj ponownie.",
+  "mapGlobe": "Globus",
+  "mapFlat": "Mapa",
+  "mapScratch": "Zdrapka",
+  "mapZoomIn": "Przybliż",
+  "mapZoomOut": "Oddal"
 }

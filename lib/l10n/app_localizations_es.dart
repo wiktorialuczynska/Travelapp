@@ -332,7 +332,8 @@ class LEs extends L {
   String get mapLoadError => 'No se pudo cargar el mapa.';
 
   @override
-  String get mapHint => 'Toca un país para marcarlo. Pellizca para hacer zoom.';
+  String get mapHint =>
+      'Arrastra para girar el mundo, pellizca para hacer zoom. Toca un país para marcarlo.';
 
   @override
   String mapWorldShare(int un, int total) {
@@ -882,4 +883,19 @@ class LEs extends L {
   @override
   String get errSocial =>
       'No se pudo abrir el inicio de sesión. Inténtalo de nuevo.';
+
+  @override
+  String get mapGlobe => 'Globo';
+
+  @override
+  String get mapFlat => 'Mapa';
+
+  @override
+  String get mapScratch => 'Mapa rascable';
+
+  @override
+  String get mapZoomIn => 'Acercar';
+
+  @override
+  String get mapZoomOut => 'Alejar';
 }

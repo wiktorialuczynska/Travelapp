@@ -41,7 +41,7 @@ class AppColors {
   static const line = Color(0xFFF5E1DA);
 
   /// Kraje jeszcze nieodwiedzone na mapie.
-  static const unvisited = Color(0xFFF6D8CF);
+  static const unvisited = Color(0xFFF2C4B6);
 
   /// Tekst na akcencie (etykieta hidden gem).
   static const onAccent = Color(0xFFFFFFFF);
@@ -54,6 +54,31 @@ class AppColors {
 
   /// Cień pod krajami na mapie („papierowa” mapa).
   static const mapShadow = Color(0x2923142B);
+
+  /// Morze na globusie i mapie: kolor u góry i u dołu (łagodne przejście).
+  static const globeSeaTop = Color(0xFFFFFBF9);
+  static const globeSeaBottom = Color(0xFFFFEEE8);
+
+  /// Poświata wokół globusa.
+  static const globeGlow = Color(0xFFE2302C);
+
+  /// Złota folia zdrapki: pięć odcieni od lewego górnego do prawego dolnego rogu.
+  static const scratchGold = [
+    Color(0xFFE3B54F),
+    Color(0xFFF9E7AE),
+    Color(0xFFD49B2F),
+    Color(0xFFF6DD92),
+    Color(0xFFC88E25),
+  ];
+
+  /// Kolory odsłoniętych (odwiedzonych) krajów na zdrapce.
+  static const scratchPalette = [
+    Color(0xFFCA201C),
+    Color(0xFF0C7363),
+    Color(0xFFF28C38),
+    Color(0xFF3E7CC4),
+    Color(0xFFB4387A),
+  ];
 
   // --- Tryb ciemny ---
   static const darkBackground = Color(0xFF1C1220);

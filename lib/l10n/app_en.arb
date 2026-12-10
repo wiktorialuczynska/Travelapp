@@ -93,7 +93,7 @@
   "plErrOffline": "No internet connection.",
   "mapMyMap": "My map",
   "mapLoadError": "Could not load the map.",
-  "mapHint": "Tap a country to mark it. Pinch to zoom.",
+  "mapHint": "Drag to turn the world, pinch to zoom. Tap a country to mark it.",
   "mapWorldShare": "of the world · {un} of {total} countries",
   "mapVisited": "Visited",
   "mapPlanned": "Planned",
@@ -250,5 +250,10 @@
   "loginOr": "or",
   "continueApple": "Continue with Apple",
   "continueGoogle": "Continue with Google",
-  "errSocial": "Couldn't open sign-in. Please try again."
+  "errSocial": "Couldn't open sign-in. Please try again.",
+  "mapGlobe": "Globe",
+  "mapFlat": "Map",
+  "mapScratch": "Scratch map",
+  "mapZoomIn": "Zoom in",
+  "mapZoomOut": "Zoom out"
 }

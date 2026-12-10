@@ -330,7 +330,8 @@ class LIt extends L {
   String get mapLoadError => 'Impossibile caricare la mappa.';
 
   @override
-  String get mapHint => 'Tocca un paese per segnarlo. Pizzica per lo zoom.';
+  String get mapHint =>
+      'Trascina per ruotare il mondo, pizzica per lo zoom. Tocca un paese per segnarlo.';
 
   @override
   String mapWorldShare(int un, int total) {
@@ -877,4 +878,19 @@ class LIt extends L {
 
   @override
   String get errSocial => 'Impossibile aprire l\'accesso. Riprova.';
+
+  @override
+  String get mapGlobe => 'Globo';
+
+  @override
+  String get mapFlat => 'Mappa';
+
+  @override
+  String get mapScratch => 'Mappa da grattare';
+
+  @override
+  String get mapZoomIn => 'Ingrandisci';
+
+  @override
+  String get mapZoomOut => 'Riduci';
 }

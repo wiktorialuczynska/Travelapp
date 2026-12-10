@@ -2,8 +2,8 @@
 //  WYGLĄD APLIKACJI — TEN PLIK JEST DLA CIEBIE, WIKA
 //  Wszystkie kolory, czcionki, zaokrąglenia i odstępy są tutaj.
 //  Zmień wartość, zapisz plik, a cała aplikacja się dostosuje.
-//  Wartości są zgodne ze stroną „System wyglądu Podróżniczy”:
-//  https://claude.ai/artifact/AFgEyM5B7GNQhMgTqXFZEF
+//  Styl „D · Pocztówka” + mapa papierowa, wybrane przez Wikę 10.12.2026:
+//  https://claude.ai/artifact/WHRSKZVrMVRhDJruoqcmU1
 //  Kolory zapisujemy jako 0xFF + kod HEX, np. #1F3BFF -> 0xFF1F3BFF.
 // ============================================================
 
@@ -14,39 +14,48 @@ class AppColors {
   AppColors._();
 
   /// Główny kolor (przyciski, aktywna zakładka, odwiedzone kraje).
-  static const primary = Color(0xFF1F3BFF);
+  static const primary = Color(0xFFE2302C);
 
-  /// Akcent: hidden gems, kraje „planuję”, wyróżnienia.
-  static const accent = Color(0xFFFFC83D);
+  /// Akcent (mięta): hidden gems, kraje „planuję”, wyróżnienia.
+  static const accent = Color(0xFF0F8F7B);
 
-  /// Drugi akcent: przypisania na paragonie, ostrzeżenia.
-  static const coral = Color(0xFFFF5A3C);
+  /// Błędy i ostrzeżenia.
+  static const coral = Color(0xFFB3261E);
 
   /// Tekst główny.
-  static const ink = Color(0xFF11142B);
+  static const ink = Color(0xFF23142B);
 
   /// Tekst pomocniczy (podpisy, godziny otwarcia).
-  static const muted = Color(0xFF585D7A);
+  static const muted = Color(0xFF6A5665);
 
   /// Tło ekranów.
   static const background = Color(0xFFFFFFFF);
 
   /// Tło kart i pól.
-  static const surface = Color(0xFFF3F4FC);
+  static const surface = Color(0xFFFFF0EA);
 
   /// Linie i obramowania.
-  static const line = Color(0xFFE3E5F2);
+  static const line = Color(0xFFF5E1DA);
 
   /// Kraje jeszcze nieodwiedzone na mapie.
-  static const unvisited = Color(0xFFC9CDE6);
+  static const unvisited = Color(0xFFF6D8CF);
 
-  /// Tekst na żółtym akcencie (etykieta hidden gem).
-  static const onAccent = Color(0xFF5A3B00);
+  /// Tekst na akcencie (etykieta hidden gem).
+  static const onAccent = Color(0xFFFFFFFF);
+
+  /// Morze pod mapą świata.
+  static const ocean = Color(0xFFFFF5F1);
+
+  /// Siatka południków i równoleżników na mapie.
+  static const mapGrid = Color(0xFFF5E1DA);
+
+  /// Cień pod krajami na mapie („papierowa” mapa).
+  static const mapShadow = Color(0x2923142B);
 
   // --- Tryb ciemny ---
-  static const darkBackground = Color(0xFF0B0F2A);
-  static const darkSurface = Color(0xFF141943);
-  static const darkInk = Color(0xFFEEF0FF);
+  static const darkBackground = Color(0xFF1C1220);
+  static const darkSurface = Color(0xFF2A1D2E);
+  static const darkInk = Color(0xFFFFF3EE);
 }
 
 /// Czcionki (z Google Fonts: https://fonts.google.com).
@@ -54,10 +63,10 @@ class AppFonts {
   AppFonts._();
 
   /// Tytuły i duże liczby.
-  static const display = 'Archivo';
+  static const display = 'Outfit';
 
   /// Zwykły tekst.
-  static const body = 'Inter';
+  static const body = 'Nunito Sans';
 }
 
 /// Rozmiary tekstu (w punktach).
@@ -73,8 +82,11 @@ class AppTextSizes {
 /// Zaokrąglenia rogów.
 class AppRadius {
   AppRadius._();
-  static const card = 16.0;
-  static const button = 12.0;
+  static const card = 22.0;
+  static const button = 99.0;
+
+  /// Pola tekstowe.
+  static const field = 16.0;
   static const chip = 99.0;
 }
 

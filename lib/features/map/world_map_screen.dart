@@ -97,25 +97,30 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
         const SizedBox(height: AppSpacing.m),
         Card(
           clipBehavior: Clip.antiAlias,
-          child: AspectRatio(
-            aspectRatio: 2,
-            child: LayoutBuilder(
-              builder: (context, box) => InteractiveViewer(
-                maxScale: 12,
-                child: GestureDetector(
-                  key: const Key('world-map'),
-                  onTapUp: (d) {
-                    final lon = d.localPosition.dx / box.maxWidth * 360 - 180;
-                    final lat = 90 - d.localPosition.dy / box.maxHeight * 180;
-                    final c = countryAt(countries, lon, lat);
-                    if (c != null) _openCountry(c);
-                  },
-                  child: CustomPaint(
-                    size: Size(box.maxWidth, box.maxHeight),
-                    painter: WorldMapPainter(
-                      countries: countries,
-                      visits: _visits,
-                      border: Theme.of(context).scaffoldBackgroundColor,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(AppRadius.card),
+            child: ColoredBox(
+              color: Theme.of(context).brightness == Brightness.dark ? AppColors.darkSurface : AppColors.ocean,
+              child: AspectRatio(
+                aspectRatio: mapAspectRatio,
+                child: LayoutBuilder(
+                  builder: (context, box) => InteractiveViewer(
+                    maxScale: 12,
+                    child: GestureDetector(
+                      key: const Key('world-map'),
+                      onTapUp: (d) {
+                        final (lon, lat) = mapToLonLat(d.localPosition, Size(box.maxWidth, box.maxHeight));
+                        final c = countryAt(countries, lon, lat);
+                        if (c != null) _openCountry(c);
+                      },
+                      child: CustomPaint(
+                        size: Size(box.maxWidth, box.maxHeight),
+                        painter: WorldMapPainter(
+                          countries: countries,
+                          visits: _visits,
+                          border: Theme.of(context).scaffoldBackgroundColor,
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -183,6 +188,15 @@ String visitedTitle(int n) => switch (n) {
 /// 0.1179 → „11,8%”.
 String formatPercent(double v) => '${(v * 100).toStringAsFixed(1).replaceAll('.', ',')}%';
 
+/// Pokazujemy świat od 84° N do 58° S (bez Antarktydy), w odwzorowaniu walcowym.
+const mapNorth = 84.0, mapSouth = -58.0;
+const mapAspectRatio = 360 / (mapNorth - mapSouth);
+
+/// Punkt na mapie → długość i szerokość geograficzna.
+(double, double) mapToLonLat(Offset p, Size size) =>
+    (p.dx / size.width * 360 - 180, mapNorth - p.dy / size.height * (mapNorth - mapSouth));
+
+/// „Papierowa” mapa: siatka, cień pod lądem i kraje w kolorach statusu.
 class WorldMapPainter extends CustomPainter {
   WorldMapPainter({required this.countries, required this.visits, required this.border});
 
@@ -192,15 +206,44 @@ class WorldMapPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final sx = size.width / 360, sy = size.height / 180;
+    final grid = Paint()
+      ..color = AppColors.mapGrid
+      ..strokeWidth = 1;
+    for (var k = 1; k < 6; k++) {
+      final y = size.height * k / 6;
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), grid);
+    }
+    for (var k = 1; k < 10; k++) {
+      final x = size.width * k / 10;
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), grid);
+    }
+
+    final sx = size.width / 360, sy = size.height / (mapNorth - mapSouth);
+    void toMap() {
+      canvas.scale(sx, sy);
+      canvas.translate(0, -(90 - mapNorth));
+    }
+
+    // Cień: te same kształty przesunięte w prawo i w dół.
     canvas.save();
-    canvas.scale(sx, sy);
+    canvas.translate(size.width * 0.003, size.height * 0.01);
+    toMap();
+    final shadow = Paint()..color = AppColors.mapShadow;
+    for (final c in countries) {
+      if (c.iso != 'AQ') canvas.drawPath(c.path, shadow);
+    }
+    canvas.restore();
+
+    canvas.save();
+    toMap();
     final fill = Paint()..style = PaintingStyle.fill;
     final stroke = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.8 / sx
+      ..strokeWidth = 1.0 / sx
+      ..strokeJoin = StrokeJoin.round
       ..color = border;
     for (final c in countries) {
+      if (c.iso == 'AQ') continue;
       fill.color = switch (visits[c.iso]) {
         VisitStatus.visited => AppColors.primary,
         VisitStatus.planned => AppColors.accent,

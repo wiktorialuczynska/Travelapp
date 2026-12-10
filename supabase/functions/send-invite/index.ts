@@ -9,7 +9,7 @@
 // wysłanie zaproszenia samemu.
 import { createClient } from "@supabase/supabase-js";
 import nodemailer from "nodemailer";
-import { inviteHtml, inviteSubject, inviteText } from "./invite_mail.ts";
+import { inviteHtml, inviteSubject, inviteText, mailLanguage } from "./invite_mail.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -47,7 +47,7 @@ Deno.serve(async (req) => {
     return json({ error: "bad_request" }, 400);
   }
   const memberId = typeof body.member_id === "string" ? body.member_id : "";
-  const language = body.language === "en" ? "en" : "pl";
+  const language = mailLanguage(body.language);
   if (!/^[0-9a-f-]{36}$/i.test(memberId)) return json({ error: "bad_request" }, 400);
 
   const { data: invited } = await admin

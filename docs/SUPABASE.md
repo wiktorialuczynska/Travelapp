@@ -133,7 +133,7 @@ Przycisk „Usuń konto” w Profilu woła funkcję `supabase/functions/delete-a
 
 „Pobierz moje dane” kopiuje do schowka JSON z profilem, mapą, planami i wyjazdami.
 
-Polityka prywatności to `web/privacy.html` (po polsku i angielsku), wdrażana razem z wersją web. **Przed publikacją uzupełnij dane administratora i adres kontaktowy** (pola w nawiasach kwadratowych) i daj ją do sprawdzenia prawnikowi. Adres strony jest w `lib/config/links.dart`; po zakupie domeny zmień go tam.
+Polityka prywatności to `web/privacy.html` w 7 językach aplikacji, wdrażana razem z wersją web i budowana z `tool/privacy/content.json` (patrz `tool/privacy/README.md`). Aplikacja otwiera sekcję w swoim języku. **Przed publikacją uzupełnij dane administratora, adres kontaktowy i datę** (pole `owner` w `content.json`, potem `python3 tool/privacy/build_privacy.py`) i daj ją do sprawdzenia prawnikowi. Adres strony jest w `lib/config/links.dart`; po zakupie domeny zmień go tam.
 
 ## 5c. Mail z zaproszeniem (funkcja `send-invite`)
 

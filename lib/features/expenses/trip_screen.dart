@@ -121,8 +121,8 @@ class _TripScreenState extends State<TripScreen> {
   /// Wysyła maila z zaproszeniem; gdy się nie da, pokazuje zaproszenie do skopiowania.
   Future<void> _sendInvite(Trip trip, String memberId, {required String nickname, required String email}) async {
     final l = L.of(context);
-    // Mail z zaproszeniem jest po polsku albo po angielsku.
-    final language = Localizations.localeOf(context).languageCode == 'pl' ? 'pl' : 'en';
+    // Mail z zaproszeniem jest w języku aplikacji osoby zapraszającej (7 języków).
+    final language = Localizations.localeOf(context).languageCode;
     final result = await widget.repository.sendInvite(trip.id, memberId, language: language);
     if (!mounted) return;
     switch (result) {

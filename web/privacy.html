@@ -3,53 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Podróżniczy: polityka prywatności</title>
+<title>Podróżniczy: polityka prywatności / privacy policy</title>
 <style>
+  /* Kolory jak w lib/theme/app_tokens.dart (wariant A, kontrast WCAG AA). */
   body { margin: 0; background: #FFF0EA; color: #23142B; font: 16px/1.6 "Nunito Sans", system-ui, sans-serif; }
-  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+  main { max-width: 720px; margin: 0 auto; padding: 24px 20px 64px; }
   h1, h2 { font-family: "Outfit", system-ui, sans-serif; font-weight: 800; line-height: 1.2; }
-  h1 { font-size: 30px; color: #E2302C; }
+  h1 { font-size: 30px; color: #CA201C; }
   h2 { font-size: 20px; margin-top: 32px; }
-  a { color: #0F8F7B; }
-  .lang { float: right; font-size: 14px; }
-  .note { background: #F6D8CF; border-radius: 16px; padding: 12px 16px; font-size: 14px; }
-  hr { border: 0; border-top: 1px solid #F5E1DA; margin: 48px 0; }
+  a { color: #0C7363; }
+  nav { font-size: 15px; line-height: 2; }
+  .top { font-size: 14px; }
+  section { border-top: 1px solid #F2C4B6; margin-top: 40px; }
   li { margin-bottom: 6px; }
 </style>
 </head>
 <body>
 <main>
+<nav id="top"><a href="#pl">Polski</a> · <a href="#en">English</a> · <a href="#de">Deutsch</a> · <a href="#es">Español</a> · <a href="#fr">Français</a> · <a href="#it">Italiano</a> · <a href="#uk">Українська</a></nav>
 <section id="pl" lang="pl">
-<a class="lang" href="#en">English</a>
 <h1>Polityka prywatności aplikacji Podróżniczy</h1>
 <p>Obowiązuje od: [data publikacji]</p>
-
 <h2>Kto odpowiada za Twoje dane</h2>
 <p>Administratorem danych jest [imię i nazwisko albo nazwa firmy, adres]. W sprawach danych pisz na [adres e-mail do kontaktu].</p>
-
 <h2>Jakie dane zbieramy i po co</h2>
 <ul>
-  <li><b>Konto:</b> adres e-mail, opcjonalnie hasło (przechowywane tylko jako skrót), nick, zdjęcie profilowe i język aplikacji. Potrzebne, żeby się logować i żeby współtowarzysze wiedzieli, kim jesteś.</li>
+  <li><b>Konto:</b> adres e-mail, opcjonalnie hasło (przechowywane tylko jako skrót), nick, zdjęcie profilowe i język aplikacji. Potrzebne, żeby się logować i żeby współtowarzysze wiedzieli, kim jesteś. Jeśli logujesz się przez Apple albo Google, dostajemy od nich Twój adres e-mail (Apple może podać adres zastępczy).</li>
   <li><b>Mapa:</b> lista krajów, które oznaczysz jako odwiedzone.</li>
   <li><b>Profil podróżnika i plany:</b> rok urodzenia, zainteresowania, tempo i budżet podróży oraz plany ułożone przez planer.</li>
   <li><b>Rozliczenia:</b> wyjazdy, uczestnicy (nicki, a przy zaproszeniach adres e-mail osoby zapraszanej), wydatki, kursy walut i spłaty.</li>
+  <li><b>Zdjęcia paragonów:</b> jeśli zeskanujesz paragon, zdjęcie trafia jednorazowo do modelu AI, który odczytuje kwotę, walutę i kategorię. Zdjęcia nie zapisujemy.</li>
   <li><b>Dane techniczne:</b> dzienniki serwera (np. czas logowania, adres IP) potrzebne do bezpieczeństwa i usuwania błędów.</li>
 </ul>
 <p>Podstawą jest umowa o korzystanie z aplikacji (art. 6 ust. 1 lit. b RODO), a dla dzienników technicznych nasz prawnie uzasadniony interes w bezpieczeństwie usługi (art. 6 ust. 1 lit. f RODO). Nie sprzedajemy danych i nie pokazujemy reklam.</p>
-
 <h2>Komu przekazujemy dane</h2>
 <ul>
   <li><b>Supabase</b>: baza danych, logowanie i pliki. Serwery w Unii Europejskiej (Irlandia).</li>
-  <li><b>Dostawca modelu AI</b> (obecnie Google Gemini, docelowo Anthropic Claude): dostaje tylko to, co potrzebne do ułożenia planu, czyli cel podróży, daty i preferencje. Nie wysyłamy imienia, nicku ani adresu e-mail.</li>
+  <li><b>Dostawca modelu AI</b> (obecnie Google Gemini, docelowo Anthropic Claude): dostaje tylko to, co potrzebne do ułożenia planu (cel podróży, daty i preferencje) albo do odczytania paragonu (zdjęcie paragonu). Nie wysyłamy imienia, nicku ani adresu e-mail.</li>
+  <li><b>Apple i Google</b>: jeśli wybierzesz logowanie przez nich, potwierdzają Twoją tożsamość i przekazują nam adres e-mail.</li>
   <li><b>Dostawca poczty</b>: wysyła kody logowania i zaproszenia na podany adres.</li>
   <li><b>frankfurter.dev</b>: pobieramy z niego kursy walut Europejskiego Banku Centralnego. Nie dostaje żadnych Twoich danych.</li>
   <li><b>GitHub Pages</b>: hostuje wersję w przeglądarce i widzi standardowe dane połączenia (adres IP).</li>
 </ul>
 <p>Część tych firm ma siedzibę poza Europejskim Obszarem Gospodarczym. Wtedy dane są chronione standardowymi klauzulami umownymi Komisji Europejskiej albo innym mechanizmem z art. 46 RODO.</p>
-
 <h2>Jak długo przechowujemy dane</h2>
 <p>Do usunięcia konta. Po usunięciu konta kasujemy profil, zdjęcie, mapę, plany i wyjazdy, w których nie ma innych osób z kontem. We wspólnych wyjazdach zostaje Twój nick i Twoje wydatki, żeby rozliczenia współtowarzyszy się zgadzały, ale bez adresu e-mail. Dzienniki techniczne znikają automatycznie w ciągu kilku dni.</p>
-
 <h2>Twoje prawa</h2>
 <p>Masz prawo do dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia oraz sprzeciwu. W aplikacji, w zakładce Profil, możesz w każdej chwili:</p>
 <ul>
@@ -57,60 +55,257 @@
   <li>usunąć konto (przycisk „Usuń konto”).</li>
 </ul>
 <p>Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa, <a href="https://uodo.gov.pl">uodo.gov.pl</a>).</p>
-
 <h2>Dzieci</h2>
 <p>Aplikacja jest przeznaczona dla osób, które mają co najmniej 16 lat.</p>
-
 <h2>Zmiany</h2>
-<p>O ważnych zmianach tej polityki poinformujemy w aplikacji.</p>
+<p>O ważnych zmianach tej polityki poinformujemy w aplikacji. Wersja polska jest wiążąca; pozostałe języki to tłumaczenia.</p>
+<p class="top"><a href="#top">↑ Inne języki</a></p>
 </section>
 
-<hr>
-
 <section id="en" lang="en">
-<a class="lang" href="#pl">Polski</a>
 <h1>Podróżniczy privacy policy</h1>
-<p>Effective from: [publication date]</p>
-
+<p>Effective from: [data publikacji]</p>
 <h2>Who is responsible for your data</h2>
-<p>The data controller is [full name or company name, address]. For anything about your data, write to [contact e-mail].</p>
-
+<p>The data controller is [imię i nazwisko albo nazwa firmy, adres]. For anything about your data, write to [adres e-mail do kontaktu].</p>
 <h2>What we collect and why</h2>
 <ul>
-  <li><b>Account:</b> e-mail address, optionally a password (stored only as a hash), nickname, profile photo and app language. Needed to sign you in and to show your companions who you are.</li>
+  <li><b>Account:</b> e-mail address, optionally a password (stored only as a hash), nickname, profile photo and app language. Needed to sign you in and to show your companions who you are. If you sign in with Apple or Google, they give us your e-mail address (Apple may give a relay address).</li>
   <li><b>Map:</b> the countries you mark as visited.</li>
   <li><b>Traveller profile and plans:</b> year of birth, interests, travel pace and budget, and the plans made by the planner.</li>
   <li><b>Expenses:</b> trips, participants (nicknames, and the e-mail address of people you invite), expenses, exchange rates and repayments.</li>
+  <li><b>Receipt photos:</b> if you scan a receipt, the photo is sent once to an AI model that reads the amount, currency and category. We do not store the photo.</li>
   <li><b>Technical data:</b> server logs (such as sign-in time and IP address) needed for security and fixing errors.</li>
 </ul>
 <p>The legal basis is the contract for using the app (Art. 6(1)(b) GDPR) and, for technical logs, our legitimate interest in keeping the service secure (Art. 6(1)(f) GDPR). We do not sell data or show ads.</p>
-
 <h2>Who we share data with</h2>
 <ul>
   <li><b>Supabase</b>: database, sign-in and files. Servers in the European Union (Ireland).</li>
-  <li><b>AI model provider</b> (currently Google Gemini, later Anthropic Claude): receives only what is needed to make a plan, such as the destination, dates and preferences. We never send your name, nickname or e-mail address.</li>
+  <li><b>AI model provider</b> (currently Google Gemini, later Anthropic Claude): receives only what is needed to make a plan (destination, dates and preferences) or to read a receipt (the receipt photo). We never send your name, nickname or e-mail address.</li>
+  <li><b>Apple and Google</b>: if you choose to sign in with them, they confirm who you are and pass us your e-mail address.</li>
   <li><b>E-mail provider</b>: sends sign-in codes and invitations to the address given.</li>
   <li><b>frankfurter.dev</b>: we get European Central Bank exchange rates from it. It receives none of your data.</li>
   <li><b>GitHub Pages</b>: hosts the web version and sees standard connection data (IP address).</li>
 </ul>
 <p>Some of these companies are based outside the European Economic Area. In that case your data is protected by the European Commission's standard contractual clauses or another mechanism under Art. 46 GDPR.</p>
-
 <h2>How long we keep data</h2>
 <p>Until you delete your account. When you do, we delete your profile, photo, map, plans and trips with no other account holders. In shared trips your nickname and expenses stay, without your e-mail address, so your companions' balances add up. Technical logs are removed automatically within a few days.</p>
-
 <h2>Your rights</h2>
 <p>You have the right to access, correct and delete your data, to restrict or object to processing, and to data portability. In the app, on the Profile tab, you can at any time:</p>
 <ul>
-  <li>download your data ("Download my data"),</li>
-  <li>delete your account ("Delete account").</li>
+  <li>download your data (“Download my data”),</li>
+  <li>delete your account (“Delete account”).</li>
 </ul>
 <p>You can also complain to your local data protection authority; in Poland that is the President of the Personal Data Protection Office (<a href="https://uodo.gov.pl">uodo.gov.pl</a>).</p>
-
 <h2>Children</h2>
 <p>The app is meant for people aged 16 and over.</p>
-
 <h2>Changes</h2>
-<p>We will tell you in the app about important changes to this policy.</p>
+<p>We will tell you in the app about important changes to this policy. The Polish version is binding; other languages are translations.</p>
+<p class="top"><a href="#top">↑ Other languages</a></p>
+</section>
+
+<section id="de" lang="de">
+<h1>Datenschutzerklärung der App Podróżniczy</h1>
+<p>Gültig ab: [data publikacji]</p>
+<h2>Wer für deine Daten verantwortlich ist</h2>
+<p>Verantwortlich ist [imię i nazwisko albo nazwa firmy, adres]. Bei Fragen zu deinen Daten schreib an [adres e-mail do kontaktu].</p>
+<h2>Welche Daten wir erheben und wozu</h2>
+<ul>
+  <li><b>Konto:</b> E-Mail-Adresse, optional ein Passwort (nur als Hash gespeichert), Spitzname, Profilfoto und App-Sprache. Nötig, damit du dich anmelden kannst und deine Mitreisenden wissen, wer du bist. Wenn du dich mit Apple oder Google anmeldest, erhalten wir von dort deine E-Mail-Adresse (Apple kann eine Weiterleitungsadresse angeben).</li>
+  <li><b>Karte:</b> die Länder, die du als besucht markierst.</li>
+  <li><b>Reiseprofil und Pläne:</b> Geburtsjahr, Interessen, Reisetempo und Budget sowie die vom Planer erstellten Pläne.</li>
+  <li><b>Ausgaben:</b> Reisen, Teilnehmende (Spitznamen und bei Einladungen die E-Mail-Adresse der eingeladenen Person), Ausgaben, Wechselkurse und Rückzahlungen.</li>
+  <li><b>Fotos von Kassenbons:</b> Wenn du einen Kassenbon scannst, wird das Foto einmalig an ein KI-Modell geschickt, das Betrag, Währung und Kategorie ausliest. Das Foto speichern wir nicht.</li>
+  <li><b>Technische Daten:</b> Serverprotokolle (z. B. Anmeldezeit, IP-Adresse), die für Sicherheit und Fehlerbehebung nötig sind.</li>
+</ul>
+<p>Rechtsgrundlage ist der Vertrag über die Nutzung der App (Art. 6 Abs. 1 lit. b DSGVO), für technische Protokolle unser berechtigtes Interesse an einem sicheren Dienst (Art. 6 Abs. 1 lit. f DSGVO). Wir verkaufen keine Daten und zeigen keine Werbung.</p>
+<h2>An wen wir Daten weitergeben</h2>
+<ul>
+  <li><b>Supabase</b>: Datenbank, Anmeldung und Dateien. Server in der Europäischen Union (Irland).</li>
+  <li><b>Anbieter des KI-Modells</b> (derzeit Google Gemini, später Anthropic Claude): erhält nur, was für einen Reiseplan (Ziel, Daten und Vorlieben) oder zum Auslesen eines Kassenbons (Foto des Bons) nötig ist. Name, Spitzname und E-Mail-Adresse schicken wir nie mit.</li>
+  <li><b>Apple und Google</b>: Wenn du dich mit ihnen anmeldest, bestätigen sie deine Identität und geben uns deine E-Mail-Adresse.</li>
+  <li><b>E-Mail-Anbieter</b>: verschickt Anmeldecodes und Einladungen an die angegebene Adresse.</li>
+  <li><b>frankfurter.dev</b>: liefert uns Wechselkurse der Europäischen Zentralbank. Es erhält keine deiner Daten.</li>
+  <li><b>GitHub Pages</b>: hostet die Webversion und sieht übliche Verbindungsdaten (IP-Adresse).</li>
+</ul>
+<p>Einige dieser Unternehmen haben ihren Sitz außerhalb des Europäischen Wirtschaftsraums. Dann sind deine Daten durch Standardvertragsklauseln der Europäischen Kommission oder einen anderen Mechanismus nach Art. 46 DSGVO geschützt.</p>
+<h2>Wie lange wir Daten speichern</h2>
+<p>Bis du dein Konto löschst. Dann löschen wir Profil, Foto, Karte, Pläne und Reisen ohne andere Kontoinhaber. In gemeinsamen Reisen bleiben dein Spitzname und deine Ausgaben ohne E-Mail-Adresse erhalten, damit die Abrechnung deiner Mitreisenden stimmt. Technische Protokolle werden nach wenigen Tagen automatisch gelöscht.</p>
+<h2>Deine Rechte</h2>
+<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. In der App kannst du im Tab Profil jederzeit:</p>
+<ul>
+  <li>deine Daten herunterladen („Meine Daten herunterladen“),</li>
+  <li>dein Konto löschen („Konto löschen“).</li>
+</ul>
+<p>Du kannst dich auch bei deiner Datenschutzaufsichtsbehörde beschweren; in Polen ist das der Präsident des Amts für den Schutz personenbezogener Daten (<a href="https://uodo.gov.pl">uodo.gov.pl</a>).</p>
+<h2>Kinder</h2>
+<p>Die App ist für Personen ab 16 Jahren gedacht.</p>
+<h2>Änderungen</h2>
+<p>Über wichtige Änderungen dieser Erklärung informieren wir in der App. Verbindlich ist die polnische Fassung; andere Sprachen sind Übersetzungen.</p>
+<p class="top"><a href="#top">↑ Andere Sprachen</a></p>
+</section>
+
+<section id="es" lang="es">
+<h1>Política de privacidad de la app Podróżniczy</h1>
+<p>Vigente desde: [data publikacji]</p>
+<h2>Quién es responsable de tus datos</h2>
+<p>El responsable del tratamiento es [imię i nazwisko albo nazwa firmy, adres]. Para cualquier asunto sobre tus datos, escribe a [adres e-mail do kontaktu].</p>
+<h2>Qué datos recogemos y para qué</h2>
+<ul>
+  <li><b>Cuenta:</b> dirección de e-mail, opcionalmente una contraseña (guardada solo como hash), apodo, foto de perfil e idioma de la app. Son necesarios para iniciar sesión y para que tus compañeros sepan quién eres. Si inicias sesión con Apple o Google, ellos nos dan tu e-mail (Apple puede dar una dirección de reenvío).</li>
+  <li><b>Mapa:</b> los países que marcas como visitados.</li>
+  <li><b>Perfil de viajero y planes:</b> año de nacimiento, intereses, ritmo y presupuesto de viaje, y los planes creados por el planificador.</li>
+  <li><b>Gastos:</b> viajes, participantes (apodos y, en las invitaciones, el e-mail de la persona invitada), gastos, tipos de cambio y devoluciones.</li>
+  <li><b>Fotos de tickets:</b> si escaneas un ticket, la foto se envía una sola vez a un modelo de IA que lee el importe, la moneda y la categoría. No guardamos la foto.</li>
+  <li><b>Datos técnicos:</b> registros del servidor (como la hora de inicio de sesión y la dirección IP) necesarios para la seguridad y para corregir errores.</li>
+</ul>
+<p>La base jurídica es el contrato de uso de la app (art. 6.1.b del RGPD) y, para los registros técnicos, nuestro interés legítimo en la seguridad del servicio (art. 6.1.f del RGPD). No vendemos datos ni mostramos anuncios.</p>
+<h2>Con quién compartimos datos</h2>
+<ul>
+  <li><b>Supabase</b>: base de datos, inicio de sesión y archivos. Servidores en la Unión Europea (Irlanda).</li>
+  <li><b>Proveedor del modelo de IA</b> (ahora Google Gemini, más adelante Anthropic Claude): recibe solo lo necesario para crear un plan (destino, fechas y preferencias) o leer un ticket (la foto del ticket). Nunca enviamos tu nombre, apodo ni e-mail.</li>
+  <li><b>Apple y Google</b>: si eliges iniciar sesión con ellos, confirman tu identidad y nos pasan tu e-mail.</li>
+  <li><b>Proveedor de correo</b>: envía los códigos de acceso y las invitaciones a la dirección indicada.</li>
+  <li><b>frankfurter.dev</b>: nos da los tipos de cambio del Banco Central Europeo. No recibe ninguno de tus datos.</li>
+  <li><b>GitHub Pages</b>: aloja la versión web y ve los datos de conexión habituales (dirección IP).</li>
+</ul>
+<p>Algunas de estas empresas tienen sede fuera del Espacio Económico Europeo. En ese caso tus datos están protegidos por las cláusulas contractuales tipo de la Comisión Europea u otro mecanismo del art. 46 del RGPD.</p>
+<h2>Cuánto tiempo guardamos los datos</h2>
+<p>Hasta que eliminas tu cuenta. Entonces borramos tu perfil, foto, mapa, planes y los viajes sin otras personas con cuenta. En los viajes compartidos se quedan tu apodo y tus gastos, sin tu e-mail, para que las cuentas de tus compañeros cuadren. Los registros técnicos se borran solos en pocos días.</p>
+<h2>Tus derechos</h2>
+<p>Tienes derecho a acceder a tus datos, rectificarlos, suprimirlos, limitar u oponerte a su tratamiento y a su portabilidad. En la app, en la pestaña Perfil, puedes en cualquier momento:</p>
+<ul>
+  <li>descargar tus datos («Descargar mis datos»),</li>
+  <li>eliminar tu cuenta («Eliminar cuenta»).</li>
+</ul>
+<p>También puedes reclamar ante la autoridad de protección de datos de tu país; en Polonia es el Presidente de la Oficina de Protección de Datos Personales (<a href="https://uodo.gov.pl">uodo.gov.pl</a>).</p>
+<h2>Menores</h2>
+<p>La app está pensada para personas de 16 años o más.</p>
+<h2>Cambios</h2>
+<p>Te avisaremos en la app de los cambios importantes de esta política. La versión polaca es la vinculante; los demás idiomas son traducciones.</p>
+<p class="top"><a href="#top">↑ Otros idiomas</a></p>
+</section>
+
+<section id="fr" lang="fr">
+<h1>Politique de confidentialité de l’app Podróżniczy</h1>
+<p>En vigueur depuis le : [data publikacji]</p>
+<h2>Qui est responsable de tes données</h2>
+<p>Le responsable du traitement est [imię i nazwisko albo nazwa firmy, adres]. Pour toute question sur tes données, écris à [adres e-mail do kontaktu].</p>
+<h2>Quelles données nous collectons et pourquoi</h2>
+<ul>
+  <li><b>Compte :</b> adresse e-mail, éventuellement un mot de passe (conservé uniquement sous forme de hachage), pseudo, photo de profil et langue de l’app. Nécessaires pour te connecter et pour que tes compagnons de voyage sachent qui tu es. Si tu te connectes avec Apple ou Google, ils nous transmettent ton adresse e-mail (Apple peut fournir une adresse relais).</li>
+  <li><b>Carte :</b> les pays que tu marques comme visités.</li>
+  <li><b>Profil de voyageur et plans :</b> année de naissance, centres d’intérêt, rythme et budget de voyage, ainsi que les plans créés par le planificateur.</li>
+  <li><b>Dépenses :</b> voyages, participants (pseudos et, pour les invitations, l’e-mail de la personne invitée), dépenses, taux de change et remboursements.</li>
+  <li><b>Photos de tickets :</b> si tu scannes un ticket de caisse, la photo est envoyée une seule fois à un modèle d’IA qui lit le montant, la devise et la catégorie. Nous ne conservons pas la photo.</li>
+  <li><b>Données techniques :</b> journaux du serveur (par ex. heure de connexion, adresse IP) nécessaires à la sécurité et à la correction des erreurs.</li>
+</ul>
+<p>La base juridique est le contrat d’utilisation de l’app (art. 6, par. 1, point b) du RGPD) et, pour les journaux techniques, notre intérêt légitime à sécuriser le service (art. 6, par. 1, point f) du RGPD). Nous ne vendons pas de données et n’affichons pas de publicité.</p>
+<h2>Avec qui nous partageons les données</h2>
+<ul>
+  <li><b>Supabase</b> : base de données, connexion et fichiers. Serveurs dans l’Union européenne (Irlande).</li>
+  <li><b>Fournisseur du modèle d’IA</b> (actuellement Google Gemini, plus tard Anthropic Claude) : reçoit uniquement ce qui est nécessaire pour créer un plan (destination, dates et préférences) ou lire un ticket (la photo du ticket). Nous n’envoyons jamais ton nom, ton pseudo ni ton e-mail.</li>
+  <li><b>Apple et Google</b> : si tu choisis de te connecter avec eux, ils confirment ton identité et nous transmettent ton e-mail.</li>
+  <li><b>Fournisseur d’e-mail</b> : envoie les codes de connexion et les invitations à l’adresse indiquée.</li>
+  <li><b>frankfurter.dev</b> : nous fournit les taux de change de la Banque centrale européenne. Il ne reçoit aucune de tes données.</li>
+  <li><b>GitHub Pages</b> : héberge la version web et voit les données de connexion habituelles (adresse IP).</li>
+</ul>
+<p>Certaines de ces entreprises sont établies hors de l’Espace économique européen. Dans ce cas, tes données sont protégées par les clauses contractuelles types de la Commission européenne ou un autre mécanisme prévu à l’art. 46 du RGPD.</p>
+<h2>Combien de temps nous conservons les données</h2>
+<p>Jusqu’à la suppression de ton compte. Nous supprimons alors ton profil, ta photo, ta carte, tes plans et les voyages sans autre titulaire de compte. Dans les voyages partagés, ton pseudo et tes dépenses restent, sans ton e-mail, pour que les comptes de tes compagnons restent justes. Les journaux techniques sont effacés automatiquement en quelques jours.</p>
+<h2>Tes droits</h2>
+<p>Tu as le droit d’accéder à tes données, de les rectifier, de les effacer, d’en limiter le traitement, de t’y opposer et de les récupérer (portabilité). Dans l’app, dans l’onglet Profil, tu peux à tout moment :</p>
+<ul>
+  <li>télécharger tes données (« Télécharger mes données »),</li>
+  <li>supprimer ton compte (« Supprimer le compte »).</li>
+</ul>
+<p>Tu peux aussi déposer une réclamation auprès de l’autorité de protection des données de ton pays ; en Pologne, c’est le Président de l’Office de protection des données personnelles (<a href="https://uodo.gov.pl">uodo.gov.pl</a>).</p>
+<h2>Enfants</h2>
+<p>L’app est destinée aux personnes âgées d’au moins 16 ans.</p>
+<h2>Modifications</h2>
+<p>Nous t’informerons dans l’app des changements importants de cette politique. La version polonaise fait foi ; les autres langues sont des traductions.</p>
+<p class="top"><a href="#top">↑ Autres langues</a></p>
+</section>
+
+<section id="it" lang="it">
+<h1>Informativa sulla privacy dell’app Podróżniczy</h1>
+<p>In vigore dal: [data publikacji]</p>
+<h2>Chi è responsabile dei tuoi dati</h2>
+<p>Il titolare del trattamento è [imię i nazwisko albo nazwa firmy, adres]. Per qualsiasi questione sui tuoi dati scrivi a [adres e-mail do kontaktu].</p>
+<h2>Quali dati raccogliamo e perché</h2>
+<ul>
+  <li><b>Account:</b> indirizzo e-mail, facoltativamente una password (conservata solo come hash), nickname, foto del profilo e lingua dell’app. Servono per accedere e per far sapere ai tuoi compagni di viaggio chi sei. Se accedi con Apple o Google, ci forniscono il tuo indirizzo e-mail (Apple può fornire un indirizzo di inoltro).</li>
+  <li><b>Mappa:</b> i paesi che segni come visitati.</li>
+  <li><b>Profilo di viaggio e piani:</b> anno di nascita, interessi, ritmo e budget di viaggio e i piani creati dal planner.</li>
+  <li><b>Spese:</b> viaggi, partecipanti (nickname e, per gli inviti, l’e-mail della persona invitata), spese, tassi di cambio e rimborsi.</li>
+  <li><b>Foto degli scontrini:</b> se scansioni uno scontrino, la foto viene inviata una sola volta a un modello di IA che legge importo, valuta e categoria. Non conserviamo la foto.</li>
+  <li><b>Dati tecnici:</b> log del server (ad es. ora di accesso, indirizzo IP) necessari per la sicurezza e per correggere gli errori.</li>
+</ul>
+<p>La base giuridica è il contratto di utilizzo dell’app (art. 6, par. 1, lett. b) GDPR) e, per i log tecnici, il nostro legittimo interesse alla sicurezza del servizio (art. 6, par. 1, lett. f) GDPR). Non vendiamo dati e non mostriamo pubblicità.</p>
+<h2>Con chi condividiamo i dati</h2>
+<ul>
+  <li><b>Supabase</b>: database, accesso e file. Server nell’Unione europea (Irlanda).</li>
+  <li><b>Fornitore del modello di IA</b> (ora Google Gemini, in seguito Anthropic Claude): riceve solo ciò che serve per creare un piano (destinazione, date e preferenze) o leggere uno scontrino (la foto dello scontrino). Non inviamo mai il tuo nome, nickname o e-mail.</li>
+  <li><b>Apple e Google</b>: se scegli di accedere con loro, confermano la tua identità e ci trasmettono la tua e-mail.</li>
+  <li><b>Fornitore di posta</b>: invia i codici di accesso e gli inviti all’indirizzo indicato.</li>
+  <li><b>frankfurter.dev</b>: ci fornisce i tassi di cambio della Banca centrale europea. Non riceve nessuno dei tuoi dati.</li>
+  <li><b>GitHub Pages</b>: ospita la versione web e vede i normali dati di connessione (indirizzo IP).</li>
+</ul>
+<p>Alcune di queste aziende hanno sede fuori dallo Spazio economico europeo. In quel caso i tuoi dati sono protetti dalle clausole contrattuali tipo della Commissione europea o da un altro meccanismo previsto dall’art. 46 GDPR.</p>
+<h2>Per quanto tempo conserviamo i dati</h2>
+<p>Fino all’eliminazione del tuo account. A quel punto cancelliamo profilo, foto, mappa, piani e i viaggi senza altri titolari di account. Nei viaggi condivisi restano il tuo nickname e le tue spese, senza e-mail, così i conti dei tuoi compagni tornano. I log tecnici vengono cancellati automaticamente entro pochi giorni.</p>
+<h2>I tuoi diritti</h2>
+<p>Hai diritto di accedere ai tuoi dati, rettificarli, cancellarli, limitarne il trattamento, opporti e ottenerne la portabilità. Nell’app, nella scheda Profilo, puoi in qualsiasi momento:</p>
+<ul>
+  <li>scaricare i tuoi dati («Scarica i miei dati»),</li>
+  <li>eliminare il tuo account («Elimina account»).</li>
+</ul>
+<p>Puoi anche presentare reclamo all’autorità di protezione dei dati del tuo paese; in Polonia è il Presidente dell’Ufficio per la protezione dei dati personali (<a href="https://uodo.gov.pl">uodo.gov.pl</a>).</p>
+<h2>Minori</h2>
+<p>L’app è pensata per persone di almeno 16 anni.</p>
+<h2>Modifiche</h2>
+<p>Ti informeremo nell’app delle modifiche importanti a questa informativa. Fa fede la versione polacca; le altre lingue sono traduzioni.</p>
+<p class="top"><a href="#top">↑ Altre lingue</a></p>
+</section>
+
+<section id="uk" lang="uk">
+<h1>Політика конфіденційності застосунку Podróżniczy</h1>
+<p>Діє з: [data publikacji]</p>
+<h2>Хто відповідає за твої дані</h2>
+<p>Контролером даних є [imię i nazwisko albo nazwa firmy, adres]. З питань щодо даних пиши на [adres e-mail do kontaktu].</p>
+<h2>Які дані ми збираємо і навіщо</h2>
+<ul>
+  <li><b>Акаунт:</b> адреса e-mail, за бажанням пароль (зберігається лише як хеш), нікнейм, фото профілю та мова застосунку. Потрібні, щоб входити і щоб твої супутники знали, хто ти. Якщо ти входиш через Apple або Google, вони передають нам твою адресу e-mail (Apple може надати адресу-переадресацію).</li>
+  <li><b>Мапа:</b> країни, які ти позначаєш як відвідані.</li>
+  <li><b>Профіль мандрівника і плани:</b> рік народження, інтереси, темп і бюджет подорожей та плани, складені планувальником.</li>
+  <li><b>Витрати:</b> поїздки, учасники (нікнейми, а в запрошеннях адреса e-mail запрошеної особи), витрати, курси валют і повернення боргів.</li>
+  <li><b>Фото чеків:</b> якщо ти скануєш чек, фото один раз надсилається моделі ШІ, яка зчитує суму, валюту і категорію. Фото ми не зберігаємо.</li>
+  <li><b>Технічні дані:</b> журнали сервера (наприклад, час входу, IP-адреса), потрібні для безпеки та виправлення помилок.</li>
+</ul>
+<p>Правовою підставою є договір про користування застосунком (ст. 6(1)(b) GDPR), а для технічних журналів наш законний інтерес у безпеці сервісу (ст. 6(1)(f) GDPR). Ми не продаємо дані і не показуємо реклами.</p>
+<h2>Кому ми передаємо дані</h2>
+<ul>
+  <li><b>Supabase</b>: база даних, вхід і файли. Сервери в Європейському Союзі (Ірландія).</li>
+  <li><b>Постачальник моделі ШІ</b> (зараз Google Gemini, згодом Anthropic Claude): отримує лише те, що потрібно для плану (напрямок, дати й уподобання) або для зчитування чека (фото чека). Ми ніколи не надсилаємо твоє ім’я, нікнейм чи e-mail.</li>
+  <li><b>Apple і Google</b>: якщо ти обираєш вхід через них, вони підтверджують твою особу і передають нам твій e-mail.</li>
+  <li><b>Поштовий сервіс</b>: надсилає коди входу та запрошення на вказану адресу.</li>
+  <li><b>frankfurter.dev</b>: дає нам курси валют Європейського центрального банку. Не отримує жодних твоїх даних.</li>
+  <li><b>GitHub Pages</b>: розміщує вебверсію і бачить стандартні дані з’єднання (IP-адресу).</li>
+</ul>
+<p>Деякі з цих компаній розташовані за межами Європейської економічної зони. Тоді твої дані захищені стандартними договірними положеннями Європейської комісії або іншим механізмом зі ст. 46 GDPR.</p>
+<h2>Як довго ми зберігаємо дані</h2>
+<p>До видалення акаунта. Після цього ми видаляємо профіль, фото, мапу, плани та поїздки без інших власників акаунтів. У спільних поїздках залишаються твій нікнейм і витрати, без e-mail, щоб розрахунки супутників сходилися. Технічні журнали видаляються автоматично за кілька днів.</p>
+<h2>Твої права</h2>
+<p>Ти маєш право на доступ до даних, їх виправлення, видалення, обмеження обробки, перенесення та заперечення. У застосунку на вкладці Профіль ти можеш будь-коли:</p>
+<ul>
+  <li>завантажити свої дані («Завантажити мої дані»),</li>
+  <li>видалити акаунт («Видалити акаунт»).</li>
+</ul>
+<p>Ти також можеш подати скаргу до органу захисту даних своєї країни; у Польщі це Голова Управління із захисту персональних даних (<a href="https://uodo.gov.pl">uodo.gov.pl</a>).</p>
+<h2>Діти</h2>
+<p>Застосунок призначений для осіб віком від 16 років.</p>
+<h2>Зміни</h2>
+<p>Про важливі зміни цієї політики ми повідомимо в застосунку. Обов’язковою є польська версія; інші мови є перекладами.</p>
+<p class="top"><a href="#top">↑ Інші мови</a></p>
 </section>
 </main>
 </body>

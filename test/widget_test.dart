@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -20,6 +22,8 @@ import 'package:podrozniczy/features/auth/login_screen.dart';
 import 'package:podrozniczy/features/onboarding/onboarding_screen.dart';
 import 'package:podrozniczy/features/profile/account_section.dart';
 import 'package:podrozniczy/widgets/avatar.dart';
+import 'package:podrozniczy/widgets/google_logo.dart';
+import 'package:podrozniczy/config/links.dart';
 
 class FakeAuth implements AuthService {
   String? sentTo;
@@ -295,6 +299,10 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('login-apple')), findsNothing);
+    expect(
+      find.descendant(of: find.byKey(const Key('login-google')), matching: find.byType(GoogleLogo)),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Kontynuuj z Google'));
     await tester.pumpAndSettle();
     expect(auth.socialSignIn, SocialProvider.google);
@@ -473,5 +481,32 @@ void main() {
     expect(back.tempo, 4);
     expect(back.dailyBudget, 300);
     expect(p.toRow()['interests'], ['Historia', 'Widoki']);
+  });
+
+  test('Logo Google mieści się w siatce 48×48', () {
+    for (final (_, d) in [
+      (0, 'M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0z'),
+      (0, 'M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59H24v9.02h1V20z'),
+    ]) {
+      final b = parseSvgPath(d).getBounds();
+      expect(b.left, greaterThanOrEqualTo(0));
+      expect(b.right, lessThanOrEqualTo(48));
+    }
+    final s = parseSvgPath('M10 10s5 0 10 10').getBounds();
+    expect(s.right, closeTo(20, 0.01));
+    expect(() => parseSvgPath('M0 0a1 1 0 0 0 1 1'), throwsFormatException);
+  });
+
+  test('Polityka prywatności otwiera się w języku aplikacji', () {
+    expect(privacyPolicyUrlFor('pl'), endsWith('privacy.html#pl'));
+    expect(privacyPolicyUrlFor('uk'), endsWith('#uk'));
+    expect(privacyPolicyUrlFor('xx'), endsWith('#en'));
+    final html = File('web/privacy.html').readAsStringSync();
+    for (final lang in privacyPolicyLanguages) {
+      expect(html, contains('<section id="$lang"'), reason: lang);
+    }
+    for (final lang in appLanguages.keys) {
+      expect(privacyPolicyLanguages, contains(lang));
+    }
   });
 }

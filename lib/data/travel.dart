@@ -2,7 +2,15 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 /// Miasto albo lotnisko z kodem IATA (z wyszukiwarki Aviasales).
 class TravelPlace {
-  const TravelPlace({required this.code, required this.name, this.city, this.country = '', this.airport = false});
+  const TravelPlace({
+    required this.code,
+    required this.name,
+    this.city,
+    this.country = '',
+    this.airport = false,
+    this.lat,
+    this.lon,
+  });
 
   final String code;
   final String name;
@@ -11,6 +19,10 @@ class TravelPlace {
   final String? city;
   final String country;
   final bool airport;
+
+  /// Współrzędne (do pogody); null, gdy wyszukiwarka ich nie podała.
+  final double? lat;
+  final double? lon;
 
   /// Nazwa do wyszukiwania połączeń kolejowych i autobusowych (zawsze miasto).
   String get cityName => city ?? name;
@@ -21,6 +33,8 @@ class TravelPlace {
     city: j['city'] as String?,
     country: (j['country'] as String?) ?? '',
     airport: j['type'] == 'airport',
+    lat: (j['lat'] as num?)?.toDouble(),
+    lon: (j['lon'] as num?)?.toDouble(),
   );
 
   @override
@@ -203,20 +217,20 @@ class DemoTravelRepository implements TravelRepository {
   final partnerLinks = <String>[];
 
   static const _places = [
-    TravelPlace(code: 'WAW', name: 'Warszawa', country: 'Polska'),
+    TravelPlace(code: 'WAW', name: 'Warszawa', country: 'Polska', lat: 52.23, lon: 21.01),
     TravelPlace(code: 'WAW', name: 'Lotnisko Chopina', city: 'Warszawa', country: 'Polska', airport: true),
     TravelPlace(code: 'WMI', name: 'Warszawa-Modlin', city: 'Warszawa', country: 'Polska', airport: true),
-    TravelPlace(code: 'KRK', name: 'Kraków', country: 'Polska'),
-    TravelPlace(code: 'GDN', name: 'Gdańsk', country: 'Polska'),
-    TravelPlace(code: 'WRO', name: 'Wrocław', country: 'Polska'),
-    TravelPlace(code: 'LIS', name: 'Lizbona', country: 'Portugalia'),
-    TravelPlace(code: 'OPO', name: 'Porto', country: 'Portugalia'),
-    TravelPlace(code: 'BCN', name: 'Barcelona', country: 'Hiszpania'),
-    TravelPlace(code: 'ROM', name: 'Rzym', country: 'Włochy'),
-    TravelPlace(code: 'PAR', name: 'Paryż', country: 'Francja'),
-    TravelPlace(code: 'BER', name: 'Berlin', country: 'Niemcy'),
-    TravelPlace(code: 'LON', name: 'Londyn', country: 'Wielka Brytania'),
-    TravelPlace(code: 'TYO', name: 'Tokio', country: 'Japonia'),
+    TravelPlace(code: 'KRK', name: 'Kraków', country: 'Polska', lat: 50.06, lon: 19.94),
+    TravelPlace(code: 'GDN', name: 'Gdańsk', country: 'Polska', lat: 54.35, lon: 18.65),
+    TravelPlace(code: 'WRO', name: 'Wrocław', country: 'Polska', lat: 51.11, lon: 17.03),
+    TravelPlace(code: 'LIS', name: 'Lizbona', country: 'Portugalia', lat: 38.72, lon: -9.14),
+    TravelPlace(code: 'OPO', name: 'Porto', country: 'Portugalia', lat: 41.15, lon: -8.61),
+    TravelPlace(code: 'BCN', name: 'Barcelona', country: 'Hiszpania', lat: 41.39, lon: 2.17),
+    TravelPlace(code: 'ROM', name: 'Rzym', country: 'Włochy', lat: 41.9, lon: 12.5),
+    TravelPlace(code: 'PAR', name: 'Paryż', country: 'Francja', lat: 48.86, lon: 2.35),
+    TravelPlace(code: 'BER', name: 'Berlin', country: 'Niemcy', lat: 52.52, lon: 13.4),
+    TravelPlace(code: 'LON', name: 'Londyn', country: 'Wielka Brytania', lat: 51.51, lon: -0.13),
+    TravelPlace(code: 'TYO', name: 'Tokio', country: 'Japonia', lat: 35.68, lon: 139.69),
   ];
 
   @override

@@ -1240,4 +1240,90 @@ class LPl extends L {
 
   @override
   String get trvPickCities => 'Wpisz, skąd i dokąd jedziesz.';
+
+  @override
+  String get navWeather => 'Pogoda';
+
+  @override
+  String get wxIntro =>
+      'Prognoza dla miejsc, w których będziesz. Dodaj miasto i daty pobytu.';
+
+  @override
+  String get wxAdd => 'Dodaj miejsce';
+
+  @override
+  String get wxDatesHelp => 'Kiedy tam będziesz?';
+
+  @override
+  String get wxNoDates => 'bez dat';
+
+  @override
+  String wxForecastFrom(String date) {
+    return 'Prognoza pojawi się ok. $date.';
+  }
+
+  @override
+  String wxClimate(String month, int tmax, int tmin, int rain) {
+    return '$month średnio: $tmax° / $tmin°, opady $rain mm';
+  }
+
+  @override
+  String get wxTripOver => 'Ten pobyt już minął.';
+
+  @override
+  String get wxRemove => 'Usuń';
+
+  @override
+  String get wxChangeDates => 'Zmień daty';
+
+  @override
+  String get wxOptions => 'Opcje miejsca';
+
+  @override
+  String get wxError => 'Nie udało się pobrać pogody. Spróbuj jeszcze raz.';
+
+  @override
+  String get wxEmpty =>
+      'Nie masz jeszcze miejsc. Dodaj miasto, do którego jedziesz.';
+
+  @override
+  String get wxSources =>
+      'Prognoza: MET Norway. Średnie: NASA POWER. Licencja CC BY 4.0.';
+
+  @override
+  String get wxLimit => 'Masz już 30 miejsc. Usuń któreś, żeby dodać nowe.';
+
+  @override
+  String get wxNoCoords =>
+      'Dla tego miejsca nie mamy współrzędnych. Wybierz inne z listy.';
+
+  @override
+  String get wxToday => 'dziś';
+
+  @override
+  String get wxSkyClear => 'słonecznie';
+
+  @override
+  String get wxSkyPartly => 'częściowe zachmurzenie';
+
+  @override
+  String get wxSkyCloudy => 'pochmurno';
+
+  @override
+  String get wxSkyRain => 'deszcz';
+
+  @override
+  String get wxSkySleet => 'deszcz ze śniegiem';
+
+  @override
+  String get wxSkySnow => 'śnieg';
+
+  @override
+  String get wxSkyFog => 'mgła';
+
+  @override
+  String get wxSkyStorm => 'burza';
+
+  @override
+  String get bestTitle => 'Kiedy najlepiej jechać?';
 }

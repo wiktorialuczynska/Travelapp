@@ -1245,4 +1245,92 @@ class LDe extends L {
 
   @override
   String get trvPickCities => 'Gib Start und Ziel ein.';
+
+  @override
+  String get navWeather => 'Wetter';
+
+  @override
+  String get wxIntro =>
+      'Vorhersagen für die Orte, an denen du sein wirst. Füge Stadt und Reisedaten hinzu.';
+
+  @override
+  String get wxAdd => 'Ort hinzufügen';
+
+  @override
+  String get wxDatesHelp => 'Wann bist du dort?';
+
+  @override
+  String get wxNoDates => 'ohne Daten';
+
+  @override
+  String wxForecastFrom(String date) {
+    return 'Die Vorhersage erscheint etwa am $date.';
+  }
+
+  @override
+  String wxClimate(String month, int tmax, int tmin, int rain) {
+    return '$month im Schnitt: $tmax° / $tmin°, Niederschlag $rain mm';
+  }
+
+  @override
+  String get wxTripOver => 'Dieser Aufenthalt ist vorbei.';
+
+  @override
+  String get wxRemove => 'Entfernen';
+
+  @override
+  String get wxChangeDates => 'Daten ändern';
+
+  @override
+  String get wxOptions => 'Optionen';
+
+  @override
+  String get wxError =>
+      'Wetter konnte nicht geladen werden. Versuch es noch einmal.';
+
+  @override
+  String get wxEmpty =>
+      'Noch keine Orte. Füge eine Stadt hinzu, in die du reist.';
+
+  @override
+  String get wxSources =>
+      'Vorhersage: MET Norway. Mittelwerte: NASA POWER. Lizenz CC BY 4.0.';
+
+  @override
+  String get wxLimit =>
+      'Du hast schon 30 Orte. Entferne einen, um einen neuen hinzuzufügen.';
+
+  @override
+  String get wxNoCoords =>
+      'Für diesen Ort fehlen Koordinaten. Wähle einen anderen.';
+
+  @override
+  String get wxToday => 'heute';
+
+  @override
+  String get wxSkyClear => 'sonnig';
+
+  @override
+  String get wxSkyPartly => 'teils bewölkt';
+
+  @override
+  String get wxSkyCloudy => 'bewölkt';
+
+  @override
+  String get wxSkyRain => 'Regen';
+
+  @override
+  String get wxSkySleet => 'Schneeregen';
+
+  @override
+  String get wxSkySnow => 'Schnee';
+
+  @override
+  String get wxSkyFog => 'Nebel';
+
+  @override
+  String get wxSkyStorm => 'Gewitter';
+
+  @override
+  String get bestTitle => 'Wann reist man am besten?';
 }

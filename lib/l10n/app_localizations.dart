@@ -2236,6 +2236,162 @@ abstract class L {
   /// In pl, this message translates to:
   /// **'Wpisz, skąd i dokąd jedziesz.'**
   String get trvPickCities;
+
+  /// No description provided for @navWeather.
+  ///
+  /// In pl, this message translates to:
+  /// **'Pogoda'**
+  String get navWeather;
+
+  /// No description provided for @wxIntro.
+  ///
+  /// In pl, this message translates to:
+  /// **'Prognoza dla miejsc, w których będziesz. Dodaj miasto i daty pobytu.'**
+  String get wxIntro;
+
+  /// No description provided for @wxAdd.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodaj miejsce'**
+  String get wxAdd;
+
+  /// No description provided for @wxDatesHelp.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kiedy tam będziesz?'**
+  String get wxDatesHelp;
+
+  /// No description provided for @wxNoDates.
+  ///
+  /// In pl, this message translates to:
+  /// **'bez dat'**
+  String get wxNoDates;
+
+  /// No description provided for @wxForecastFrom.
+  ///
+  /// In pl, this message translates to:
+  /// **'Prognoza pojawi się ok. {date}.'**
+  String wxForecastFrom(String date);
+
+  /// No description provided for @wxClimate.
+  ///
+  /// In pl, this message translates to:
+  /// **'{month} średnio: {tmax}° / {tmin}°, opady {rain} mm'**
+  String wxClimate(String month, int tmax, int tmin, int rain);
+
+  /// No description provided for @wxTripOver.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ten pobyt już minął.'**
+  String get wxTripOver;
+
+  /// No description provided for @wxRemove.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń'**
+  String get wxRemove;
+
+  /// No description provided for @wxChangeDates.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zmień daty'**
+  String get wxChangeDates;
+
+  /// No description provided for @wxOptions.
+  ///
+  /// In pl, this message translates to:
+  /// **'Opcje miejsca'**
+  String get wxOptions;
+
+  /// No description provided for @wxError.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się pobrać pogody. Spróbuj jeszcze raz.'**
+  String get wxError;
+
+  /// No description provided for @wxEmpty.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie masz jeszcze miejsc. Dodaj miasto, do którego jedziesz.'**
+  String get wxEmpty;
+
+  /// No description provided for @wxSources.
+  ///
+  /// In pl, this message translates to:
+  /// **'Prognoza: MET Norway. Średnie: NASA POWER. Licencja CC BY 4.0.'**
+  String get wxSources;
+
+  /// No description provided for @wxLimit.
+  ///
+  /// In pl, this message translates to:
+  /// **'Masz już 30 miejsc. Usuń któreś, żeby dodać nowe.'**
+  String get wxLimit;
+
+  /// No description provided for @wxNoCoords.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dla tego miejsca nie mamy współrzędnych. Wybierz inne z listy.'**
+  String get wxNoCoords;
+
+  /// No description provided for @wxToday.
+  ///
+  /// In pl, this message translates to:
+  /// **'dziś'**
+  String get wxToday;
+
+  /// No description provided for @wxSkyClear.
+  ///
+  /// In pl, this message translates to:
+  /// **'słonecznie'**
+  String get wxSkyClear;
+
+  /// No description provided for @wxSkyPartly.
+  ///
+  /// In pl, this message translates to:
+  /// **'częściowe zachmurzenie'**
+  String get wxSkyPartly;
+
+  /// No description provided for @wxSkyCloudy.
+  ///
+  /// In pl, this message translates to:
+  /// **'pochmurno'**
+  String get wxSkyCloudy;
+
+  /// No description provided for @wxSkyRain.
+  ///
+  /// In pl, this message translates to:
+  /// **'deszcz'**
+  String get wxSkyRain;
+
+  /// No description provided for @wxSkySleet.
+  ///
+  /// In pl, this message translates to:
+  /// **'deszcz ze śniegiem'**
+  String get wxSkySleet;
+
+  /// No description provided for @wxSkySnow.
+  ///
+  /// In pl, this message translates to:
+  /// **'śnieg'**
+  String get wxSkySnow;
+
+  /// No description provided for @wxSkyFog.
+  ///
+  /// In pl, this message translates to:
+  /// **'mgła'**
+  String get wxSkyFog;
+
+  /// No description provided for @wxSkyStorm.
+  ///
+  /// In pl, this message translates to:
+  /// **'burza'**
+  String get wxSkyStorm;
+
+  /// No description provided for @bestTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kiedy najlepiej jechać?'**
+  String get bestTitle;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

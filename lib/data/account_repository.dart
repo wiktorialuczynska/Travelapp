@@ -187,6 +187,10 @@ class SupabaseAccountRepository implements AccountRepository {
           .from('location_shares')
           .select('trip_id, consented_at, expires_at, ghost, paused_until, lat, lon, accuracy_m, updated_at')
           .eq('user_id', uid),
+      _client
+          .from('weather_places')
+          .select('name, country, lat, lon, start_date, end_date, created_at')
+          .eq('user_id', uid),
     ]);
     return {
       'exported_at': DateTime.now().toUtc().toIso8601String(),
@@ -197,6 +201,7 @@ class SupabaseAccountRepository implements AccountRepository {
       'trip_plans': results[3],
       'trips': results[4],
       'location_sharing': results[5],
+      'weather_places': results[6],
     };
   }
 

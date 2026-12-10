@@ -1125,4 +1125,124 @@ class LDe extends L {
   @override
   String get locNoTrips =>
       'Du hast noch keine Reisen. Lege eine im Tab „Ausgaben“ an.';
+
+  @override
+  String get navTravel => 'Flüge & Fahrten';
+
+  @override
+  String get trvFlights => 'Flüge';
+
+  @override
+  String get trvGround => 'Züge & Busse';
+
+  @override
+  String get trvFrom => 'Von';
+
+  @override
+  String get trvTo => 'Nach';
+
+  @override
+  String get trvSwap => 'Richtung tauschen';
+
+  @override
+  String get trvDepart => 'Hinflug';
+
+  @override
+  String get trvReturn => 'Rückflug';
+
+  @override
+  String get trvAddReturn => 'Rückflug hinzufügen';
+
+  @override
+  String get trvNoReturn => 'Ohne Rückflug';
+
+  @override
+  String trvPeople(int n) {
+    return 'Reisende: $n';
+  }
+
+  @override
+  String get trvLess => 'Weniger Reisende';
+
+  @override
+  String get trvMore => 'Mehr Reisende';
+
+  @override
+  String get trvDirect => 'Nur Direktflüge';
+
+  @override
+  String get trvSearch => 'Suchen';
+
+  @override
+  String get trvPickFirst => 'Wähle Abflug- und Zielort.';
+
+  @override
+  String get trvPlaceHint => 'Stadt oder Flughafen';
+
+  @override
+  String get trvTypeMore => 'Gib mindestens 2 Buchstaben ein.';
+
+  @override
+  String get trvNoPlaces => 'Nichts gefunden.';
+
+  @override
+  String get trvPricesNote =>
+      'Das sind die günstigsten Preise, die Reisende in den letzten Tagen gefunden haben. Aktuellen Preis und Verfügbarkeit siehst du auf der nächsten Seite.';
+
+  @override
+  String get trvCheck => 'Ansehen';
+
+  @override
+  String get trvNonStop => 'direkt';
+
+  @override
+  String trvStops(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Umstiege',
+      one: '1 Umstieg',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trvDuration(int h, int m) {
+    return '$h Std. $m Min.';
+  }
+
+  @override
+  String get trvNoOffers =>
+      'Für diese Strecke und Daten haben wir noch keine Preise. Sieh auf Aviasales nach.';
+
+  @override
+  String get trvNotConfigured =>
+      'Flugpreise erscheinen bald in der App. Suche vorerst auf Aviasales.';
+
+  @override
+  String get trvError =>
+      'Preise konnten nicht geladen werden. Versuch es noch einmal.';
+
+  @override
+  String get trvOpenAviasales => 'Alle Flüge auf Aviasales';
+
+  @override
+  String get trvPartnerNote =>
+      'Tickets kaufst du beim Anbieter. Kaufst du über unseren Link, kann die App eine Provision erhalten, ohne Mehrkosten für dich.';
+
+  @override
+  String get trvGroundText =>
+      'Zug- und Busverbindungen findest du in Google Maps, Tickets in Europa bei Omio.';
+
+  @override
+  String get trvCity => 'Stadt';
+
+  @override
+  String get trvMaps => 'Verbindungen in Google Maps';
+
+  @override
+  String get trvOmio => 'Tickets bei Omio';
+
+  @override
+  String get trvPickCities => 'Gib Start und Ziel ein.';
 }

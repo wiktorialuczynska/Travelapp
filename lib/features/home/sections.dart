@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../l10n/app_localizations.dart';
 
 /// Części aplikacji, które mogą być na dolnym pasku albo w menu bocznym.
-enum AppSection { plan, map, facts, expenses, location, profile }
+enum AppSection { plan, map, facts, expenses, location, travel, profile }
 
 /// Domyślnie na dole: plan, mapa, wydatki, profil. Reszta w menu bocznym.
 const defaultBarSections = [AppSection.plan, AppSection.map, AppSection.expenses, AppSection.profile];
@@ -56,6 +56,7 @@ String sectionLabel(L l, AppSection s) => switch (s) {
   AppSection.facts => l.navFacts,
   AppSection.expenses => l.navExpenses,
   AppSection.location => l.locTitle,
+  AppSection.travel => l.navTravel,
   AppSection.profile => l.navProfile,
 };
 
@@ -65,6 +66,7 @@ IconData sectionIcon(AppSection s, {bool selected = false}) => switch (s) {
   AppSection.facts => selected ? Icons.lightbulb : Icons.lightbulb_outline,
   AppSection.expenses => selected ? Icons.account_balance_wallet : Icons.account_balance_wallet_outlined,
   AppSection.location => selected ? Icons.near_me : Icons.near_me_outlined,
+  AppSection.travel => selected ? Icons.flight_takeoff : Icons.flight_takeoff_outlined,
   AppSection.profile => selected ? Icons.person : Icons.person_outline,
 };
 

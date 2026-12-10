@@ -12,6 +12,7 @@ import 'data/location.dart';
 import 'data/locator.dart';
 import 'data/planner_repository.dart';
 import 'data/profile_repository.dart';
+import 'data/travel.dart';
 import 'features/auth/login_screen.dart';
 import 'features/expenses/expenses_screen.dart';
 import 'features/facts/facts_screen.dart';
@@ -21,6 +22,7 @@ import 'features/location/location_uploader.dart';
 import 'features/map/world_map_screen.dart';
 import 'features/onboarding/onboarding_screen.dart';
 import 'features/planner/planner_screen.dart';
+import 'features/travel/travel_search_screen.dart';
 import 'features/profile/profile_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'theme/app_theme.dart';
@@ -69,6 +71,7 @@ class PodrozniczyApp extends StatelessWidget {
                 expenses: InMemoryExpensesRepository(demo: true),
                 location: InMemoryLocationRepository(demo: true),
                 facts: DemoFactsRepository(),
+                travel: DemoTravelRepository(),
               ),
       ),
     );
@@ -99,6 +102,7 @@ class AuthGate extends StatelessWidget {
             expenses: SupabaseExpensesRepository(client),
             location: SupabaseLocationRepository(client),
             facts: SupabaseFactsRepository(client),
+            travel: SupabaseTravelRepository(client),
             onSignOut: auth.signOut,
           ),
         );
@@ -177,6 +181,7 @@ class HomeShell extends StatefulWidget {
     this.location,
     this.locator = const DeviceLocator(),
     this.facts,
+    this.travel,
   });
 
   final ProfileRepository profiles;
@@ -196,6 +201,9 @@ class HomeShell extends StatefulWidget {
 
   /// Ciekawostki o krajach; null = bez zakładki „Czy wiesz, że…”.
   final FactsRepository? facts;
+
+  /// Wyszukiwarka lotów i przejazdów; null = bez tej sekcji.
+  final TravelRepository? travel;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -221,6 +229,7 @@ class _HomeShellState extends State<HomeShell> {
     if (widget.facts != null) AppSection.facts,
     AppSection.expenses,
     if (widget.location != null) AppSection.location,
+    if (widget.travel != null) AppSection.travel,
     AppSection.profile,
   ];
 
@@ -282,6 +291,7 @@ class _HomeShellState extends State<HomeShell> {
       repository: widget.location!,
       locator: widget.locator,
     ),
+    AppSection.travel => TravelSearchScreen(repository: widget.travel!),
     AppSection.profile => ProfileScreen(
       repository: widget.profiles,
       account: widget.account,

@@ -1030,4 +1030,48 @@ class LDe extends L {
   @override
   String get locOnlyOpen =>
       'Deine Position wird nur gesendet, solange die App geöffnet ist.';
+
+  @override
+  String get navFacts => 'Wissen';
+
+  @override
+  String get factsTitle => 'Wusstest du…';
+
+  @override
+  String get factsSubtitle =>
+      'Wissenswertes über Länder, die du besuchst und planst.';
+
+  @override
+  String get factsPickCountry => 'Land wählen';
+
+  @override
+  String get factsSearch => 'Land suchen';
+
+  @override
+  String get factsShuffle => 'Zufälliges Land';
+
+  @override
+  String get factsOfTheDay => 'Fakt des Tages';
+
+  @override
+  String get factsMore => 'Mehr Wissenswertes';
+
+  @override
+  String get factsLoadError =>
+      'Das Wissenswerte konnte nicht geladen werden. Versuche es erneut.';
+
+  @override
+  String get factsDailyLimit =>
+      'Das heutige Limit für neue Länder ist erreicht. Komm morgen wieder.';
+
+  @override
+  String get factsNotAvailable => 'Zu diesem Land gibt es noch nichts.';
+
+  @override
+  String get factsBusy =>
+      'Gerade gibt es zu viele Anfragen. Versuche es gleich noch einmal.';
+
+  @override
+  String get factsAiNote =>
+      'Das Wissenswerte schreibt ein KI-Modell auf Basis bekannter Quellen, daher kann es Fehler enthalten.';
 }

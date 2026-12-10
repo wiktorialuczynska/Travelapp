@@ -1864,6 +1864,84 @@ abstract class L {
   /// In pl, this message translates to:
   /// **'Pozycja wysyła się tylko wtedy, gdy aplikacja jest otwarta.'**
   String get locOnlyOpen;
+
+  /// No description provided for @navFacts.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ciekawostki'**
+  String get navFacts;
+
+  /// No description provided for @factsTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Czy wiesz, że…'**
+  String get factsTitle;
+
+  /// No description provided for @factsSubtitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ciekawostki o krajach, które odwiedzasz i planujesz.'**
+  String get factsSubtitle;
+
+  /// No description provided for @factsPickCountry.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wybierz kraj'**
+  String get factsPickCountry;
+
+  /// No description provided for @factsSearch.
+  ///
+  /// In pl, this message translates to:
+  /// **'Szukaj kraju'**
+  String get factsSearch;
+
+  /// No description provided for @factsShuffle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Losuj kraj'**
+  String get factsShuffle;
+
+  /// No description provided for @factsOfTheDay.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ciekawostka dnia'**
+  String get factsOfTheDay;
+
+  /// No description provided for @factsMore.
+  ///
+  /// In pl, this message translates to:
+  /// **'Więcej ciekawostek'**
+  String get factsMore;
+
+  /// No description provided for @factsLoadError.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się wczytać ciekawostek. Spróbuj jeszcze raz.'**
+  String get factsLoadError;
+
+  /// No description provided for @factsDailyLimit.
+  ///
+  /// In pl, this message translates to:
+  /// **'Na dziś wyczerpał się limit nowych krajów. Wróć jutro.'**
+  String get factsDailyLimit;
+
+  /// No description provided for @factsNotAvailable.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ciekawostki o tym kraju są jeszcze niedostępne.'**
+  String get factsNotAvailable;
+
+  /// No description provided for @factsBusy.
+  ///
+  /// In pl, this message translates to:
+  /// **'Teraz jest za dużo zapytań. Spróbuj za chwilę.'**
+  String get factsBusy;
+
+  /// No description provided for @factsAiNote.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ciekawostki pisze model AI na podstawie znanych źródeł, więc mogą zawierać błędy.'**
+  String get factsAiNote;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

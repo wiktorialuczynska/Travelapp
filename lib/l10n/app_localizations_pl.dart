@@ -1024,4 +1024,48 @@ class LPl extends L {
   @override
   String get locOnlyOpen =>
       'Pozycja wysyła się tylko wtedy, gdy aplikacja jest otwarta.';
+
+  @override
+  String get navFacts => 'Ciekawostki';
+
+  @override
+  String get factsTitle => 'Czy wiesz, że…';
+
+  @override
+  String get factsSubtitle =>
+      'Ciekawostki o krajach, które odwiedzasz i planujesz.';
+
+  @override
+  String get factsPickCountry => 'Wybierz kraj';
+
+  @override
+  String get factsSearch => 'Szukaj kraju';
+
+  @override
+  String get factsShuffle => 'Losuj kraj';
+
+  @override
+  String get factsOfTheDay => 'Ciekawostka dnia';
+
+  @override
+  String get factsMore => 'Więcej ciekawostek';
+
+  @override
+  String get factsLoadError =>
+      'Nie udało się wczytać ciekawostek. Spróbuj jeszcze raz.';
+
+  @override
+  String get factsDailyLimit =>
+      'Na dziś wyczerpał się limit nowych krajów. Wróć jutro.';
+
+  @override
+  String get factsNotAvailable =>
+      'Ciekawostki o tym kraju są jeszcze niedostępne.';
+
+  @override
+  String get factsBusy => 'Teraz jest za dużo zapytań. Spróbuj za chwilę.';
+
+  @override
+  String get factsAiNote =>
+      'Ciekawostki pisze model AI na podstawie znanych źródeł, więc mogą zawierać błędy.';
 }

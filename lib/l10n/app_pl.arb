@@ -620,5 +620,18 @@
   "locServiceOff": "Lokalizacja w telefonie jest wyłączona. Włącz ją i spróbuj jeszcze raz.",
   "locOpenSettings": "Otwórz ustawienia",
   "locError": "Nie udało się zmienić udostępniania. Spróbuj jeszcze raz.",
-  "locOnlyOpen": "Pozycja wysyła się tylko wtedy, gdy aplikacja jest otwarta."
+  "locOnlyOpen": "Pozycja wysyła się tylko wtedy, gdy aplikacja jest otwarta.",
+  "navFacts": "Ciekawostki",
+  "factsTitle": "Czy wiesz, że…",
+  "factsSubtitle": "Ciekawostki o krajach, które odwiedzasz i planujesz.",
+  "factsPickCountry": "Wybierz kraj",
+  "factsSearch": "Szukaj kraju",
+  "factsShuffle": "Losuj kraj",
+  "factsOfTheDay": "Ciekawostka dnia",
+  "factsMore": "Więcej ciekawostek",
+  "factsLoadError": "Nie udało się wczytać ciekawostek. Spróbuj jeszcze raz.",
+  "factsDailyLimit": "Na dziś wyczerpał się limit nowych krajów. Wróć jutro.",
+  "factsNotAvailable": "Ciekawostki o tym kraju są jeszcze niedostępne.",
+  "factsBusy": "Teraz jest za dużo zapytań. Spróbuj za chwilę.",
+  "factsAiNote": "Ciekawostki pisze model AI na podstawie znanych źródeł, więc mogą zawierać błędy."
 }

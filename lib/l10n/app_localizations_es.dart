@@ -1027,4 +1027,48 @@ class LEs extends L {
   @override
   String get locOnlyOpen =>
       'Tu posición solo se envía mientras la app está abierta.';
+
+  @override
+  String get navFacts => 'Curiosidades';
+
+  @override
+  String get factsTitle => '¿Sabías que…?';
+
+  @override
+  String get factsSubtitle =>
+      'Curiosidades de los países que visitas y planeas.';
+
+  @override
+  String get factsPickCountry => 'Elige un país';
+
+  @override
+  String get factsSearch => 'Buscar país';
+
+  @override
+  String get factsShuffle => 'País al azar';
+
+  @override
+  String get factsOfTheDay => 'Curiosidad del día';
+
+  @override
+  String get factsMore => 'Más curiosidades';
+
+  @override
+  String get factsLoadError =>
+      'No se pudieron cargar las curiosidades. Inténtalo de nuevo.';
+
+  @override
+  String get factsDailyLimit =>
+      'Has llegado al límite de países nuevos de hoy. Vuelve mañana.';
+
+  @override
+  String get factsNotAvailable => 'Todavía no hay curiosidades de este país.';
+
+  @override
+  String get factsBusy =>
+      'Hay demasiadas solicitudes ahora. Inténtalo en un momento.';
+
+  @override
+  String get factsAiNote =>
+      'Las curiosidades las escribe un modelo de IA a partir de fuentes conocidas, así que pueden tener errores.';
 }

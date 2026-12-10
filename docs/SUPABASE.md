@@ -171,6 +171,12 @@ Migracja `20261211120000_lokalizacja.sql` (wgrana) tworzy tabelę `location_shar
 
 Mapa miasta korzysta z kafelków OpenStreetMap (`mapTilesUrl` w `lib/config/links.dart`). Do testów wystarczą, ale **przed betą trzeba przejść na dostawcę z darmowym limitem** (np. MapTiler albo Stadia Maps), bo zasady OpenStreetMap nie pozwalają na duży ruch z aplikacji. Opisy zgody na lokalizację, aparat i zdjęcia są w `ios/Runner/Info.plist`.
 
+## 5f. Ciekawostki (funkcja `country-facts`, zakładka „Czy wiesz, że…”)
+
+Migracja `20261211140000_ciekawostki.sql` (wgrana) tworzy tabelę `country_facts` ze wspólnymi ciekawostkami (kraj + język) i tabelę `fact_requests` z zużyciem modelu. Pierwsze zapytanie o kraj w danym języku pisze 6–8 ciekawostek modelem planera (te same sekrety: `PLANNER_PROVIDER`, `GEMINI_API_KEY` albo `ANTHROPIC_API_KEY`) i zapisuje je w bazie; potem aplikacja czyta je prosto z tabeli, bez kosztu. Do modelu idzie tylko kod i nazwa kraju. Opcjonalne sekrety: `FACTS_MODEL` (inny model) i `FACTS_DAILY_LIMIT` (nowe kraje na osobę na dobę, domyślnie 20).
+
+Złą ciekawostkę poprawisz w panelu Supabase: Table Editor → `country_facts`, kolumna `facts`.
+
 ## 6. Wersja w przeglądarce (testy na iPhonie bez Maca)
 
 Strona stoi na GitHub Pages w osobnym repo `podrozniczy-web` (tylko zbudowane pliki): https://wiktorialuczynska.github.io/podrozniczy-web/

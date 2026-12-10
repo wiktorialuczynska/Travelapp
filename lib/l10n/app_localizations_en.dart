@@ -796,4 +796,43 @@ class LEn extends L {
 
   @override
   String get deleteDone => 'Your account has been deleted.';
+
+  @override
+  String invMailed(String email) {
+    return 'We sent an invitation to $email.';
+  }
+
+  @override
+  String get invTooSoon =>
+      'An invitation to this person went out a moment ago. Try again in a few minutes.';
+
+  @override
+  String get invShareTitle => 'Send the invitation yourself';
+
+  @override
+  String invShareBody(String email) {
+    return 'We couldn\'t send the e-mail automatically. Copy the invitation and send it to $email, e.g. by text message.';
+  }
+
+  @override
+  String invShareText(String trip, String nick, String email, String url) {
+    return 'Join my trip “$trip” on Podróżniczy! Your nickname: $nick. Sign in with $email here: $url and join with one tap.';
+  }
+
+  @override
+  String get invCopy => 'Copy invitation';
+
+  @override
+  String get invCopied => 'Invitation copied.';
+
+  @override
+  String get invResend => 'Send the e-mail again';
+
+  @override
+  String invOptionsTitle(String nick) {
+    return 'Invitation for $nick';
+  }
+
+  @override
+  String get close => 'Close';
 }

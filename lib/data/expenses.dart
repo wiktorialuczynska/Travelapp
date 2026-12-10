@@ -118,6 +118,21 @@ class FxQuote {
   final DateTime date;
 }
 
+/// Wynik wysyłki maila z zaproszeniem.
+enum InviteDelivery {
+  /// Mail wysłany.
+  sent,
+
+  /// Serwer nie ma ustawionej poczty: zaproszenie trzeba wysłać samemu.
+  notConfigured,
+
+  /// Mail do tej osoby wyszedł przed chwilą (limit: raz na 10 minut).
+  tooSoon,
+
+  /// Nie udało się (sieć, limit dzienny, błąd poczty).
+  failed,
+}
+
 /// Spłata: [from] oddał [to] pieniądze.
 class Settlement {
   const Settlement({required this.id, required this.from, required this.to, required this.amountMinor});

@@ -100,6 +100,18 @@ Przycisk „Usuń konto” w Profilu woła funkcję `supabase/functions/delete-a
 
 Polityka prywatności to `web/privacy.html` (po polsku i angielsku), wdrażana razem z wersją web. **Przed publikacją uzupełnij dane administratora i adres kontaktowy** (pola w nawiasach kwadratowych) i daj ją do sprawdzenia prawnikowi. Adres strony jest w `lib/config/links.dart`; po zakupie domeny zmień go tam.
 
+## 5c. Mail z zaproszeniem (funkcja `send-invite`)
+
+Po dodaniu osoby z adresem e-mail aplikacja woła `supabase/functions/send-invite`, która wysyła maila z nazwą wyjazdu, nickiem i linkiem do aplikacji (po polsku albo angielsku, w języku zapraszającego). Wysyła tylko uczestnik tego wyjazdu, tylko na adres z zaproszenia, najwyżej raz na 10 minut do jednej osoby i 30 maili na dobę od jednej osoby (`trip_members.invite_sent_at`). Osobę, która jeszcze nie dołączyła, można stuknąć na liście uczestników, żeby wysłać maila ponownie albo skopiować zaproszenie.
+
+Poczta idzie przez SMTP na porcie 465 (porty 25 i 587 są zablokowane w funkcjach Supabase). Ustaw w panelu: **Edge Functions → Secrets** (nie wklejaj tych wartości do czatu ani do repo):
+
+- `SMTP_USER`: adres Gmail, z którego wysyłasz,
+- `SMTP_PASS`: hasło aplikacji Google (to samo, co w ustawieniach SMTP logowania),
+- opcjonalnie `SMTP_HOST` (domyślnie `smtp.gmail.com`), `MAIL_FROM` (np. `Podróżniczy <adres@gmail.com>`) i `APP_URL` (adres aplikacji w linku).
+
+Bez tych sekretów funkcja odpowiada `not_configured`, a aplikacja pokazuje zaproszenie do skopiowania i wysłania samemu. Przed betą przejdziemy na domenę i Resend.
+
 ## 6. Wersja w przeglądarce (testy na iPhonie bez Maca)
 
 Strona stoi na GitHub Pages w osobnym repo `podrozniczy-web` (tylko zbudowane pliki): https://wiktorialuczynska.github.io/podrozniczy-web/

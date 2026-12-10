@@ -13,8 +13,11 @@ abstract class ExpensesRepository {
   Future<void> addMember(String tripId, String name);
 
   /// Zaprasza osobę po e-mailu; [nickname] to nazwa widoczna na wyjeździe.
-  /// Osoba dołącza po zalogowaniu tym adresem i przyjęciu zaproszenia.
-  Future<void> inviteMember(String tripId, {required String email, required String nickname});
+  /// Osoba dołącza po zalogowaniu tym adresem i przyjęciu zaproszenia. Zwraca id nowego uczestnika.
+  Future<String> inviteMember(String tripId, {required String email, required String nickname});
+
+  /// Wysyła maila z zaproszeniem do zaproszonego uczestnika [memberId], w języku [language].
+  Future<InviteDelivery> sendInvite(String tripId, String memberId, {String language = 'pl'});
 
   /// Zaproszenia czekające na zalogowaną osobę.
   Future<List<TripInvite>> invites();
@@ -136,11 +139,25 @@ class InMemoryExpensesRepository implements ExpensesRepository {
       _members[tripId]!.add(Member(id: _id(), name: name.trim()));
 
   @override
-  Future<void> inviteMember(String tripId, {required String email, required String nickname}) async {
+  Future<String> inviteMember(String tripId, {required String email, required String nickname}) async {
     final members = _members[tripId]!;
     final e = email.trim().toLowerCase();
     if (members.any((m) => m.invitedEmail == e)) throw StateError('already_invited');
-    members.add(Member(id: _id(), name: nickname.trim(), invitedEmail: e));
+    final id = _id();
+    members.add(Member(id: id, name: nickname.trim(), invitedEmail: e));
+    return id;
+  }
+
+  /// Co zwraca [sendInvite]; w demo poczty nie ma, więc zaproszenie wysyła się samemu.
+  InviteDelivery inviteDelivery = InviteDelivery.notConfigured;
+
+  /// Do kogo „wysłaliśmy” maila (do testów).
+  final sentInvites = <String>[];
+
+  @override
+  Future<InviteDelivery> sendInvite(String tripId, String memberId, {String language = 'pl'}) async {
+    if (inviteDelivery == InviteDelivery.sent) sentInvites.add(memberId);
+    return inviteDelivery;
   }
 
   /// Zaproszenia do pokazania w trybie demo/testach.
@@ -358,16 +375,33 @@ class SupabaseExpensesRepository implements ExpensesRepository {
       _client.from('trip_members').insert({'trip_id': tripId, 'display_name': name.trim()});
 
   @override
-  Future<void> inviteMember(String tripId, {required String email, required String nickname}) async {
+  Future<String> inviteMember(String tripId, {required String email, required String nickname}) async {
     try {
-      await _client.from('trip_members').insert({
-        'trip_id': tripId,
-        'display_name': nickname.trim(),
-        'invite_email': email.trim().toLowerCase(),
-      });
+      final row = await _client
+          .from('trip_members')
+          .insert({'trip_id': tripId, 'display_name': nickname.trim(), 'invite_email': email.trim().toLowerCase()})
+          .select('id')
+          .single();
+      return row['id'] as String;
     } on PostgrestException catch (e) {
       if (e.code == '23505') throw StateError('already_invited');
       rethrow;
+    }
+  }
+
+  @override
+  Future<InviteDelivery> sendInvite(String tripId, String memberId, {String language = 'pl'}) async {
+    try {
+      final res = await _client.functions.invoke('send-invite', body: {'member_id': memberId, 'language': language});
+      final data = res.data as Map<String, dynamic>;
+      if (data['sent'] == true) return InviteDelivery.sent;
+      return switch (data['reason']) {
+        'not_configured' => InviteDelivery.notConfigured,
+        'too_soon' => InviteDelivery.tooSoon,
+        _ => InviteDelivery.failed,
+      };
+    } catch (_) {
+      return InviteDelivery.failed;
     }
   }
 

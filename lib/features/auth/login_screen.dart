@@ -5,6 +5,7 @@ import '../../config/links.dart';
 import '../../data/auth_service.dart';
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_tokens.dart';
+import '../../widgets/google_logo.dart';
 
 enum _Mode { code, password }
 
@@ -172,10 +173,13 @@ class _LoginScreenState extends State<LoginScreen> {
       const SizedBox(height: AppSpacing.s),
     ],
     if (_social.contains(SocialProvider.google))
-      OutlinedButton(
+      // Wygląd zgodny z zasadami Google: jasny przycisk z kolorowym logo „G”.
+      OutlinedButton.icon(
         key: const Key('login-google'),
+        style: OutlinedButton.styleFrom(backgroundColor: Colors.white, foregroundColor: const Color(0xFF1F1F1F)),
         onPressed: _busy ? null : () => _signInWith(l, SocialProvider.google),
-        child: Text(l.continueGoogle),
+        icon: const GoogleLogo(),
+        label: Text(l.continueGoogle),
       ),
   ];
 

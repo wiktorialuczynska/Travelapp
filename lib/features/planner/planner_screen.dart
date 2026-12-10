@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/planner_repository.dart';
 import '../../data/trip_plan.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_tokens.dart';
 import '../../widgets/tag.dart';
 
@@ -68,7 +69,8 @@ class _PlannerScreenState extends State<PlannerScreen> {
         _feedback.clear();
       });
     } on PlannerException catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.message)));
+      if (mounted)
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(plannerErrorText(L.of(context), e.code))));
     } finally {
       if (mounted) setState(() => _working = false);
     }
@@ -76,7 +78,16 @@ class _PlannerScreenState extends State<PlannerScreen> {
 
   void _create() {
     if (_destination.text.trim().isEmpty) return;
-    _run(() => widget.repository.create(TripRequest(destination: _destination.text, days: _days, notes: _notes.text)));
+    _run(
+      () => widget.repository.create(
+        TripRequest(
+          destination: _destination.text,
+          days: _days,
+          notes: _notes.text,
+          language: Localizations.localeOf(context).languageCode,
+        ),
+      ),
+    );
   }
 
   void _refine() {
@@ -96,31 +107,32 @@ class _PlannerScreenState extends State<PlannerScreen> {
 
   Widget _buildForm(BuildContext context, {required bool canCancel}) {
     final t = Theme.of(context).textTheme;
+    final l = L.of(context);
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.m),
       children: [
-        Text('Nowy plan', style: t.headlineMedium),
+        Text(l.plNewPlan, style: t.headlineMedium),
         const SizedBox(height: AppSpacing.xs),
-        Text('Planer weźmie pod uwagę Twoje zainteresowania, tempo i budżet z profilu.', style: t.bodySmall),
+        Text(l.plIntro, style: t.bodySmall),
         const SizedBox(height: AppSpacing.m),
         TextField(
           controller: _destination,
           textCapitalization: TextCapitalization.words,
-          decoration: const InputDecoration(labelText: 'Dokąd jedziesz?', hintText: 'np. Lizbona'),
+          decoration: InputDecoration(labelText: l.plDestination, hintText: l.plDestinationHint),
           onChanged: (_) => setState(() {}),
         ),
         const SizedBox(height: AppSpacing.m),
         Row(
           children: [
-            Expanded(child: Text('Liczba dni', style: t.bodyMedium)),
+            Expanded(child: Text(l.plDays, style: t.bodyMedium)),
             IconButton(
-              tooltip: 'Mniej dni',
+              tooltip: l.plFewerDays,
               onPressed: _days > 1 ? () => setState(() => _days--) : null,
               icon: const Icon(Icons.remove_circle_outline),
             ),
             Text('$_days', style: t.titleMedium),
             IconButton(
-              tooltip: 'Więcej dni',
+              tooltip: l.plMoreDays,
               onPressed: _days < 14 ? () => setState(() => _days++) : null,
               icon: const Icon(Icons.add_circle_outline),
             ),
@@ -132,33 +144,30 @@ class _PlannerScreenState extends State<PlannerScreen> {
           maxLength: 500,
           maxLines: 3,
           minLines: 1,
-          decoration: const InputDecoration(
-            labelText: 'Coś jeszcze? (opcjonalnie)',
-            hintText: 'np. jedziemy z dzieckiem, bez muzeów',
-          ),
+          decoration: InputDecoration(labelText: l.plNotes, hintText: l.plNotesHint),
         ),
         const SizedBox(height: AppSpacing.m),
-        FilledButton(onPressed: _destination.text.trim().isEmpty ? null : _create, child: const Text('Ułóż plan')),
-        if (canCancel)
-          TextButton(onPressed: () => setState(() => _showForm = false), child: const Text('Wróć do planu')),
+        FilledButton(onPressed: _destination.text.trim().isEmpty ? null : _create, child: Text(l.plCreate)),
+        if (canCancel) TextButton(onPressed: () => setState(() => _showForm = false), child: Text(l.plBackToPlan)),
       ],
     );
   }
 
   Widget _buildPlan(BuildContext context, PlanVersion current) {
     final t = Theme.of(context).textTheme;
+    final l = L.of(context);
     final plan = current.plan;
     final day = _day < plan.days.length ? _day : 0;
     final stops = plan.days.isEmpty ? const <PlanStop>[] : plan.days[day].stops;
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.m),
       children: [
-        Text('Plan · wersja ${current.version}', style: t.bodySmall),
-        Text('${plan.title}, ${daysLabel(plan.days.length)}', style: t.headlineMedium),
+        Text(l.plVersion(current.version), style: t.bodySmall),
+        Text(l.plTitle(plan.title, l.plDaysCount(plan.days.length)), style: t.headlineMedium),
         const SizedBox(height: AppSpacing.s),
         Wrap(
           spacing: AppSpacing.s,
-          children: [Tag('szac. ${formatPln(plan.totalCostPln)} / os.', color: AppColors.accent)],
+          children: [Tag(l.plCostPerPerson(formatPln(plan.totalCostPln)), color: AppColors.accent)],
         ),
         if (plan.summary.isNotEmpty) ...[const SizedBox(height: AppSpacing.s), Text(plan.summary, style: t.bodyMedium)],
         const SizedBox(height: AppSpacing.m),
@@ -170,7 +179,7 @@ class _PlannerScreenState extends State<PlannerScreen> {
                 Padding(
                   padding: const EdgeInsets.only(right: AppSpacing.s),
                   child: ChoiceChip(
-                    label: Text('Dzień ${i + 1}'),
+                    label: Text(l.plDay(i + 1)),
                     selected: i == day,
                     showCheckmark: false,
                     onSelected: (_) => setState(() => _day = i),
@@ -187,7 +196,7 @@ class _PlannerScreenState extends State<PlannerScreen> {
         for (final s in stops) _StopRow(stop: s),
         if (plan.tips.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.m),
-          Text('Rady na drogę', style: t.titleMedium),
+          Text(l.plTips, style: t.titleMedium),
           for (final tip in plan.tips)
             Padding(
               padding: const EdgeInsets.only(top: AppSpacing.xs),
@@ -195,19 +204,19 @@ class _PlannerScreenState extends State<PlannerScreen> {
             ),
         ],
         const SizedBox(height: AppSpacing.s),
-        Text('Godziny otwarcia i ceny sprawdź przed wyjazdem.', style: t.bodySmall?.copyWith(color: AppColors.muted)),
+        Text(l.plCheckHours, style: t.bodySmall?.copyWith(color: AppColors.muted)),
         const SizedBox(height: AppSpacing.m),
         TextField(
           controller: _feedback,
           maxLength: 1000,
           minLines: 1,
           maxLines: 4,
-          decoration: const InputDecoration(hintText: 'Co zmienić w planie?'),
+          decoration: InputDecoration(hintText: l.plFeedbackHint),
           onChanged: (_) => setState(() {}),
         ),
         const SizedBox(height: AppSpacing.s),
-        FilledButton(onPressed: _feedback.text.trim().isEmpty ? null : _refine, child: const Text('Popraw plan')),
-        TextButton(onPressed: () => setState(() => _showForm = true), child: const Text('Nowy plan')),
+        FilledButton(onPressed: _feedback.text.trim().isEmpty ? null : _refine, child: Text(l.plRefine)),
+        TextButton(onPressed: () => setState(() => _showForm = true), child: Text(l.plNewPlan)),
       ],
     );
   }
@@ -221,7 +230,8 @@ class _StopRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
-    final details = stopDetails(stop);
+    final l = L.of(context);
+    final details = stopDetails(stop, l);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.s),
       child: Row(
@@ -243,7 +253,7 @@ class _StopRow extends StatelessWidget {
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     Text(stop.name, style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
-                    if (stop.hiddenGem) const Tag('hidden gem', color: AppColors.accent),
+                    if (stop.hiddenGem) Tag(l.hiddenGem, color: AppColors.accent),
                   ],
                 ),
                 if (details.isNotEmpty) ...[const SizedBox(height: 2), Text(details, style: t.bodySmall)],
@@ -254,7 +264,7 @@ class _StopRow extends StatelessWidget {
                 if (stop.funFact.isNotEmpty) ...[
                   const SizedBox(height: 2),
                   Text(
-                    'Ciekawostka: ${stop.funFact}',
+                    l.plFunFact(stop.funFact),
                     style: t.bodySmall?.copyWith(fontStyle: FontStyle.italic, color: AppColors.muted),
                   ),
                 ],
@@ -278,16 +288,25 @@ class _Working extends StatelessWidget {
         children: [
           const CircularProgressIndicator(),
           const SizedBox(height: AppSpacing.m),
-          Text('Układam plan…', style: Theme.of(context).textTheme.bodyMedium),
-          Text('To zwykle trwa kilkanaście sekund.', style: Theme.of(context).textTheme.bodySmall),
+          Text(L.of(context).plWorking, style: Theme.of(context).textTheme.bodyMedium),
+          Text(L.of(context).plWorkingHint, style: Theme.of(context).textTheme.bodySmall),
         ],
       ),
     );
   }
 }
 
-/// „1 dzień”, „2 dni”, „5 dni”.
-String daysLabel(int n) => n == 1 ? '1 dzień' : '$n dni';
+/// Komunikat błędu planera w języku aplikacji.
+String plannerErrorText(L l, String code) => switch (code) {
+  'daily_limit' => l.plErrDailyLimit,
+  'not_configured' => l.plErrNotConfigured,
+  'busy' => l.plErrBusy,
+  'refused' => l.plErrRefused,
+  'unauthorized' => l.plErrUnauthorized,
+  'bad_request' => l.plErrBadRequest,
+  'offline' => l.plErrOffline,
+  _ => l.errGeneric,
+};
 
 /// Kwota w złotych bez groszy, z odstępem tysięcy: „1 180 zł”.
 String formatPln(num value) {
@@ -301,8 +320,8 @@ String formatPln(num value) {
 }
 
 /// Linia szczegółów punktu: godziny · koszt · dojazd.
-String stopDetails(PlanStop s) => [
-  if (s.openingHours.isNotEmpty) 'Otwarte ${s.openingHours}',
+String stopDetails(PlanStop s, L l) => [
+  if (s.openingHours.isNotEmpty) l.plOpen(s.openingHours),
   s.costPln == 0 ? '0 zł' : formatPln(s.costPln),
   if (s.transport.isNotEmpty) s.transport,
 ].join(' · ');

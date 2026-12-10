@@ -3,12 +3,13 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'test_app.dart';
 
+import 'package:podrozniczy/l10n/app_localizations.dart';
+
 import 'package:google_fonts/google_fonts.dart';
 import 'package:podrozniczy/data/expenses.dart';
 import 'package:podrozniczy/data/expenses_repository.dart';
 import 'package:podrozniczy/data/money.dart';
 import 'package:podrozniczy/features/expenses/expenses_screen.dart';
-import 'package:podrozniczy/features/expenses/trip_screen.dart';
 
 Expense expense(String paidBy, int amount, Map<String, int> shares) =>
     Expense(id: 'x', title: 'x', paidBy: paidBy, amountMinor: amount, shares: shares);
@@ -82,7 +83,15 @@ void main() {
 
     test('imiona z przecinkami i liczba osób', () {
       expect(parseNames(' Ola, Kuba ,,ola; Ania '), ['Ola', 'Kuba', 'Ania']);
-      expect([1, 2, 5, 12, 22].map(peopleLabel), ['osoba', 'osoby', 'osób', 'osób', 'osoby']);
+      final l = lookupL(const Locale('pl'));
+      expect([1, 2, 5, 12, 22].map((n) => l.trSummary(n, '0 zł')), [
+        '1 osoba · razem 0 zł',
+        '2 osoby · razem 0 zł',
+        '5 osób · razem 0 zł',
+        '12 osób · razem 0 zł',
+        '22 osoby · razem 0 zł',
+      ]);
+      expect(lookupL(const Locale('en')).trSummary(3, '0 zł'), '3 people · total 0 zł');
     });
   });
 

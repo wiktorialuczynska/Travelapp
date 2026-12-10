@@ -79,5 +79,278 @@
   "errSave": "Nie udało się zapisać. Spróbuj ponownie.",
   "errLoad": "Nie udało się wczytać danych.",
   "retry": "Spróbuj ponownie",
-  "signOut": "Wyloguj"
+  "signOut": "Wyloguj",
+  "plNewPlan": "Nowy plan",
+  "plIntro": "Planer weźmie pod uwagę Twoje zainteresowania, tempo i budżet z profilu.",
+  "plDestination": "Dokąd jedziesz?",
+  "plDestinationHint": "np. Lizbona",
+  "plDays": "Liczba dni",
+  "plFewerDays": "Mniej dni",
+  "plMoreDays": "Więcej dni",
+  "plNotes": "Coś jeszcze? (opcjonalnie)",
+  "plNotesHint": "np. jedziemy z dzieckiem, bez muzeów",
+  "plCreate": "Ułóż plan",
+  "plBackToPlan": "Wróć do planu",
+  "plVersion": "Plan · wersja {version}",
+  "@plVersion": {
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "plTitle": "{title}, {days}",
+  "@plTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "plCostPerPerson": "szac. {amount} / os.",
+  "@plCostPerPerson": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "plDay": "Dzień {n}",
+  "@plDay": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "plTips": "Rady na drogę",
+  "plCheckHours": "Godziny otwarcia i ceny sprawdź przed wyjazdem.",
+  "plFeedbackHint": "Co zmienić w planie?",
+  "plRefine": "Popraw plan",
+  "plFunFact": "Ciekawostka: {fact}",
+  "@plFunFact": {
+    "placeholders": {
+      "fact": {
+        "type": "String"
+      }
+    }
+  },
+  "plWorking": "Układam plan…",
+  "plWorkingHint": "To zwykle trwa kilkanaście sekund.",
+  "plDaysCount": "{n, plural, =1{1 dzień} other{{n} dni}}",
+  "@plDaysCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "plOpen": "Otwarte {hours}",
+  "@plOpen": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "hiddenGem": "hidden gem",
+  "plErrDailyLimit": "Na dziś wykorzystano limit planów. Spróbuj jutro.",
+  "plErrNotConfigured": "Planer AI nie jest jeszcze włączony na serwerze.",
+  "plErrBusy": "Planer jest teraz zajęty. Spróbuj za chwilę.",
+  "plErrRefused": "Nie udało się ułożyć takiego planu. Zmień prośbę.",
+  "plErrUnauthorized": "Zaloguj się ponownie.",
+  "plErrBadRequest": "Sprawdź cel podróży i liczbę dni (1–14).",
+  "plErrOffline": "Brak połączenia z internetem.",
+  "mapMyMap": "Moja mapa",
+  "mapLoadError": "Nie udało się wczytać mapy.",
+  "mapHint": "Stuknij kraj, żeby go zaznaczyć. Rozsuń palce, żeby przybliżyć.",
+  "mapWorldShare": "świata · {un} z {total} państw",
+  "@mapWorldShare": {
+    "placeholders": {
+      "un": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "mapVisited": "Byłam",
+  "mapPlanned": "Planuję",
+  "mapNotYet": "Jeszcze nie",
+  "mapFind": "Znajdź kraj",
+  "mapPlannedCount": "Planuję ({n})",
+  "@mapPlannedCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "mapVisitedCount": "Byłam ({n})",
+  "@mapVisitedCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "mapVisitedTitle": "{n, plural, =0{Zaznacz, gdzie byłaś} =1{Byłam w 1 kraju} other{Byłam w {n} krajach}}",
+  "@mapVisitedTitle": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "mapBeenHere": "Byłam tu",
+  "mapRemove": "Usuń z mapy",
+  "mapSearch": "Szukaj kraju",
+  "mapVisitedShort": "byłam",
+  "mapPlannedShort": "planuję",
+  "you": "Ty",
+  "dialogCancel": "Anuluj",
+  "exTitle": "Wydatki",
+  "exIntro": "Wspólne wyjazdy i kto komu ile oddaje.",
+  "exNoTrips": "Nie masz jeszcze wyjazdów do rozliczenia.",
+  "exNewTrip": "Nowy wyjazd",
+  "exLoadTripsError": "Nie udało się wczytać wyjazdów.",
+  "exSaveTripError": "Nie udało się zapisać wyjazdu.",
+  "exTripName": "Nazwa",
+  "exTripNameHint": "np. Lizbona, maj",
+  "exWhoGoes": "Kto jedzie z Tobą?",
+  "exWhoGoesHint": "Imiona po przecinku, np. Ola, Kuba",
+  "exCreateTrip": "Utwórz wyjazd",
+  "exNewExpense": "Nowy wydatek",
+  "exSaveExpenseError": "Nie udało się zapisać wydatku.",
+  "exWhat": "Na co?",
+  "exWhatHint": "np. Kolacja",
+  "exAmount": "Kwota",
+  "exWhoPaid": "Kto płacił?",
+  "exEqual": "Po równo",
+  "exParts": "Na części",
+  "exAllSplit": "Wszystko rozdzielone",
+  "exLeftToSplit": "Zostało do rozdzielenia: {amount}",
+  "@exLeftToSplit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "exTooMuch": "Za dużo o {amount}",
+  "@exTooMuch": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "exSaveExpense": "Zapisz wydatek",
+  "catFood": "Jedzenie",
+  "catLodging": "Nocleg",
+  "catTransport": "Transport",
+  "catTickets": "Bilety",
+  "catShopping": "Zakupy",
+  "catOther": "Inne",
+  "trMarkPaid": "Oznaczyć jako spłacone?",
+  "trPaid": "Spłacone",
+  "trAddPerson": "Dodaj osobę",
+  "trName": "Imię",
+  "trAdd": "Dodaj",
+  "trAddPersonError": "Nie udało się dodać osoby.",
+  "trDeleteError": "Nie udało się usunąć wydatku.",
+  "trAddExpense": "Dodaj wydatek",
+  "trLoadError": "Nie udało się wczytać. Spróbuj ponownie",
+  "trSummary": "{n, plural, =1{1 osoba} few{{n} osoby} many{{n} osób} other{{n} osoby}} · razem {total}",
+  "@trSummary": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "trToPay": "Do oddania",
+  "trExpenses": "Wydatki",
+  "trNoExpenses": "Brak wydatków. Dodaj pierwszy przyciskiem na dole.",
+  "trDeleteQ": "Usunąć „{title}”?",
+  "@trDeleteQ": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "trDelete": "Usuń",
+  "trPaidBy": "Płaci: {name} · {split}",
+  "@trPaidBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "split": {
+        "type": "String"
+      }
+    }
+  },
+  "trEqualShort": "po równo",
+  "trPartsShort": "na części",
+  "trYouGet": "Dostaniesz łącznie",
+  "trYouOwe": "Do oddania łącznie",
+  "trBalance": "Twoje saldo",
+  "trSettled": "Wszystko rozliczone",
+  "prTitleSmall": "Profil podróżnika",
+  "prTitle": "Jak lubisz podróżować?",
+  "prInterests": "Zainteresowania",
+  "prStyle": "Styl",
+  "prTempo": "Tempo: {label}",
+  "@prTempo": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "prBudget": "Budżet na dzień: {amount} zł",
+  "@prBudget": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "prAgeUnknown": "Wiek: nie podano",
+  "prAge": "Wiek: {age}",
+  "@prAge": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      }
+    }
+  },
+  "prSave": "Zapisz preferencje",
+  "prSaved": "Zapisano preferencje",
+  "prLoadError": "Nie udało się wczytać profilu.",
+  "tempo1": "bardzo spokojne",
+  "tempo2": "spokojne",
+  "tempo3": "zrównoważone",
+  "tempo4": "intensywne",
+  "tempo5": "maraton",
+  "intFood": "Jedzenie",
+  "intViews": "Widoki",
+  "intHistory": "Historia",
+  "intMuseums": "Muzea",
+  "intNature": "Natura",
+  "intNightlife": "Nocne życie",
+  "intBeaches": "Plaże",
+  "intStreetArt": "Sztuka uliczna",
+  "styleBackpacker": "Backpacker",
+  "styleComfort": "Komfort",
+  "styleLuxury": "Luksus"
 }

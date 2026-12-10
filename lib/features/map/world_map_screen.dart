@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/countries.dart';
 import '../../data/country_visits_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_tokens.dart';
 
 /// Mapa świata: kraje odwiedzone i planowane, licznik i % świata.
@@ -35,7 +36,7 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
         _visits = results[1] as Map<String, VisitStatus>;
       });
     } catch (_) {
-      if (mounted) setState(() => _error = 'Nie udało się wczytać mapy.');
+      if (mounted) setState(() => _error = L.of(context).mapLoadError);
     }
   }
 
@@ -47,8 +48,7 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() => before == null ? _visits.remove(c.iso) : _visits[c.iso] = before);
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Nie udało się zapisać. Spróbuj ponownie.')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(L.of(context).errSave)));
     }
   }
 
@@ -92,8 +92,8 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.m),
       children: [
-        Text('Moja mapa', style: t.bodySmall),
-        Text(visitedTitle(visited.length + unknown), style: t.headlineMedium),
+        Text(L.of(context).mapMyMap, style: t.bodySmall),
+        Text(L.of(context).mapVisitedTitle(visited.length + unknown), style: t.headlineMedium),
         const SizedBox(height: AppSpacing.m),
         Card(
           clipBehavior: Clip.antiAlias,
@@ -129,14 +129,14 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
           ),
         ),
         const SizedBox(height: AppSpacing.s),
-        Text('Stuknij kraj, żeby go zaznaczyć. Rozsuń palce, żeby przybliżyć.', style: t.bodySmall),
+        Text(L.of(context).mapHint, style: t.bodySmall),
         const SizedBox(height: AppSpacing.m),
         Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            Text(formatPercent(share), style: t.displaySmall),
+            Text(formatPercent(share, L.of(context).localeName), style: t.displaySmall),
             const SizedBox(width: AppSpacing.s),
-            Expanded(child: Text('świata · $unVisited z $worldCountryCount państw', style: t.bodySmall)),
+            Expanded(child: Text(L.of(context).mapWorldShare(unVisited, worldCountryCount), style: t.bodySmall)),
           ],
         ),
         const SizedBox(height: AppSpacing.s),
@@ -150,18 +150,18 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
           ),
         ),
         const SizedBox(height: AppSpacing.m),
-        const Wrap(
+        Wrap(
           spacing: AppSpacing.m,
           children: [
-            _Legend(color: AppColors.primary, label: 'Byłam'),
-            _Legend(color: AppColors.accent, label: 'Planuję'),
-            _Legend(color: AppColors.unvisited, label: 'Jeszcze nie'),
+            _Legend(color: AppColors.primary, label: L.of(context).mapVisited),
+            _Legend(color: AppColors.accent, label: L.of(context).mapPlanned),
+            _Legend(color: AppColors.unvisited, label: L.of(context).mapNotYet),
           ],
         ),
         const SizedBox(height: AppSpacing.m),
-        OutlinedButton.icon(onPressed: _search, icon: const Icon(Icons.search), label: const Text('Znajdź kraj')),
-        if (planned.isNotEmpty) ..._group(t, 'Planuję (${planned.length})', planned),
-        if (visited.isNotEmpty) ..._group(t, 'Byłam (${visited.length})', visited),
+        OutlinedButton.icon(onPressed: _search, icon: const Icon(Icons.search), label: Text(L.of(context).mapFind)),
+        if (planned.isNotEmpty) ..._group(t, L.of(context).mapPlannedCount(planned.length), planned),
+        if (visited.isNotEmpty) ..._group(t, L.of(context).mapVisitedCount(visited.length), visited),
       ],
     );
   }
@@ -173,20 +173,19 @@ class _WorldMapScreenState extends State<WorldMapScreen> {
     Wrap(
       spacing: AppSpacing.s,
       runSpacing: AppSpacing.s,
-      children: [for (final c in list) ActionChip(label: Text(c.name), onPressed: () => _openCountry(c))],
+      children: [
+        for (final c in list)
+          ActionChip(label: Text(c.nameIn(L.of(context).localeName)), onPressed: () => _openCountry(c)),
+      ],
     ),
   ];
 }
 
-/// „Byłam w 1 kraju”, „Byłam w 23 krajach”.
-String visitedTitle(int n) => switch (n) {
-  0 => 'Zaznacz, gdzie byłaś',
-  1 => 'Byłam w 1 kraju',
-  _ => 'Byłam w $n krajach',
-};
-
 /// 0.1179 → „11,8%”.
-String formatPercent(double v) => '${(v * 100).toStringAsFixed(1).replaceAll('.', ',')}%';
+String formatPercent(double v, [String locale = 'pl']) {
+  final s = (v * 100).toStringAsFixed(1);
+  return '${locale.startsWith('pl') ? s.replaceAll('.', ',') : s}%';
+}
 
 /// Pokazujemy świat od 84° N do 58° S (bez Antarktydy), w odwzorowaniu walcowym.
 const mapNorth = 84.0, mapSouth = -58.0;
@@ -299,13 +298,13 @@ class _CountrySheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(country.name, style: t.titleLarge),
+            Text(country.nameIn(L.of(context).localeName), style: t.titleLarge),
             const SizedBox(height: AppSpacing.m),
             FilledButton(
               onPressed: status == VisitStatus.visited
                   ? null
                   : () => Navigator.pop(context, const _Choice(VisitStatus.visited)),
-              child: const Text('Byłam tu'),
+              child: Text(L.of(context).mapBeenHere),
             ),
             const SizedBox(height: AppSpacing.s),
             FilledButton(
@@ -313,12 +312,12 @@ class _CountrySheet extends StatelessWidget {
               onPressed: status == VisitStatus.planned
                   ? null
                   : () => Navigator.pop(context, const _Choice(VisitStatus.planned)),
-              child: const Text('Planuję'),
+              child: Text(L.of(context).mapPlanned),
             ),
             if (status != null)
               TextButton(
                 onPressed: () => Navigator.pop(context, const _Choice(null)),
-                child: const Text('Usuń z mapy'),
+                child: Text(L.of(context).mapRemove),
               ),
           ],
         ),
@@ -342,7 +341,9 @@ class _CountrySearchState extends State<_CountrySearch> {
   @override
   Widget build(BuildContext context) {
     final q = _q.trim().toLowerCase();
-    final list = widget.countries.where((c) => q.isEmpty || c.name.toLowerCase().contains(q)).toList();
+    final lang = L.of(context).localeName;
+    final list = widget.countries.where((c) => q.isEmpty || c.nameIn(lang).toLowerCase().contains(q)).toList()
+      ..sort((a, b) => a.nameIn(lang).compareTo(b.nameIn(lang)));
     return SafeArea(
       child: SizedBox(
         height: MediaQuery.sizeOf(context).height * 0.8,
@@ -353,7 +354,7 @@ class _CountrySearchState extends State<_CountrySearch> {
               child: TextField(
                 key: const Key('country-search'),
                 autofocus: true,
-                decoration: const InputDecoration(hintText: 'Szukaj kraju', prefixIcon: Icon(Icons.search)),
+                decoration: InputDecoration(hintText: L.of(context).mapSearch, prefixIcon: const Icon(Icons.search)),
                 onChanged: (v) => setState(() => _q = v),
               ),
             ),
@@ -364,8 +365,12 @@ class _CountrySearchState extends State<_CountrySearch> {
                   final c = list[i];
                   final s = widget.visits[c.iso];
                   return ListTile(
-                    title: Text(c.name),
-                    trailing: s == null ? null : Text(s == VisitStatus.visited ? 'byłam' : 'planuję'),
+                    title: Text(c.nameIn(lang)),
+                    trailing: s == null
+                        ? null
+                        : Text(
+                            s == VisitStatus.visited ? L.of(context).mapVisitedShort : L.of(context).mapPlannedShort,
+                          ),
                     onTap: () => Navigator.pop(context, c),
                   );
                 },

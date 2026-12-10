@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../data/expenses.dart';
 import '../../data/expenses_repository.dart';
+import '../../l10n/app_localizations.dart';
+import 'labels.dart';
 import '../../theme/app_tokens.dart';
 import 'add_expense_screen.dart';
 
@@ -62,15 +64,17 @@ class _TripScreenState extends State<TripScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Oznaczyć jako spłacone?'),
-        content: Text('${ledger.member(t.from).name} → ${ledger.member(t.to).name}: ${ledger.format(t.amountMinor)}'),
+        title: Text(L.of(context).trMarkPaid),
+        content: Text(
+          '${memberName(L.of(context), ledger.member(t.from))} → ${memberName(L.of(context), ledger.member(t.to))}: ${ledger.format(t.amountMinor)}',
+        ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Anuluj')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Spłacone')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(L.of(context).dialogCancel)),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(L.of(context).trPaid)),
         ],
       ),
     );
-    if (ok == true) await _guard(() => widget.repository.addSettlement(ledger.trip.id, t), 'Nie udało się zapisać.');
+    if (ok == true) await _guard(() => widget.repository.addSettlement(ledger.trip.id, t), L.of(context).errSave);
   }
 
   Future<void> _addMember(TripLedger ledger) async {
@@ -78,27 +82,27 @@ class _TripScreenState extends State<TripScreen> {
     final name = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Dodaj osobę'),
+        title: Text(L.of(context).trAddPerson),
         content: TextField(
           controller: controller,
           autofocus: true,
           maxLength: 40,
           textCapitalization: TextCapitalization.words,
-          decoration: const InputDecoration(labelText: 'Imię'),
+          decoration: InputDecoration(labelText: L.of(context).trName),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Anuluj')),
-          FilledButton(onPressed: () => Navigator.pop(context, controller.text), child: const Text('Dodaj')),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(L.of(context).dialogCancel)),
+          FilledButton(onPressed: () => Navigator.pop(context, controller.text), child: Text(L.of(context).trAdd)),
         ],
       ),
     );
     controller.dispose();
     if (name == null || name.trim().isEmpty) return;
-    await _guard(() => widget.repository.addMember(ledger.trip.id, name), 'Nie udało się dodać osoby.');
+    await _guard(() => widget.repository.addMember(ledger.trip.id, name), L.of(context).trAddPersonError);
   }
 
   Future<void> _delete(TripLedger ledger, Expense e) =>
-      _guard(() => widget.repository.deleteExpense(ledger.trip.id, e.id), 'Nie udało się usunąć wydatku.');
+      _guard(() => widget.repository.deleteExpense(ledger.trip.id, e.id), L.of(context).trDeleteError);
 
   @override
   Widget build(BuildContext context) {
@@ -109,7 +113,7 @@ class _TripScreenState extends State<TripScreen> {
         actions: [
           if (ledger != null)
             IconButton(
-              tooltip: 'Dodaj osobę',
+              tooltip: L.of(context).trAddPerson,
               icon: const Icon(Icons.person_add_alt_1_outlined),
               onPressed: () => _addMember(ledger),
             ),
@@ -120,13 +124,13 @@ class _TripScreenState extends State<TripScreen> {
           : FloatingActionButton.extended(
               onPressed: () => _addExpense(ledger),
               icon: const Icon(Icons.add),
-              label: const Text('Dodaj wydatek'),
+              label: Text(L.of(context).trAddExpense),
             ),
       body: ledger == null
           ? Center(
               child: _error == null
                   ? const CircularProgressIndicator()
-                  : TextButton(onPressed: _load, child: const Text('Nie udało się wczytać. Spróbuj ponownie')),
+                  : TextButton(onPressed: _load, child: Text(L.of(context).trLoadError)),
             )
           : RefreshIndicator(onRefresh: _load, child: _body(context, ledger)),
     );
@@ -138,29 +142,28 @@ class _TripScreenState extends State<TripScreen> {
     return ListView(
       padding: const EdgeInsets.fromLTRB(AppSpacing.m, AppSpacing.s, AppSpacing.m, 96),
       children: [
-        Text(
-          '${ledger.members.length} ${peopleLabel(ledger.members.length)} · razem ${ledger.format(ledger.totalMinor)}',
-          style: t.bodySmall,
-        ),
+        Text(L.of(context).trSummary(ledger.members.length, ledger.format(ledger.totalMinor)), style: t.bodySmall),
         const SizedBox(height: AppSpacing.s),
         BalanceCard(ledger: ledger),
         if (transfers.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.m),
-          Text('Do oddania', style: t.titleMedium),
+          Text(L.of(context).trToPay, style: t.titleMedium),
           for (final tr in transfers)
             ListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text('${ledger.member(tr.from).name} → ${ledger.member(tr.to).name}'),
+              title: Text(
+                '${memberName(L.of(context), ledger.member(tr.from))} → ${memberName(L.of(context), ledger.member(tr.to))}',
+              ),
               subtitle: Text(ledger.format(tr.amountMinor)),
-              trailing: OutlinedButton(onPressed: () => _settle(ledger, tr), child: const Text('Spłacone')),
+              trailing: OutlinedButton(onPressed: () => _settle(ledger, tr), child: Text(L.of(context).trPaid)),
             ),
         ],
         const SizedBox(height: AppSpacing.m),
-        Text('Wydatki', style: t.titleMedium),
+        Text(L.of(context).trExpenses, style: t.titleMedium),
         if (ledger.expenses.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: AppSpacing.m),
-            child: Text('Brak wydatków. Dodaj pierwszy przyciskiem na dole.', style: t.bodySmall),
+            child: Text(L.of(context).trNoExpenses, style: t.bodySmall),
           ),
         for (final e in ledger.expenses)
           Dismissible(
@@ -175,10 +178,10 @@ class _TripScreenState extends State<TripScreen> {
             confirmDismiss: (_) => showDialog<bool>(
               context: context,
               builder: (context) => AlertDialog(
-                title: Text('Usunąć „${e.title}”?'),
+                title: Text(L.of(context).trDeleteQ(e.title)),
                 actions: [
-                  TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Anuluj')),
-                  FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Usuń')),
+                  TextButton(onPressed: () => Navigator.pop(context, false), child: Text(L.of(context).dialogCancel)),
+                  FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(L.of(context).trDelete)),
                 ],
               ),
             ),
@@ -187,7 +190,12 @@ class _TripScreenState extends State<TripScreen> {
               contentPadding: EdgeInsets.zero,
               title: Text(e.title, style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w600)),
               subtitle: Text(
-                'Płaci: ${ledger.member(e.paidBy).name} · ${e.equalSplit ? 'po równo' : 'na części'}',
+                L
+                    .of(context)
+                    .trPaidBy(
+                      memberName(L.of(context), ledger.member(e.paidBy)),
+                      e.equalSplit ? L.of(context).trEqualShort : L.of(context).trPartsShort,
+                    ),
                 style: t.bodySmall,
               ),
               trailing: Text(ledger.format(e.amountMinor), style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w700)),
@@ -209,10 +217,11 @@ class BalanceCard extends StatelessWidget {
     final t = Theme.of(context).textTheme;
     final me = ledger.me;
     final balance = me == null ? 0 : ledger.balances[me.id] ?? 0;
+    final l = L.of(context);
     final (label, amount) = switch (balance) {
-      > 0 => ('Dostaniesz łącznie', ledger.format(balance)),
-      < 0 => ('Do oddania łącznie', ledger.format(-balance)),
-      _ => ('Twoje saldo', 'Wszystko rozliczone'),
+      > 0 => (l.trYouGet, ledger.format(balance)),
+      < 0 => (l.trYouOwe, ledger.format(-balance)),
+      _ => (l.trBalance, l.trSettled),
     };
     return Container(
       padding: const EdgeInsets.all(AppSpacing.m),
@@ -226,12 +235,4 @@ class BalanceCard extends StatelessWidget {
       ),
     );
   }
-}
-
-/// „1 osoba”, „3 osoby”, „5 osób”, „22 osoby”.
-String peopleLabel(int n) {
-  if (n == 1) return 'osoba';
-  final last = n % 10, lastTwo = n % 100;
-  if (last >= 2 && last <= 4 && (lastTwo < 12 || lastTwo > 14)) return 'osoby';
-  return 'osób';
 }

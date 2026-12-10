@@ -6,13 +6,21 @@ import 'package:flutter/services.dart';
 
 /// Kraj na mapie świata. Granice: Natural Earth 1:50m (domena publiczna).
 class Country {
-  Country({required this.iso, required this.name, required this.isUnMember, required this.rings});
+  Country({required this.iso, required this.name, String? nameEn, required this.isUnMember, required this.rings})
+    : nameEn = nameEn ?? name;
 
   /// Kod ISO 3166-1 alfa-2, np. "PT".
   final String iso;
 
   /// Nazwa po polsku.
+  /// Nazwa po polsku.
   final String name;
+
+  /// Nazwa po angielsku.
+  final String nameEn;
+
+  /// Nazwa w języku aplikacji (kod języka, np. „pl”, „en”).
+  String nameIn(String language) => language.startsWith('en') ? nameEn : name;
 
   /// Czy liczy się do „% świata” (państwo, a nie terytorium zależne).
   final bool isUnMember;
@@ -65,6 +73,7 @@ List<Country> parseCountries(String json) {
       Country(
         iso: c['iso'] as String,
         name: c['name'] as String,
+        nameEn: c['name_en'] as String?,
         isUnMember: c['un'] as bool,
         rings: [
           for (final r in c['rings'] as List) Float32List.fromList([for (final v in r as List) (v as num).toDouble()]),

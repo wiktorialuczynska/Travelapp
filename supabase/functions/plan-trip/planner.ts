@@ -36,9 +36,10 @@ export const TravelRequestSchema = z.object({
   days: z.number().int().min(1).max(14),
   startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullish(),
   notes: z.string().max(500).nullish(),
+  language: z.enum(["pl", "en"]).default("pl"),
 });
 
-export type TravelRequest = z.infer<typeof TravelRequestSchema>;
+export type TravelRequest = z.input<typeof TravelRequestSchema>;
 
 /** Preferencje z tabeli traveler_profiles. */
 export interface TravelerProfile {
@@ -65,7 +66,7 @@ const tempoLabel = [
 ];
 
 export const SYSTEM_PROMPT = `Jesteś planerem podróży w polskiej aplikacji Podróżniczy.
-Układasz plan dzień po dniu dla konkretnej osoby. Piszesz po polsku.
+Układasz plan dzień po dniu dla konkretnej osoby. Piszesz w języku podanym w prośbie (domyślnie po polsku).
 
 Zasady:
 - Kolejność punktów w dniu ma sens geograficzny: bez skakania po mieście tam i z powrotem.
@@ -97,7 +98,15 @@ export function firstRequestText(req: TravelRequest, profile: TravelerProfile | 
     describeTraveler(profile),
   ];
   if (req.notes) parts.push("", `Dodatkowe uwagi: ${req.notes}`);
+  parts.push("", languageLine(req.language));
   return parts.join("\n");
+}
+
+/** Język wszystkich tekstów w planie (nazwy własne zostają oryginalne). */
+export function languageLine(language: "pl" | "en" | undefined): string {
+  return language === "en"
+    ? "Język planu: angielski. Wszystkie teksty w planie (tytuł, opisy, rady) napisz po angielsku."
+    : "Język planu: polski.";
 }
 
 export function feedbackText(feedback: string): string {

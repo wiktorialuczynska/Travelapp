@@ -450,6 +450,774 @@ abstract class L {
   /// In pl, this message translates to:
   /// **'Wyloguj'**
   String get signOut;
+
+  /// No description provided for @plNewPlan.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nowy plan'**
+  String get plNewPlan;
+
+  /// No description provided for @plIntro.
+  ///
+  /// In pl, this message translates to:
+  /// **'Planer weźmie pod uwagę Twoje zainteresowania, tempo i budżet z profilu.'**
+  String get plIntro;
+
+  /// No description provided for @plDestination.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dokąd jedziesz?'**
+  String get plDestination;
+
+  /// No description provided for @plDestinationHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'np. Lizbona'**
+  String get plDestinationHint;
+
+  /// No description provided for @plDays.
+  ///
+  /// In pl, this message translates to:
+  /// **'Liczba dni'**
+  String get plDays;
+
+  /// No description provided for @plFewerDays.
+  ///
+  /// In pl, this message translates to:
+  /// **'Mniej dni'**
+  String get plFewerDays;
+
+  /// No description provided for @plMoreDays.
+  ///
+  /// In pl, this message translates to:
+  /// **'Więcej dni'**
+  String get plMoreDays;
+
+  /// No description provided for @plNotes.
+  ///
+  /// In pl, this message translates to:
+  /// **'Coś jeszcze? (opcjonalnie)'**
+  String get plNotes;
+
+  /// No description provided for @plNotesHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'np. jedziemy z dzieckiem, bez muzeów'**
+  String get plNotesHint;
+
+  /// No description provided for @plCreate.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ułóż plan'**
+  String get plCreate;
+
+  /// No description provided for @plBackToPlan.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wróć do planu'**
+  String get plBackToPlan;
+
+  /// No description provided for @plVersion.
+  ///
+  /// In pl, this message translates to:
+  /// **'Plan · wersja {version}'**
+  String plVersion(int version);
+
+  /// No description provided for @plTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'{title}, {days}'**
+  String plTitle(String title, String days);
+
+  /// No description provided for @plCostPerPerson.
+  ///
+  /// In pl, this message translates to:
+  /// **'szac. {amount} / os.'**
+  String plCostPerPerson(String amount);
+
+  /// No description provided for @plDay.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dzień {n}'**
+  String plDay(int n);
+
+  /// No description provided for @plTips.
+  ///
+  /// In pl, this message translates to:
+  /// **'Rady na drogę'**
+  String get plTips;
+
+  /// No description provided for @plCheckHours.
+  ///
+  /// In pl, this message translates to:
+  /// **'Godziny otwarcia i ceny sprawdź przed wyjazdem.'**
+  String get plCheckHours;
+
+  /// No description provided for @plFeedbackHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Co zmienić w planie?'**
+  String get plFeedbackHint;
+
+  /// No description provided for @plRefine.
+  ///
+  /// In pl, this message translates to:
+  /// **'Popraw plan'**
+  String get plRefine;
+
+  /// No description provided for @plFunFact.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ciekawostka: {fact}'**
+  String plFunFact(String fact);
+
+  /// No description provided for @plWorking.
+  ///
+  /// In pl, this message translates to:
+  /// **'Układam plan…'**
+  String get plWorking;
+
+  /// No description provided for @plWorkingHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'To zwykle trwa kilkanaście sekund.'**
+  String get plWorkingHint;
+
+  /// No description provided for @plDaysCount.
+  ///
+  /// In pl, this message translates to:
+  /// **'{n, plural, =1{1 dzień} other{{n} dni}}'**
+  String plDaysCount(int n);
+
+  /// No description provided for @plOpen.
+  ///
+  /// In pl, this message translates to:
+  /// **'Otwarte {hours}'**
+  String plOpen(String hours);
+
+  /// No description provided for @hiddenGem.
+  ///
+  /// In pl, this message translates to:
+  /// **'hidden gem'**
+  String get hiddenGem;
+
+  /// No description provided for @plErrDailyLimit.
+  ///
+  /// In pl, this message translates to:
+  /// **'Na dziś wykorzystano limit planów. Spróbuj jutro.'**
+  String get plErrDailyLimit;
+
+  /// No description provided for @plErrNotConfigured.
+  ///
+  /// In pl, this message translates to:
+  /// **'Planer AI nie jest jeszcze włączony na serwerze.'**
+  String get plErrNotConfigured;
+
+  /// No description provided for @plErrBusy.
+  ///
+  /// In pl, this message translates to:
+  /// **'Planer jest teraz zajęty. Spróbuj za chwilę.'**
+  String get plErrBusy;
+
+  /// No description provided for @plErrRefused.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się ułożyć takiego planu. Zmień prośbę.'**
+  String get plErrRefused;
+
+  /// No description provided for @plErrUnauthorized.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zaloguj się ponownie.'**
+  String get plErrUnauthorized;
+
+  /// No description provided for @plErrBadRequest.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sprawdź cel podróży i liczbę dni (1–14).'**
+  String get plErrBadRequest;
+
+  /// No description provided for @plErrOffline.
+  ///
+  /// In pl, this message translates to:
+  /// **'Brak połączenia z internetem.'**
+  String get plErrOffline;
+
+  /// No description provided for @mapMyMap.
+  ///
+  /// In pl, this message translates to:
+  /// **'Moja mapa'**
+  String get mapMyMap;
+
+  /// No description provided for @mapLoadError.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się wczytać mapy.'**
+  String get mapLoadError;
+
+  /// No description provided for @mapHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Stuknij kraj, żeby go zaznaczyć. Rozsuń palce, żeby przybliżyć.'**
+  String get mapHint;
+
+  /// No description provided for @mapWorldShare.
+  ///
+  /// In pl, this message translates to:
+  /// **'świata · {un} z {total} państw'**
+  String mapWorldShare(int un, int total);
+
+  /// No description provided for @mapVisited.
+  ///
+  /// In pl, this message translates to:
+  /// **'Byłam'**
+  String get mapVisited;
+
+  /// No description provided for @mapPlanned.
+  ///
+  /// In pl, this message translates to:
+  /// **'Planuję'**
+  String get mapPlanned;
+
+  /// No description provided for @mapNotYet.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jeszcze nie'**
+  String get mapNotYet;
+
+  /// No description provided for @mapFind.
+  ///
+  /// In pl, this message translates to:
+  /// **'Znajdź kraj'**
+  String get mapFind;
+
+  /// No description provided for @mapPlannedCount.
+  ///
+  /// In pl, this message translates to:
+  /// **'Planuję ({n})'**
+  String mapPlannedCount(int n);
+
+  /// No description provided for @mapVisitedCount.
+  ///
+  /// In pl, this message translates to:
+  /// **'Byłam ({n})'**
+  String mapVisitedCount(int n);
+
+  /// No description provided for @mapVisitedTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'{n, plural, =0{Zaznacz, gdzie byłaś} =1{Byłam w 1 kraju} other{Byłam w {n} krajach}}'**
+  String mapVisitedTitle(int n);
+
+  /// No description provided for @mapBeenHere.
+  ///
+  /// In pl, this message translates to:
+  /// **'Byłam tu'**
+  String get mapBeenHere;
+
+  /// No description provided for @mapRemove.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń z mapy'**
+  String get mapRemove;
+
+  /// No description provided for @mapSearch.
+  ///
+  /// In pl, this message translates to:
+  /// **'Szukaj kraju'**
+  String get mapSearch;
+
+  /// No description provided for @mapVisitedShort.
+  ///
+  /// In pl, this message translates to:
+  /// **'byłam'**
+  String get mapVisitedShort;
+
+  /// No description provided for @mapPlannedShort.
+  ///
+  /// In pl, this message translates to:
+  /// **'planuję'**
+  String get mapPlannedShort;
+
+  /// No description provided for @you.
+  ///
+  /// In pl, this message translates to:
+  /// **'Ty'**
+  String get you;
+
+  /// No description provided for @dialogCancel.
+  ///
+  /// In pl, this message translates to:
+  /// **'Anuluj'**
+  String get dialogCancel;
+
+  /// No description provided for @exTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wydatki'**
+  String get exTitle;
+
+  /// No description provided for @exIntro.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wspólne wyjazdy i kto komu ile oddaje.'**
+  String get exIntro;
+
+  /// No description provided for @exNoTrips.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie masz jeszcze wyjazdów do rozliczenia.'**
+  String get exNoTrips;
+
+  /// No description provided for @exNewTrip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nowy wyjazd'**
+  String get exNewTrip;
+
+  /// No description provided for @exLoadTripsError.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się wczytać wyjazdów.'**
+  String get exLoadTripsError;
+
+  /// No description provided for @exSaveTripError.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się zapisać wyjazdu.'**
+  String get exSaveTripError;
+
+  /// No description provided for @exTripName.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nazwa'**
+  String get exTripName;
+
+  /// No description provided for @exTripNameHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'np. Lizbona, maj'**
+  String get exTripNameHint;
+
+  /// No description provided for @exWhoGoes.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kto jedzie z Tobą?'**
+  String get exWhoGoes;
+
+  /// No description provided for @exWhoGoesHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'Imiona po przecinku, np. Ola, Kuba'**
+  String get exWhoGoesHint;
+
+  /// No description provided for @exCreateTrip.
+  ///
+  /// In pl, this message translates to:
+  /// **'Utwórz wyjazd'**
+  String get exCreateTrip;
+
+  /// No description provided for @exNewExpense.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nowy wydatek'**
+  String get exNewExpense;
+
+  /// No description provided for @exSaveExpenseError.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się zapisać wydatku.'**
+  String get exSaveExpenseError;
+
+  /// No description provided for @exWhat.
+  ///
+  /// In pl, this message translates to:
+  /// **'Na co?'**
+  String get exWhat;
+
+  /// No description provided for @exWhatHint.
+  ///
+  /// In pl, this message translates to:
+  /// **'np. Kolacja'**
+  String get exWhatHint;
+
+  /// No description provided for @exAmount.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kwota'**
+  String get exAmount;
+
+  /// No description provided for @exWhoPaid.
+  ///
+  /// In pl, this message translates to:
+  /// **'Kto płacił?'**
+  String get exWhoPaid;
+
+  /// No description provided for @exEqual.
+  ///
+  /// In pl, this message translates to:
+  /// **'Po równo'**
+  String get exEqual;
+
+  /// No description provided for @exParts.
+  ///
+  /// In pl, this message translates to:
+  /// **'Na części'**
+  String get exParts;
+
+  /// No description provided for @exAllSplit.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wszystko rozdzielone'**
+  String get exAllSplit;
+
+  /// No description provided for @exLeftToSplit.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zostało do rozdzielenia: {amount}'**
+  String exLeftToSplit(String amount);
+
+  /// No description provided for @exTooMuch.
+  ///
+  /// In pl, this message translates to:
+  /// **'Za dużo o {amount}'**
+  String exTooMuch(String amount);
+
+  /// No description provided for @exSaveExpense.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisz wydatek'**
+  String get exSaveExpense;
+
+  /// No description provided for @catFood.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jedzenie'**
+  String get catFood;
+
+  /// No description provided for @catLodging.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nocleg'**
+  String get catLodging;
+
+  /// No description provided for @catTransport.
+  ///
+  /// In pl, this message translates to:
+  /// **'Transport'**
+  String get catTransport;
+
+  /// No description provided for @catTickets.
+  ///
+  /// In pl, this message translates to:
+  /// **'Bilety'**
+  String get catTickets;
+
+  /// No description provided for @catShopping.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zakupy'**
+  String get catShopping;
+
+  /// No description provided for @catOther.
+  ///
+  /// In pl, this message translates to:
+  /// **'Inne'**
+  String get catOther;
+
+  /// No description provided for @trMarkPaid.
+  ///
+  /// In pl, this message translates to:
+  /// **'Oznaczyć jako spłacone?'**
+  String get trMarkPaid;
+
+  /// No description provided for @trPaid.
+  ///
+  /// In pl, this message translates to:
+  /// **'Spłacone'**
+  String get trPaid;
+
+  /// No description provided for @trAddPerson.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodaj osobę'**
+  String get trAddPerson;
+
+  /// No description provided for @trName.
+  ///
+  /// In pl, this message translates to:
+  /// **'Imię'**
+  String get trName;
+
+  /// No description provided for @trAdd.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodaj'**
+  String get trAdd;
+
+  /// No description provided for @trAddPersonError.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się dodać osoby.'**
+  String get trAddPersonError;
+
+  /// No description provided for @trDeleteError.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się usunąć wydatku.'**
+  String get trDeleteError;
+
+  /// No description provided for @trAddExpense.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dodaj wydatek'**
+  String get trAddExpense;
+
+  /// No description provided for @trLoadError.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się wczytać. Spróbuj ponownie'**
+  String get trLoadError;
+
+  /// No description provided for @trSummary.
+  ///
+  /// In pl, this message translates to:
+  /// **'{n, plural, =1{1 osoba} few{{n} osoby} many{{n} osób} other{{n} osoby}} · razem {total}'**
+  String trSummary(int n, String total);
+
+  /// No description provided for @trToPay.
+  ///
+  /// In pl, this message translates to:
+  /// **'Do oddania'**
+  String get trToPay;
+
+  /// No description provided for @trExpenses.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wydatki'**
+  String get trExpenses;
+
+  /// No description provided for @trNoExpenses.
+  ///
+  /// In pl, this message translates to:
+  /// **'Brak wydatków. Dodaj pierwszy przyciskiem na dole.'**
+  String get trNoExpenses;
+
+  /// No description provided for @trDeleteQ.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usunąć „{title}”?'**
+  String trDeleteQ(String title);
+
+  /// No description provided for @trDelete.
+  ///
+  /// In pl, this message translates to:
+  /// **'Usuń'**
+  String get trDelete;
+
+  /// No description provided for @trPaidBy.
+  ///
+  /// In pl, this message translates to:
+  /// **'Płaci: {name} · {split}'**
+  String trPaidBy(String name, String split);
+
+  /// No description provided for @trEqualShort.
+  ///
+  /// In pl, this message translates to:
+  /// **'po równo'**
+  String get trEqualShort;
+
+  /// No description provided for @trPartsShort.
+  ///
+  /// In pl, this message translates to:
+  /// **'na części'**
+  String get trPartsShort;
+
+  /// No description provided for @trYouGet.
+  ///
+  /// In pl, this message translates to:
+  /// **'Dostaniesz łącznie'**
+  String get trYouGet;
+
+  /// No description provided for @trYouOwe.
+  ///
+  /// In pl, this message translates to:
+  /// **'Do oddania łącznie'**
+  String get trYouOwe;
+
+  /// No description provided for @trBalance.
+  ///
+  /// In pl, this message translates to:
+  /// **'Twoje saldo'**
+  String get trBalance;
+
+  /// No description provided for @trSettled.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wszystko rozliczone'**
+  String get trSettled;
+
+  /// No description provided for @prTitleSmall.
+  ///
+  /// In pl, this message translates to:
+  /// **'Profil podróżnika'**
+  String get prTitleSmall;
+
+  /// No description provided for @prTitle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jak lubisz podróżować?'**
+  String get prTitle;
+
+  /// No description provided for @prInterests.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zainteresowania'**
+  String get prInterests;
+
+  /// No description provided for @prStyle.
+  ///
+  /// In pl, this message translates to:
+  /// **'Styl'**
+  String get prStyle;
+
+  /// No description provided for @prTempo.
+  ///
+  /// In pl, this message translates to:
+  /// **'Tempo: {label}'**
+  String prTempo(String label);
+
+  /// No description provided for @prBudget.
+  ///
+  /// In pl, this message translates to:
+  /// **'Budżet na dzień: {amount} zł'**
+  String prBudget(int amount);
+
+  /// No description provided for @prAgeUnknown.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wiek: nie podano'**
+  String get prAgeUnknown;
+
+  /// No description provided for @prAge.
+  ///
+  /// In pl, this message translates to:
+  /// **'Wiek: {age}'**
+  String prAge(int age);
+
+  /// No description provided for @prSave.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisz preferencje'**
+  String get prSave;
+
+  /// No description provided for @prSaved.
+  ///
+  /// In pl, this message translates to:
+  /// **'Zapisano preferencje'**
+  String get prSaved;
+
+  /// No description provided for @prLoadError.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nie udało się wczytać profilu.'**
+  String get prLoadError;
+
+  /// No description provided for @tempo1.
+  ///
+  /// In pl, this message translates to:
+  /// **'bardzo spokojne'**
+  String get tempo1;
+
+  /// No description provided for @tempo2.
+  ///
+  /// In pl, this message translates to:
+  /// **'spokojne'**
+  String get tempo2;
+
+  /// No description provided for @tempo3.
+  ///
+  /// In pl, this message translates to:
+  /// **'zrównoważone'**
+  String get tempo3;
+
+  /// No description provided for @tempo4.
+  ///
+  /// In pl, this message translates to:
+  /// **'intensywne'**
+  String get tempo4;
+
+  /// No description provided for @tempo5.
+  ///
+  /// In pl, this message translates to:
+  /// **'maraton'**
+  String get tempo5;
+
+  /// No description provided for @intFood.
+  ///
+  /// In pl, this message translates to:
+  /// **'Jedzenie'**
+  String get intFood;
+
+  /// No description provided for @intViews.
+  ///
+  /// In pl, this message translates to:
+  /// **'Widoki'**
+  String get intViews;
+
+  /// No description provided for @intHistory.
+  ///
+  /// In pl, this message translates to:
+  /// **'Historia'**
+  String get intHistory;
+
+  /// No description provided for @intMuseums.
+  ///
+  /// In pl, this message translates to:
+  /// **'Muzea'**
+  String get intMuseums;
+
+  /// No description provided for @intNature.
+  ///
+  /// In pl, this message translates to:
+  /// **'Natura'**
+  String get intNature;
+
+  /// No description provided for @intNightlife.
+  ///
+  /// In pl, this message translates to:
+  /// **'Nocne życie'**
+  String get intNightlife;
+
+  /// No description provided for @intBeaches.
+  ///
+  /// In pl, this message translates to:
+  /// **'Plaże'**
+  String get intBeaches;
+
+  /// No description provided for @intStreetArt.
+  ///
+  /// In pl, this message translates to:
+  /// **'Sztuka uliczna'**
+  String get intStreetArt;
+
+  /// No description provided for @styleBackpacker.
+  ///
+  /// In pl, this message translates to:
+  /// **'Backpacker'**
+  String get styleBackpacker;
+
+  /// No description provided for @styleComfort.
+  ///
+  /// In pl, this message translates to:
+  /// **'Komfort'**
+  String get styleComfort;
+
+  /// No description provided for @styleLuxury.
+  ///
+  /// In pl, this message translates to:
+  /// **'Luksus'**
+  String get styleLuxury;
 }
 
 class _LDelegate extends LocalizationsDelegate<L> {

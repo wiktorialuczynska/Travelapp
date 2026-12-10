@@ -87,7 +87,7 @@ Deno.serve(async (req) => {
     // Poprawka istniejącego planu: bierzemy jego dane i ostatnią wersję.
     const { data: plan } = await admin
       .from("trip_plans")
-      .select("id, destination, days, start_date")
+      .select("id, destination, days, start_date, language")
       .eq("id", refine.data.planId)
       .eq("user_id", userId)
       .maybeSingle();
@@ -101,7 +101,12 @@ Deno.serve(async (req) => {
       .single();
     if (!last) return json({ error: "not_found" }, 404);
 
-    const original: TravelRequest = { destination: plan.destination, days: plan.days, startDate: plan.start_date };
+    const original: TravelRequest = {
+      destination: plan.destination,
+      days: plan.days,
+      startDate: plan.start_date,
+      language: plan.language === "en" ? "en" : "pl",
+    };
     planId = plan.id;
     version = last.version + 1;
     feedback = refine.data.feedback;
@@ -120,6 +125,7 @@ Deno.serve(async (req) => {
         destination: parsed.data.destination,
         days: parsed.data.days,
         start_date: parsed.data.startDate ?? null,
+        language: parsed.data.language,
       })
       .select("id")
       .single();

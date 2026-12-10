@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../data/expenses.dart';
 import '../../data/expenses_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_tokens.dart';
 import 'trip_screen.dart';
 
@@ -56,8 +57,8 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('Nie udało się wczytać wyjazdów.'),
-                TextButton(onPressed: _reload, child: const Text('Spróbuj ponownie')),
+                Text(L.of(context).exLoadTripsError),
+                TextButton(onPressed: _reload, child: Text(L.of(context).retry)),
               ],
             ),
           );
@@ -66,14 +67,14 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
         return ListView(
           padding: const EdgeInsets.all(AppSpacing.m),
           children: [
-            Text('Wydatki', style: t.headlineMedium),
+            Text(L.of(context).exTitle, style: t.headlineMedium),
             const SizedBox(height: AppSpacing.xs),
-            Text('Wspólne wyjazdy i kto komu ile oddaje.', style: t.bodySmall),
+            Text(L.of(context).exIntro, style: t.bodySmall),
             const SizedBox(height: AppSpacing.m),
             if (trips.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: AppSpacing.l),
-                child: Text('Nie masz jeszcze wyjazdów do rozliczenia.', style: t.bodyMedium),
+                child: Text(L.of(context).exNoTrips, style: t.bodyMedium),
               ),
             for (final trip in trips)
               Card(
@@ -85,7 +86,7 @@ class _ExpensesScreenState extends State<ExpensesScreen> {
                 ),
               ),
             const SizedBox(height: AppSpacing.m),
-            FilledButton.icon(onPressed: _create, icon: const Icon(Icons.add), label: const Text('Nowy wyjazd')),
+            FilledButton.icon(onPressed: _create, icon: const Icon(Icons.add), label: Text(L.of(context).exNewTrip)),
           ],
         );
       },
@@ -124,7 +125,7 @@ class _NewTripSheetState extends State<NewTripSheet> {
     } catch (_) {
       if (!mounted) return;
       setState(() => _saving = false);
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Nie udało się zapisać wyjazdu.')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(L.of(context).exSaveTripError)));
     }
   }
 
@@ -142,28 +143,25 @@ class _NewTripSheetState extends State<NewTripSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('Nowy wyjazd', style: t.titleLarge),
+          Text(L.of(context).exNewTrip, style: t.titleLarge),
           const SizedBox(height: AppSpacing.m),
           TextField(
             controller: _name,
             autofocus: true,
             maxLength: 80,
             textCapitalization: TextCapitalization.sentences,
-            decoration: const InputDecoration(labelText: 'Nazwa', hintText: 'np. Lizbona, maj'),
+            decoration: InputDecoration(labelText: L.of(context).exTripName, hintText: L.of(context).exTripNameHint),
             onChanged: (_) => setState(() {}),
           ),
           TextField(
             controller: _guests,
             textCapitalization: TextCapitalization.words,
-            decoration: const InputDecoration(
-              labelText: 'Kto jedzie z Tobą?',
-              hintText: 'Imiona po przecinku, np. Ola, Kuba',
-            ),
+            decoration: InputDecoration(labelText: L.of(context).exWhoGoes, hintText: L.of(context).exWhoGoesHint),
           ),
           const SizedBox(height: AppSpacing.m),
           FilledButton(
             onPressed: _saving || _name.text.trim().isEmpty ? null : _save,
-            child: const Text('Utwórz wyjazd'),
+            child: Text(L.of(context).exCreateTrip),
           ),
         ],
       ),
